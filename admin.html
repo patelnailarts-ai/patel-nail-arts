@@ -1,0 +1,7741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patel Nail Arts | Admin Panel</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f3f5;
+    color: #292329;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px #00000015;
+    text-align: center;
+}
+
+h1 {
+    color: #ad5275;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    padding: 13px 20px;
+    background: #ad5275;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#message {
+    color: #b42318;
+    font-size: 14px;
+}
+
+header {
+    background: #292329;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.dashboard {
+    padding: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.success {
+    color: #16803c;
+}
+
+.error {
+    color: #b42318;
+}
+
+/* OUR SERVICES MANAGEMENT */
+
+#serviceForm label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#serviceForm textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.service-item {
+    background: #f8f3f5;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.service-item img {
+    width: 100%;
+    max-width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.delete-service {
+    background: #b42318;
+}
+
+#cancelServiceEdit {
+    background: #777;
+}
+
+#serviceMessage {
+    font-weight: bold;
+}
+/* ======================================== */
+/* BRANDING MANAGEMENT */
+/* ======================================== */
+
+#brandingForm label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#brandingForm textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#brandingMessage {
+    font-weight: bold;
+}
+
+#previewBrandingButton {
+    background: #292329;
+}
+
+#reloadBrandingButton {
+    background: #777;
+}
+
+#brandingPreview {
+    margin-top: 20px;
+    padding: 25px;
+    background: #f8f3f5;
+    border: 1px solid #ead4df;
+    border-radius: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#previewBrandLogo {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    margin: 10px auto;
+}
+
+#previewBrandName {
+    color: #ad5275;
+}
+
+#previewSlogan {
+    font-style: italic;
+}
+
+#previewHomeDescription {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+/* ======================================== */
+/* ROYAL NAIL PACKAGE MANAGEMENT */
+/* ======================================== */
+
+#royalForm label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#royalForm textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#royalForm .royal-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#royalEnabled {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #ad5275;
+    cursor: pointer;
+}
+
+#previewRoyalButtonAction {
+    background: #292329;
+}
+
+#reloadRoyalButton {
+    background: #777;
+}
+
+#royalMessage {
+    font-weight: bold;
+}
+
+#royalPreview {
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff8fa;
+    border: 1px solid #e5bdce;
+    border-radius: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#previewRoyalImage {
+    width: 100%;
+    max-width: 320px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#previewRoyalTitle {
+    color: #ad5275;
+}
+
+#previewRoyalSubtitle {
+    font-style: italic;
+}
+
+#previewRoyalOriginalPrice {
+    color: #888;
+    text-decoration: line-through;
+}
+
+#previewRoyalPrice {
+    color: #ad5275;
+    font-size: 32px;
+}
+
+#previewRoyalOffer {
+    color: #ad5275;
+    font-weight: bold;
+}
+
+#previewRoyalDescription {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+#previewRoyalBenefits {
+    text-align: left;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+#previewRoyalButton {
+    display: inline-block;
+    background: #ad5275;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+}
+
+#previewRoyalStatus {
+    font-size: 13px;
+    color: #777;
+}
+/* ======================================== */
+/* GALLERY MANAGEMENT */
+/* ======================================== */
+
+#galleryForm label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#galleryForm textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#galleryForm .gallery-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#galleryVisible {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #ad5275;
+    cursor: pointer;
+}
+
+#galleryCancel {
+    background: #777;
+}
+
+#galleryMessage {
+    font-weight: bold;
+}
+
+#galleryList {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 18px;
+}
+
+.gallery-item {
+    padding: 18px;
+    background: #f8f3f5;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.gallery-item h3 {
+    color: #ad5275;
+}
+/* PREMIUM MEMBERSHIP MANAGEMENT */
+
+#membershipForm label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#membershipForm textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#membershipForm .membership-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#membership_enabled {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #ad5275;
+    cursor: pointer;
+}
+
+#membershipPreviewButton {
+    background: #292329;
+}
+
+#membershipReload {
+    background: #777;
+}
+
+#membershipMessage {
+    font-weight: bold;
+}
+
+#membershipPreview {
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff8fa;
+    border: 1px solid #e5bdce;
+    border-radius: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#membershipPreview h2 {
+    color: #ad5275;
+}
+
+#membershipPreview ul {
+    text-align: left;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.membership-price {
+    font-size: 32px;
+    color: #ad5275;
+}
+
+.membership-old-price {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.membership-offer {
+    color: #ad5275;
+    font-weight: bold;
+}
+
+.membership-preview-button {
+    display: inline-block;
+    background: #ad5275;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+}
+/* BOOKING FORM MANAGEMENT */
+
+#bookingManagement label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#bookingManagement textarea,
+#bookingManagement select {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    background: white;
+    resize: vertical;
+}
+
+#bookingManagement input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 8px;
+    accent-color: #ad5275;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.booking-field-card {
+    padding: 20px;
+    margin: 15px 0;
+    background: #f8f3f5;
+    border: 1px solid #ead4df;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.booking-field-card h4 {
+    color: #ad5275;
+    margin-top: 0;
+}
+
+#bookingAddField {
+    background: #ad5275;
+    margin: 15px 0;
+}
+
+#bookingConfigPreviewButton {
+    background: #292329;
+}
+
+#bookingConfigReload {
+    background: #777;
+}
+
+#bookingConfigMessage {
+    font-weight: bold;
+}
+
+#bookingConfigPreview {
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff8fa;
+    border: 1px solid #e5bdce;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+#bookingConfigPreview h2 {
+    color: #ad5275;
+    text-align: center;
+}
+
+#bookingConfigPreview p {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.booking-preview-action {
+    margin: 20px 0;
+    text-align: center;
+}
+/* ======================================== */
+/* CUSTOMER REVIEWS MANAGEMENT */
+/* ======================================== */
+
+.customer-reviews-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(140px, 1fr));
+
+    gap: 15px;
+
+    margin: 20px 0;
+}
+
+.review-stat-card {
+
+    background: #f8f3f5;
+
+    border: 1px solid #ead4df;
+
+    border-radius: 12px;
+
+    padding: 20px 10px;
+
+    text-align: center;
+}
+
+.review-stat-card span {
+
+    display: block;
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    color: #ad5275;
+}
+
+.review-stat-card p {
+
+    font-size: 14px;
+
+    margin: 10px 0 0;
+}
+
+#customerReviewsManagement label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-top: 15px;
+}
+
+#customerReviewsFilter {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin: 8px 0;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    background: white;
+}
+
+.customer-review-card {
+
+    padding: 20px;
+
+    margin: 15px 0;
+
+    background: #f8f3f5;
+
+    border: 1px solid #ead4df;
+
+    border-radius: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.customer-review-card h3 {
+
+    color: #ad5275;
+
+    margin-top: 0;
+}
+
+.customer-review-stars {
+
+    color: #c89525;
+
+    font-size: 25px;
+
+    letter-spacing: 3px;
+}
+
+.customer-review-text {
+
+    white-space: pre-wrap;
+
+    line-height: 1.6;
+}
+
+.customer-review-date {
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+.customer-review-status {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.review-status-pending {
+
+    background: #fff0ce;
+
+    color: #946200;
+}
+
+.review-status-approved {
+
+    background: #e4f5e9;
+
+    color: #16803c;
+}
+
+.review-status-hidden {
+
+    background: #e7e7e7;
+
+    color: #555;
+}
+
+.review-approve-button {
+
+    background: #16803c;
+}
+
+.review-hide-button {
+
+    background: #777;
+}
+
+#customerReviewsRefresh {
+
+    background: #292329;
+}
+
+#customerReviewsMessage {
+
+    font-weight: bold;
+}
+/* APPOINTMENT CALENDAR DESIGN */
+
+#calendarSlots {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.calendar-slot {
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.calendar-slot strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.calendar-available {
+    background: #e4f5e9;
+    border: 1px solid #16803c;
+    color: #16803c;
+}
+
+.calendar-booked {
+    background: #fde8e8;
+    border: 1px solid #b42318;
+    color: #b42318;
+}
+
+.calendar-available button {
+    background: #16803c;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#calendarSummary {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* END APPOINTMENT CALENDAR DESIGN */
+/* MANUAL BLOCKED SLOT DESIGN */
+
+.calendar-blocked {
+
+    background: #fff0ce;
+
+    border: 1px solid #946200;
+
+    color: #946200;
+
+}
+
+#calendarSlots .calendar-block-button {
+
+    background: #946200;
+
+    color: #ffffff;
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+
+}
+
+#calendarSlots .calendar-block-button:hover {
+
+    background: #755000;
+
+}
+
+/* END MANUAL BLOCKED SLOT DESIGN */
+</style>
+</head>
+
+<body>
+
+<section id="loginSection" class="login-container">
+
+    <div class="login-box">
+
+        <h1>PATEL NAIL ARTS</h1>
+        <p>Admin Login</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Admin Email"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Admin Password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button id="loginButton" type="submit" disabled>
+                Login
+            </button>
+
+        </form>
+
+        <p id="message" role="status">
+            Connecting to Firebase...
+        </p>
+
+    </div>
+
+</section>
+
+<section id="adminSection" hidden>
+
+    <header>
+        <strong>PATEL NAIL ARTS | ADMIN</strong>
+
+<div id="adminHeaderActions">
+
+    <button
+        type="button"
+        id="adminThemeToggle"
+        aria-pressed="false">
+        🌙 Dark Mode
+    </button>
+
+    <button id="logoutButton">
+        Logout
+    </button>
+
+</div>
+
+    </header>
+
+    <main class="dashboard">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="card">
+            <h3>Welcome, Admin</h3>
+            <p id="adminEmail"></p>
+            <p class="success">
+                Admin Authentication Successful
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Firebase Database</h3>
+            <p id="databaseStatus" role="status">
+                Checking connection...
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Appointment Management</h3>
+<label for="appointmentFilter">
+    Filter by Status
+</label>
+
+<select id="appointmentFilter"
+    style="width:100%;padding:14px;margin:8px 0;
+    border:1px solid #ddd;border-radius:8px;">
+
+    <option value="all">All Appointments</option>
+    <option value="pending">Pending</option>
+    <option value="confirmed">Confirmed</option>
+    <option value="rejected">Rejected</option>
+    <option value="completed">Completed</option>
+    <option value="rescheduled">Rescheduled</option>
+
+</select>
+
+<label for="appointmentDateFilter">
+    Filter by Date
+</label>
+
+<input type="date" id="appointmentDateFilter">
+
+<div class="service-actions">
+
+    <button type="button" id="appointmentRefresh">
+        Refresh Appointments
+    </button>
+
+    <button type="button"
+        id="appointmentClearFilter"
+        style="background:#777;">
+        Clear Filters
+    </button>
+
+</div>
+
+<!-- APPOINTMENT REMINDER SETTINGS -->
+
+<div style="
+    background:linear-gradient(135deg,#f5f3ff,#fdf2f8);
+    border:1px solid #ddd6fe;
+    border-radius:20px;
+    padding:22px;
+    margin:20px 0;
+    color:#334155;
+">
+
+    <h3 style="color:#7c3aed;">
+        🔔 Automatic Appointment Reminders
+    </h3>
+
+    <p>
+        Configure customer appointment reminders.
+        Delivery service setup is required.
+    </p>
+
+    <h4>Notification Channels</h4>
+
+    <label style="display:flex;align-items:center;gap:12px;">
+        <input type="checkbox"
+               id="reminderEmail"
+               style="width:20px;height:20px;">
+        📧 Email Reminder
+    </label>
+
+    <label style="display:flex;align-items:center;gap:12px;">
+        <input type="checkbox"
+               id="reminderSms"
+               style="width:20px;height:20px;">
+💬 Text Message Reminder
+    </label>
+
+    <hr style="border:0;border-top:1px solid #ddd6fe;">
+
+    <h4>Reminder Schedule</h4>
+
+    <label style="display:flex;align-items:center;gap:12px;">
+        <input type="checkbox"
+               id="reminder24Hours"
+               style="width:20px;height:20px;"
+               checked>
+        24 Hours Before Appointment
+    </label>
+
+    <label style="display:flex;align-items:center;gap:12px;">
+        <input type="checkbox"
+               id="reminder2Hours"
+               style="width:20px;height:20px;"
+               checked>
+        2 Hours Before Appointment
+    </label>
+
+    <button type="button"
+            id="reminderSave"
+            disabled
+            style="
+                width:100%;
+                margin-top:20px;
+                padding:15px;
+                border:0;
+                border-radius:12px;
+                color:white;
+                background:linear-gradient(
+                    135deg,#7c3aed,#db2777
+                );
+                font-weight:600;
+                cursor:pointer;
+            ">
+        Save Reminder Settings
+    </button>
+
+    <p id="reminderMessage"
+       role="status"
+       style="text-align:center;"></p>
+
+</div>
+
+<!-- END APPOINTMENT REMINDER SETTINGS -->
+
+<p id="appointmentMessage" role="status"></p>
+
+<button type="button"
+        id="appointmentMigration"
+        style="
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin: 10px 0;
+            font-weight: 600;
+            cursor: pointer;
+        ">
+    🔐 Sync Existing Appointment Locks
+</button>
+
+<hr>
+
+<div id="appointmentList">
+    Loading appointments...
+</div>
+
+        </div>
+
+<!-- BOOK NEW APPOINTMENT -->
+
+<div class="card admin-manager-hidden">
+
+    <h3>Book New Appointment</h3>
+
+    <form id="newAppointmentForm">
+
+        <label>Customer Name</label>
+
+        <input type="text"
+            id="newCustomerName"
+            placeholder="Enter customer name"
+            required>
+
+        <label>Phone Number</label>
+
+        <input type="tel"
+            id="newCustomerPhone"
+            placeholder="Enter phone number"
+            required>
+
+        <label>Service</label>
+
+        <input type="text"
+            id="newAppointmentService"
+            placeholder="Enter service name"
+            required>
+
+        <label>Appointment Date</label>
+
+        <input type="date"
+            id="newAppointmentDate"
+            required>
+
+        <label>Appointment Time</label>
+
+        <input type="time"
+            id="newAppointmentTime"
+            required>
+
+        <label>Appointment Status</label>
+
+        <select id="newAppointmentStatus"
+            style="width:100%;padding:14px;margin:8px 0;
+            border:1px solid #ddd;border-radius:8px;">
+
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+
+        </select>
+
+        <label>Customer Notes</label>
+
+        <textarea id="newAppointmentNotes"
+            rows="4"
+            placeholder="Additional notes (optional)"
+            style="width:100%;padding:14px;margin:8px 0;
+            border:1px solid #ddd;border-radius:8px;"></textarea>
+
+        <div class="service-actions">
+
+            <button type="submit"
+                id="newAppointmentSave">
+                Book Appointment
+            </button>
+
+            <button type="button"
+                id="newAppointmentClear"
+                style="background:#777;">
+                Clear Form
+            </button>
+
+        </div>
+
+    </form>
+
+    <p id="newAppointmentMessage" role="status"></p>
+
+</div>
+
+<!-- END BOOK NEW APPOINTMENT -->
+<!-- APPOINTMENT CALENDAR -->
+
+<div class="card admin-manager-hidden"
+     id="appointmentCalendar">
+
+    <h3>Appointment Calendar & Time Slots</h3>
+
+    <label for="calendarDate">
+        Select Appointment Date
+    </label>
+
+    <input type="date" id="calendarDate">
+
+    <div class="service-actions">
+
+        <button type="button" id="calendarToday">
+            Today
+        </button>
+
+        <button type="button" id="calendarRefresh">
+            Refresh Calendar
+        </button>
+
+    </div>
+
+    <p id="calendarSummary" role="status"></p>
+
+    <div id="calendarSlots"></div>
+
+</div>
+
+<!-- END APPOINTMENT CALENDAR -->
+<!-- OUR SERVICES MANAGEMENT -->
+
+<div class="card">
+
+    <h3>Our Services Management</h3>
+
+    <form id="serviceForm">
+
+        <label for="serviceName">Service Name</label>
+
+        <input
+            type="text"
+            id="serviceName"
+            placeholder="Example: Gel Manicure"
+            maxlength="120"
+            required
+        >
+
+        <label for="servicePrice">Service Price</label>
+
+        <input
+            type="text"
+            id="servicePrice"
+            placeholder="Example: $45"
+            maxlength="50"
+            required
+        >
+
+        <label for="serviceDescription">Service Description</label>
+
+        <textarea
+            id="serviceDescription"
+            placeholder="Enter service details"
+            maxlength="2000"
+            rows="4"
+        ></textarea>
+
+        <label for="serviceImage">Service Photo URL</label>
+
+        <input
+            type="url"
+            id="serviceImage"
+            placeholder="https://..."
+            maxlength="2000"
+        >
+
+        <div class="service-actions">
+
+            <button type="submit" id="saveServiceButton">
+                Add Service
+            </button>
+
+            <button type="button" id="cancelServiceEdit">
+                Clear / Cancel
+            </button>
+
+        </div>
+
+    </form>
+
+    <p id="serviceMessage" role="status"></p>
+
+    <hr>
+
+    <h3>Existing Services</h3>
+
+    <div id="serviceList">
+        Loading services...
+    </div>
+
+</div>
+<!-- ====================================== -->
+<!-- BRANDING MANAGEMENT -->
+<!-- ====================================== -->
+
+<div class="card" id="brandingManagement">
+
+    <h3>Branding Management</h3>
+
+    <form id="brandingForm">
+
+        <label for="brandingName">
+            Business / Brand Name
+        </label>
+
+        <input
+            type="text"
+            id="brandingName"
+            maxlength="120"
+            placeholder="PATEL NAIL ARTS"
+            required
+        >
+
+        <label for="brandingSlogan">
+            Brand Slogan
+        </label>
+
+        <input
+            type="text"
+            id="brandingSlogan"
+            maxlength="300"
+            placeholder="Enter your brand slogan"
+        >
+
+        <label for="brandingLogo">
+            Brand Logo URL
+        </label>
+
+        <input
+            type="url"
+            id="brandingLogo"
+            maxlength="2000"
+            placeholder="https://..."
+        >
+
+        <label for="brandingHomeTitle">
+            Homepage Title
+        </label>
+
+        <input
+            type="text"
+            id="brandingHomeTitle"
+            maxlength="200"
+            placeholder="Enter homepage title"
+        >
+
+        <label for="brandingHomeDescription">
+            Homepage Description
+        </label>
+
+        <textarea
+            id="brandingHomeDescription"
+            rows="5"
+            maxlength="3000"
+            placeholder="Enter homepage description"
+        ></textarea>
+
+        <div class="service-actions">
+
+            <button
+                type="button"
+                id="previewBrandingButton"
+            >
+                Preview
+            </button>
+
+            <button
+                type="submit"
+                id="saveBrandingButton"
+                disabled
+            >
+Save Live Branding
+            </button>
+
+            <button
+                type="button"
+                id="reloadBrandingButton"
+            >
+                Reload Saved Data
+            </button>
+
+        </div>
+
+    </form>
+
+    <p id="brandingMessage" role="status"></p>
+
+    <div id="brandingPreview" hidden>
+
+        <h4>Branding Preview</h4>
+
+        <img
+            id="previewBrandLogo"
+            alt="Brand Logo"
+            hidden
+        >
+
+        <h2 id="previewBrandName"></h2>
+
+        <p id="previewSlogan"></p>
+
+        <hr>
+
+        <h3 id="previewHomeTitle"></h3>
+
+        <p id="previewHomeDescription"></p>
+
+    </div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- ROYAL NAIL PACKAGE MANAGEMENT -->
+<!-- ====================================== -->
+
+<div class="card" id="royalManagement">
+
+    <h3>Royal Nail Package Management</h3>
+
+    <form id="royalForm">
+
+        <label for="royalTitle">
+            Package Name
+        </label>
+
+        <input
+            type="text"
+            id="royalTitle"
+            maxlength="120"
+            placeholder="Royal Nail Package"
+            required
+        >
+
+        <label for="royalSubtitle">
+            Package Subtitle
+        </label>
+
+        <input
+            type="text"
+            id="royalSubtitle"
+            maxlength="200"
+            placeholder="Enter package subtitle"
+        >
+
+        <label for="royalOriginalPrice">
+            Original Price
+        </label>
+
+        <input
+            type="text"
+            id="royalOriginalPrice"
+            maxlength="50"
+            placeholder="Example: $150"
+        >
+
+        <label for="royalPrice">
+            Package Price
+        </label>
+
+        <input
+            type="text"
+            id="royalPrice"
+            maxlength="50"
+            placeholder="Example: $99"
+            required
+        >
+
+        <label for="royalOffer">
+            Special Offer
+        </label>
+
+        <input
+            type="text"
+            id="royalOffer"
+            maxlength="200"
+            placeholder="Example: Limited Time Offer"
+        >
+
+        <label for="royalDescription">
+            Package Description
+        </label>
+
+        <textarea
+            id="royalDescription"
+            rows="5"
+            maxlength="3000"
+            placeholder="Enter package description"
+        ></textarea>
+
+        <label for="royalBenefits">
+            Package Benefits / Included Services
+        </label>
+
+        <textarea
+            id="royalBenefits"
+            rows="6"
+            maxlength="3000"
+            placeholder="Enter one benefit or service per line"
+        ></textarea>
+
+        <label for="royalImage">
+            Package Photo URL
+        </label>
+
+        <input
+            type="url"
+            id="royalImage"
+            maxlength="2000"
+            placeholder="https://..."
+        >
+
+        <label for="royalButtonText">
+            Booking Button Text
+        </label>
+
+        <input
+            type="text"
+            id="royalButtonText"
+            maxlength="80"
+            placeholder="Book Now"
+        >
+
+        <label class="royal-toggle">
+
+            <input
+                type="checkbox"
+                id="royalEnabled"
+                checked
+            >
+
+            Show Royal Nail Package on Website
+
+        </label>
+
+        <div class="service-actions">
+
+            <button
+                type="button"
+                id="previewRoyalButtonAction"
+            >
+                Preview
+            </button>
+
+            <button
+                type="submit"
+                id="saveRoyalButton"
+                disabled
+            >
+                Save Package Draft
+            </button>
+
+            <button
+                type="button"
+                id="reloadRoyalButton"
+            >
+                Reload Saved Data
+            </button>
+
+        </div>
+
+    </form>
+
+    <p id="royalMessage" role="status"></p>
+
+    <div id="royalPreview" hidden>
+
+        <h4>Royal Nail Package Preview</h4>
+
+        <img
+            id="previewRoyalImage"
+            alt="Royal Nail Package"
+            hidden
+        >
+
+        <h2 id="previewRoyalTitle"></h2>
+
+        <p id="previewRoyalSubtitle"></p>
+
+        <p id="previewRoyalOffer"></p>
+
+        <p id="previewRoyalOriginalPrice"></p>
+
+        <h2 id="previewRoyalPrice"></h2>
+
+        <p id="previewRoyalDescription"></p>
+
+        <ul id="previewRoyalBenefits"></ul>
+
+        <span id="previewRoyalButton"></span>
+
+        <p id="previewRoyalStatus"></p>
+
+    </div>
+
+</div>
+<!-- ====================================== -->
+<!-- GALLERY MANAGEMENT -->
+<!-- ====================================== -->
+
+<div class="card" id="galleryManagement">
+
+    <h3>Gallery Management</h3>
+
+    <form id="galleryForm">
+
+        <label for="galleryTitle">Photo Title</label>
+
+        <input
+            type="text"
+            id="galleryTitle"
+            placeholder="Example: Bridal Nail Art"
+            maxlength="120"
+            required
+        >
+
+        <label for="galleryImage">Photo URL</label>
+
+        <input
+            type="url"
+            id="galleryImage"
+            placeholder="https://..."
+            maxlength="2000"
+            required
+        >
+
+        <label for="galleryDescription">
+            Photo Description
+        </label>
+
+        <textarea
+            id="galleryDescription"
+            rows="4"
+            maxlength="2000"
+            placeholder="Enter photo description"
+        ></textarea>
+
+        <label for="galleryOrder">
+            Display Order
+        </label>
+
+        <input
+            type="number"
+            id="galleryOrder"
+            min="0"
+            step="1"
+            value="1"
+            required
+        >
+
+        <label class="gallery-toggle">
+
+            <input
+                type="checkbox"
+                id="galleryVisible"
+                checked
+            >
+
+            Show Photo on Website
+
+        </label>
+
+        <div class="service-actions">
+
+            <button
+                type="submit"
+                id="gallerySave"
+                disabled
+            >
+                Add Photo
+            </button>
+
+            <button
+                type="button"
+                id="galleryCancel"
+            >
+                Clear / Cancel
+            </button>
+
+        </div>
+
+    </form>
+
+    <p id="galleryMessage" role="status"></p>
+
+    <hr>
+
+    <h3>Existing Gallery Photos</h3>
+
+    <div id="galleryList">
+        Loading gallery...
+    </div>
+
+</div>
+<!-- PREMIUM MEMBERSHIP MANAGEMENT -->
+
+<div class="card" id="membershipManagement">
+
+    <h3>Premium Membership Management</h3>
+
+    <form id="membershipForm">
+
+        <label for="membership_title">
+            Membership Name
+        </label>
+
+        <input type="text"
+            id="membership_title"
+            maxlength="120"
+            required>
+
+        <label for="membership_subtitle">
+            Membership Subtitle
+        </label>
+
+        <input type="text"
+            id="membership_subtitle"
+            maxlength="200">
+
+        <label for="membership_originalPrice">
+            Original Price
+        </label>
+
+        <input type="text"
+            id="membership_originalPrice"
+            placeholder="Example: $150"
+            maxlength="50">
+
+        <label for="membership_price">
+            Membership Price
+        </label>
+
+        <input type="text"
+            id="membership_price"
+            placeholder="Example: $99"
+            maxlength="50"
+            required>
+
+        <label for="membership_duration">
+            Membership Duration
+        </label>
+
+        <input type="text"
+            id="membership_duration"
+            placeholder="Example: 12 Months"
+            maxlength="100"
+            required>
+
+        <label for="membership_offer">
+            Special Offer
+        </label>
+
+        <input type="text"
+            id="membership_offer"
+            maxlength="200">
+
+        <label for="membership_description">
+            Membership Description
+        </label>
+
+        <textarea
+            id="membership_description"
+            rows="5"
+            maxlength="3000"></textarea>
+
+        <label for="membership_benefits">
+            Membership Benefits
+        </label>
+
+        <textarea
+            id="membership_benefits"
+            rows="6"
+            maxlength="3000"
+            placeholder="Enter one benefit per line"></textarea>
+
+        <label for="membership_buttonText">
+            Join Button Text
+        </label>
+
+        <input type="text"
+            id="membership_buttonText"
+            placeholder="Join Now"
+            maxlength="80">
+
+        <label class="membership-toggle">
+
+            <input type="checkbox"
+                id="membership_enabled"
+                checked>
+
+            Show Premium Membership on Website
+
+        </label>
+
+        <div class="service-actions">
+
+            <button type="button"
+                id="membershipPreviewButton">
+                Preview
+            </button>
+
+            <button type="submit"
+                id="membershipSave"
+                disabled>
+                Save Membership Draft
+            </button>
+
+            <button type="button"
+                id="membershipReload">
+                Reload Saved Data
+            </button>
+
+        </div>
+
+    </form>
+
+    <p id="membershipMessage" role="status"></p>
+
+    <div id="membershipPreview" hidden></div>
+
+</div>
+<!-- ====================================== -->
+<!-- BOOKING FORM MANAGEMENT -->
+<!-- ====================================== -->
+
+<div class="card" id="bookingManagement">
+
+    <h3>Booking Form Management</h3>
+
+    <form id="bookingEditor">
+
+        <label for="bookingConfigTitle">
+            Booking Form Title
+        </label>
+
+        <input
+            type="text"
+            id="bookingConfigTitle"
+            maxlength="120"
+            placeholder="Book My Appointment"
+            required
+        >
+
+        <label for="bookingConfigDescription">
+            Booking Form Description
+        </label>
+
+        <textarea
+            id="bookingConfigDescription"
+            rows="4"
+            maxlength="2000"
+            placeholder="Enter booking instructions"
+        ></textarea>
+
+        <label for="bookingConfigButtonText">
+            Booking Button Text
+        </label>
+
+        <input
+            type="text"
+            id="bookingConfigButtonText"
+            maxlength="80"
+            placeholder="Book Appointment"
+            required
+        >
+
+        <label for="bookingConfigButtonPosition">
+            Booking Button Position
+        </label>
+
+        <select id="bookingConfigButtonPosition">
+
+            <option value="top">
+                Top
+            </option>
+
+            <option value="bottom-left">
+                Bottom Left
+            </option>
+
+            <option value="bottom-center" selected>
+                Bottom Center
+            </option>
+
+            <option value="bottom-right">
+                Bottom Right
+            </option>
+
+        </select>
+
+        <label class="booking-toggle">
+
+            <input
+                type="checkbox"
+                id="bookingConfigEnabled"
+                checked
+            >
+
+            Show Booking Form on Website
+
+        </label>
+
+        <hr>
+
+        <h3>Manage Booking Fields</h3>
+
+        <p>
+            Add, edit, hide, delete or rearrange
+            appointment form fields.
+        </p>
+
+        <div id="bookingFieldsList">
+            Loading booking fields...
+        </div>
+
+        <button
+            type="button"
+            id="bookingAddField"
+            disabled
+        >
+            + Add New Field
+        </button>
+
+        <hr>
+
+        <div class="service-actions">
+
+            <button
+                type="button"
+                id="bookingConfigPreviewButton"
+                disabled
+            >
+                Preview
+            </button>
+
+            <button
+                type="submit"
+                id="bookingConfigSave"
+                disabled
+            >
+                Save Booking Form Draft
+            </button>
+
+            <button
+                type="button"
+                id="bookingConfigReload"
+            >
+                Reload Saved Data
+            </button>
+
+        </div>
+
+    </form>
+
+    <p
+        id="bookingConfigMessage"
+        role="status"
+    ></p>
+
+    <div
+        id="bookingConfigPreview"
+        hidden
+    ></div>
+
+</div>
+<!-- ====================================== -->
+<!-- CUSTOMER REVIEWS MANAGEMENT -->
+<!-- ====================================== -->
+
+<div class="card" id="customerReviewsManagement">
+
+    <h3>Customer Reviews Management</h3>
+
+    <p>
+        View, approve, hide and manage customer reviews.
+    </p>
+
+    <div class="customer-reviews-stats">
+
+        <div class="review-stat-card">
+
+            <span id="reviewsTotal">0</span>
+
+            <p>Total Reviews</p>
+
+        </div>
+
+        <div class="review-stat-card">
+
+            <span id="reviewsPending">0</span>
+
+            <p>Pending Reviews</p>
+
+        </div>
+
+        <div class="review-stat-card">
+
+            <span id="reviewsApproved">0</span>
+
+            <p>Approved Reviews</p>
+
+        </div>
+
+        <div class="review-stat-card">
+
+            <span id="reviewsHidden">0</span>
+
+            <p>Hidden Reviews</p>
+
+        </div>
+
+    </div>
+
+    <label for="customerReviewsFilter">
+
+        Filter Customer Reviews
+
+    </label>
+
+    <select id="customerReviewsFilter">
+
+        <option value="all">
+            All Reviews
+        </option>
+
+        <option value="pending">
+            Pending Reviews
+        </option>
+
+        <option value="approved">
+            Approved Reviews
+        </option>
+
+        <option value="hidden">
+            Hidden Reviews
+        </option>
+
+    </select>
+
+    <div class="service-actions">
+
+        <button
+            type="button"
+            id="customerReviewsRefresh"
+            disabled
+        >
+            Refresh Reviews
+        </button>
+
+    </div>
+
+    <p
+        id="customerReviewsMessage"
+        role="status"
+    ></p>
+
+    <hr>
+
+    <h3>Customer Reviews</h3>
+
+    <div id="customerReviewsList">
+
+        Loading customer reviews...
+
+    </div>
+
+</div>
+</main>
+</section>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+    setPersistence,
+    browserSessionPersistence
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+
+import {
+    getFirestore,
+    doc,
+    getDocFromServer,
+    collection,
+    getDocsFromServer,
+runTransaction
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB-dDrxFMPiLc0FRIn3VrbURhbqZNlZx0k",
+    authDomain: "patel-nail-arts.firebaseapp.com",
+    projectId: "patel-nail-arts",
+    storageBucket: "patel-nail-arts.firebasestorage.app",
+    messagingSenderId: "555363218236",
+    appId: "1:555363218236:web:5f3db7e303a8f344c2e439",
+    measurementId: "G-W88TW7ZNLF"
+};
+
+const ADMIN_UID = "GOoaXO6djGcBZFhtyLaUvFt1pNh1";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginSection = document.getElementById("loginSection");
+const adminSection = document.getElementById("adminSection");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+const databaseStatus = document.getElementById("databaseStatus");
+
+async function checkDatabase(user) {
+
+    databaseStatus.textContent = "Checking connection...";
+    databaseStatus.className = "";
+
+    try {
+
+        const reference = doc(
+            db,
+            "appointments",
+            "test_appointment"
+        );
+
+        const snapshot = await getDocFromServer(reference);
+
+        if (auth.currentUser !== user) return;
+
+        databaseStatus.className = "success";
+
+        if (snapshot.exists()) {
+            databaseStatus.textContent =
+                "Firebase Connected Successfully. Test document found.";
+        } else {
+            databaseStatus.textContent =
+                "Firebase Connected. Test document not found.";
+        }
+
+    } catch (error) {
+
+        if (auth.currentUser !== user) return;
+
+        databaseStatus.className = "error";
+        databaseStatus.textContent =
+            "Database connection failed: " + error.code;
+
+    }
+
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    loginButton.disabled = true;
+    message.textContent = "Signing in...";
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+    } catch (error) {
+
+        message.textContent =
+            "Login failed. Please check your email and password.";
+
+    } finally {
+
+        document.getElementById("password").value = "";
+        loginButton.disabled = false;
+
+    }
+
+});
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        loginSection.hidden = false;
+        adminSection.hidden = true;
+        document.getElementById("adminEmail").textContent = "";
+        databaseStatus.textContent = "";
+        return;
+
+    }
+
+    if (user.uid !== ADMIN_UID) {
+
+        adminSection.hidden = true;
+        loginSection.hidden = false;
+        message.textContent = "Access denied. Admin account required.";
+
+        await signOut(auth);
+        return;
+
+    }
+
+    loginSection.hidden = true;
+    adminSection.hidden = false;
+    message.textContent = "";
+
+    document.getElementById("adminEmail").textContent =
+        user.email || "";
+
+   
+await checkDatabase(user);
+
+if (auth.currentUser !== user) return;
+
+
+
+});
+
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+        message.textContent = "Logged out successfully.";
+    } catch (error) {
+        alert("Logout failed. Please try again.");
+    }
+
+});
+
+try {
+
+    await setPersistence(auth, browserSessionPersistence);
+
+    loginButton.disabled = false;
+    message.textContent = "";
+
+} catch (error) {
+
+    message.textContent =
+        "Authentication setup failed: " + error.code;
+
+}
+
+
+// OUR SERVICES MANAGEMENT
+
+import {
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+// APPOINTMENT MANAGEMENT
+
+const appointmentList =
+    document.getElementById("appointmentList");
+
+const appointmentFilter =
+    document.getElementById("appointmentFilter");
+
+const appointmentDateFilter =
+    document.getElementById("appointmentDateFilter");
+
+const appointmentMessage =
+    document.getElementById("appointmentMessage");
+
+let appointmentSession = 0;
+let appointmentRecords = [];
+let appointmentLoadId = 0;
+
+function isAppointmentAdmin() {
+    return auth.currentUser?.uid === ADMIN_UID;
+}
+
+async function loadAppointments() {
+
+    if (!isAppointmentAdmin()) return;
+
+    const session = appointmentSession;
+    const loadId = ++appointmentLoadId;
+
+    appointmentList.textContent =
+        "Loading appointments...";
+
+    try {
+
+        const snapshot = await getDocsFromServer(
+            collection(db, "appointments")
+        );
+
+        if (!isAppointmentAdmin() ||
+            session !== appointmentSession ||
+            loadId !== appointmentLoadId) return;
+
+        appointmentRecords = snapshot.docs
+            .filter(item => item.id !== "test_appointment")
+            .map(item => ({
+                id: item.id,
+                data: item.data()
+            }));
+
+        renderAppointments();
+
+    } catch (error) {
+
+        if (session !== appointmentSession ||
+            loadId !== appointmentLoadId) return;
+
+        appointmentRecords = [];
+
+        appointmentList.textContent =
+            "Unable to load appointments: " +
+            error.code;
+    }
+}
+
+function renderAppointments() {
+
+    appointmentList.replaceChildren();
+
+    if (!isAppointmentAdmin()) return;
+
+    const statusFilter = appointmentFilter.value;
+    const dateFilter = appointmentDateFilter.value;
+
+    const records = appointmentRecords.filter(item => {
+
+        const status = String(
+            item.data.status || "pending"
+        ).toLowerCase();
+
+        return (
+            (statusFilter === "all" ||
+                status === statusFilter) &&
+            (!dateFilter ||
+                item.data.date === dateFilter)
+        );
+    });
+
+    if (!records.length) {
+        appointmentList.textContent =
+            "No appointments found.";
+        return;
+    }
+
+    records.forEach(item => {
+
+        const data = item.data;
+
+        const card = document.createElement("div");
+        card.className = "service-item";
+
+        const fields = {
+            "Appointment ID": item.id,
+            "Customer": data.customerName ||
+                data.name || data.customer,
+            "Phone": data.phone,
+            "Service": data.service,
+            "Date": data.date,
+            "Time": data.time,
+            "Status": data.status || "pending"
+        };
+
+        Object.entries(fields).forEach(
+            ([label, value]) => {
+
+                const line =
+                    document.createElement("p");
+
+                line.textContent =
+                    label + ": " + (value || "N/A");
+
+                card.appendChild(line);
+            }
+        );
+
+        const actions =
+            document.createElement("div");
+
+        actions.className = "service-actions";
+
+        function addButton(label, color, action) {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+            button.textContent = label;
+            button.style.background = color;
+
+            button.onclick = async () => {
+
+                if (!isAppointmentAdmin()) return;
+
+                const session = appointmentSession;
+
+                const buttons =
+                    actions.querySelectorAll("button");
+
+                buttons.forEach(b => b.disabled = true);
+
+                try {
+                    await action();
+
+                } catch (error) {
+
+                    if (session !== appointmentSession)
+                        return;
+
+                    appointmentMessage.className =
+                        "error";
+
+                    appointmentMessage.textContent =
+                        "Action failed: " +
+                        (error.code || error.message);
+
+                } finally {
+                    buttons.forEach(
+                        b => b.disabled = false
+                    );
+                }
+            };
+
+            actions.appendChild(button);
+        }
+
+                const customerPhone = String(data.phone ?? "").trim();
+
+        if (/^[+\d().\s-]+$/.test(customerPhone)) {
+            const digits = customerPhone.replace(/\D/g, "");
+            const usNumber = /^1?\d{10}$/.test(digits)
+                ? "+1" + digits.slice(-10)
+                : "";
+
+            if (usNumber) {
+                addButton("Text Customer", "#2563eb", () => {
+                    window.location.href = "sms:" + usNumber;
+                });
+            }
+        }
+        addButton("Confirm", "#16803c", () =>
+            updateAppointment(item.id, {
+                status: "confirmed"
+            })
+        );
+
+        addButton("Reject", "#b42318", async () => {
+
+            if (!confirm("Reject this appointment?"))
+                return;
+
+            await updateAppointment(item.id, {
+                status: "rejected"
+            });
+        });
+
+        addButton("Completed", "#2563eb", () =>
+            updateAppointment(item.id, {
+                status: "completed"
+            })
+        );
+
+        addButton("Reschedule", "#946200", async () => {
+
+            const date = prompt(
+                "New date (YYYY-MM-DD):",
+                data.date || ""
+            );
+
+            if (date === null) return;
+
+            const time = prompt(
+                "New time (HH:MM, 24-hour):",
+                data.time || ""
+            );
+
+            if (time === null) return;
+
+            const parsedDate = new Date(
+                date + "T00:00:00Z"
+            );
+
+            if (
+                !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+                Number.isNaN(parsedDate.getTime()) ||
+                parsedDate.toISOString().slice(0, 10)
+                    !== date ||
+                !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)
+            ) {
+                alert("Enter a valid date and time.");
+                return;
+            }
+
+            await updateAppointment(item.id, {
+                date: date,
+                time: time,
+                status: "rescheduled"
+            });
+        });
+
+        addButton("Edit", "#555555", async () => {
+
+            const nameField =
+                "customerName" in data
+                    ? "customerName"
+                    : "customer" in data
+                        ? "customer"
+                        : "name";
+
+            const name = prompt(
+                "Customer name:",
+                data[nameField] || ""
+            );
+
+            if (name === null) return;
+
+            const phone = prompt(
+                "Phone number:",
+                data.phone || ""
+            );
+
+            if (phone === null) return;
+
+            const service = prompt(
+                "Service:",
+                data.service || ""
+            );
+
+            if (service === null) return;
+
+            if (!name.trim() ||
+                !phone.trim() ||
+                !service.trim()) {
+
+                alert("Please complete all fields.");
+                return;
+            }
+
+            await updateAppointment(item.id, {
+                [nameField]: name.trim(),
+                phone: phone.trim(),
+                service: service.trim()
+            });
+        });
+
+        addButton("Delete", "#b42318", async () => {
+
+            if (!confirm(
+                "Delete this appointment permanently?"
+            )) return;
+
+            if (!isAppointmentAdmin()) return;
+
+            const session = appointmentSession;
+
+await runTransaction(db, async transaction => {
+
+    const appointmentRef = doc(
+        db, "appointments", item.id
+    );
+
+    const appointment = await transaction.get(
+        appointmentRef
+    );
+
+    if (!appointment.exists()) return;
+
+    const data = appointment.data();
+
+    const lockRef = appointmentSlotRef(
+        data.date,
+        data.time
+    );
+
+    const lock = await transaction.get(lockRef);
+
+    if (lock.exists() &&
+        lock.data().appointmentId === item.id) {
+
+        transaction.delete(lockRef);
+
+    }
+
+    transaction.delete(appointmentRef);
+
+});
+            if (!isAppointmentAdmin() ||
+                session !== appointmentSession) return;
+
+            appointmentMessage.className = "success";
+
+            appointmentMessage.textContent =
+                "Appointment deleted successfully.";
+
+            await loadAppointments();
+        });
+
+        card.appendChild(actions);
+        appointmentList.appendChild(card);
+    });
+}
+
+async function updateAppointment(id, changes) {
+
+    if (!isAppointmentAdmin()) return;
+
+    const session = appointmentSession;
+
+    if (changes.date || changes.time || changes.status) {
+
+        const current = await getDocFromServer(
+            doc(db, "appointments", id)
+        );
+
+        if (!current.exists()) {
+            throw new Error("Appointment not found.");
+        }
+
+        const updated = {
+            ...current.data(),
+            ...changes
+        };
+if (calendarActive(updated)) {
+
+    const blockedCheck = await getDocFromServer(
+        blockedSlotRef(updated.date, updated.time)
+    );
+
+    if (!isAppointmentAdmin() ||
+        session !== appointmentSession) return;
+
+    if (blockedCheck.exists() &&
+        blockedCheck.data().blocked === true) {
+
+        throw new Error(
+            "This time slot is manually blocked. Please select another time."
+        );
+
+    }
+
+}
+        const bookings = await getDocsFromServer(
+            collection(db, "appointments")
+        );
+
+        if (!isAppointmentAdmin() ||
+            session !== appointmentSession) return;
+
+        const conflict = bookings.docs.some(item => {
+
+            const booking = item.data();
+
+            return item.id !== id &&
+                item.id !== "test_appointment" &&
+                booking.date === updated.date &&
+                booking.time === updated.time &&
+                calendarActive(booking);
+        });
+
+        if (conflict && calendarActive(updated)) {
+            throw new Error(
+                "This time slot is already booked."
+            );
+        }
+    }
+await runTransaction(db, async transaction => {
+
+    const appointmentRef = doc(
+        db, "appointments", id
+    );
+
+    const current = await transaction.get(
+        appointmentRef
+    );
+
+    if (!current.exists()) {
+        throw new Error("Appointment not found.");
+    }
+
+    const oldData = current.data();
+
+    const newData = {
+        ...oldData,
+        ...changes
+    };
+
+    const oldLockRef = appointmentSlotRef(
+        oldData.date,
+        oldData.time
+    );
+
+    const newLockRef = appointmentSlotRef(
+        newData.date,
+        newData.time
+    );
+
+    const oldLock = await transaction.get(oldLockRef);
+    const newLock = await transaction.get(newLockRef);
+
+    const block = await transaction.get(
+        blockedSlotRef(newData.date, newData.time)
+    );
+
+    if (calendarActive(newData)) {
+
+        if (newLock.exists() &&
+            newLock.data().appointmentId !== id) {
+
+            throw new Error(
+                "This time slot is already booked."
+            );
+
+        }
+
+        if (block.exists() &&
+            block.data().blocked === true) {
+
+            throw new Error(
+                "This time slot is manually blocked."
+            );
+
+        }
+
+    }
+
+    if (oldLock.exists() &&
+        oldLock.data().appointmentId === id &&
+        (
+            oldLockRef.path !== newLockRef.path ||
+            !calendarActive(newData)
+        )) {
+
+        transaction.delete(oldLockRef);
+
+    }
+
+    if (calendarActive(newData)) {
+
+        transaction.set(newLockRef, {
+            appointmentId: id,
+            date: newData.date,
+            time: newData.time,
+            updatedAt: serverTimestamp()
+        });
+
+    }
+
+    transaction.update(appointmentRef, {
+        ...changes,
+        updatedAt: serverTimestamp()
+    });
+
+});
+    if (!isAppointmentAdmin() ||
+        session !== appointmentSession) return;
+
+    appointmentMessage.className = "success";
+
+    appointmentMessage.textContent =
+        "Appointment updated successfully.";
+
+    await loadAppointments();
+}
+
+appointmentFilter.addEventListener(
+    "change", renderAppointments
+);
+
+appointmentDateFilter.addEventListener(
+    "change", renderAppointments
+);
+
+document.getElementById("appointmentRefresh")
+    .addEventListener("click", loadAppointments);
+
+document.getElementById("appointmentMigration")
+    .addEventListener("click", async function () {
+
+        if (!isAppointmentAdmin()) return;
+
+        this.disabled = true;
+
+        appointmentMessage.textContent =
+            "Checking existing appointment slot locks...";
+
+        try {
+
+            const result =
+                await migrateAppointmentSlotLocks();
+
+            if (!isAppointmentAdmin() || !result) return;
+
+            appointmentMessage.className =
+                result.conflicts.length ? "error" : "success";
+
+            appointmentMessage.textContent =
+                "Migration completed. " +
+                "New locks: " + result.created +
+                " | Existing locks: " + result.existing +
+                " | Conflicts: " + result.conflicts.length;
+
+            if (result.conflicts.length) {
+
+                console.warn(
+                    "Migration conflicts:",
+                    result.conflicts
+                );
+
+                appointmentMessage.textContent +=
+                    " | " + result.conflicts.join(" | ");
+
+            }
+
+        } catch (error) {
+
+            appointmentMessage.className = "error";
+
+            appointmentMessage.textContent =
+                "Migration failed: " + error.message;
+
+        } finally {
+
+            this.disabled = false;
+
+        }
+
+    });
+
+document.getElementById("appointmentClearFilter")
+    .addEventListener("click", () => {
+
+        appointmentFilter.value = "all";
+        appointmentDateFilter.value = "";
+
+        renderAppointments();
+    });
+
+onAuthStateChanged(auth, (user) => {
+
+    appointmentSession++;
+    appointmentLoadId++;
+    appointmentRecords = [];
+
+    appointmentList.replaceChildren();
+    appointmentMessage.textContent = "";
+    appointmentFilter.value = "all";
+    appointmentDateFilter.value = "";
+
+    if (user?.uid === ADMIN_UID) {
+        loadAppointments();
+    }
+});
+
+/* APPOINTMENT REMINDER SETTINGS */
+
+const reminderSettingsRef =
+    doc(db, "settings", "appointmentReminders");
+
+const reminderEmail =
+    document.getElementById("reminderEmail");
+
+const reminderSms = document.getElementById("reminderSms");
+
+const reminder24Hours =
+    document.getElementById("reminder24Hours");
+
+const reminder2Hours =
+    document.getElementById("reminder2Hours");
+
+const reminderSave =
+    document.getElementById("reminderSave");
+
+const reminderMessage =
+    document.getElementById("reminderMessage");
+
+let reminderSettingsLoaded = false;
+let reminderSession = 0;
+
+async function loadReminderSettings() {
+
+    if (!isAppointmentAdmin()) return;
+
+    const session = reminderSession;
+
+    reminderSave.disabled = true;
+
+    reminderMessage.textContent =
+        "Loading reminder settings...";
+
+    try {
+
+        const snapshot =
+            await getDocFromServer(
+                reminderSettingsRef
+            );
+
+        if (!isAppointmentAdmin() ||
+            session !== reminderSession) return;
+
+        const data = snapshot.exists()
+            ? snapshot.data()
+            : {};
+
+        reminderEmail.checked =
+            data.email === true;
+
+reminderSms.checked = data.sms === true;
+        reminder24Hours.checked =
+            data.hours24 !== false;
+
+        reminder2Hours.checked =
+            data.hours2 !== false;
+
+        reminderSettingsLoaded = true;
+
+        reminderMessage.textContent =
+            "Reminder settings loaded.";
+
+        reminderSave.disabled = false;
+
+    } catch (error) {
+
+        if (session !== reminderSession) return;
+
+        reminderMessage.textContent =
+            "Unable to load reminder settings.";
+
+        console.error(error);
+
+    }
+}
+
+reminderSave.addEventListener(
+    "click", async () => {
+
+        if (!isAppointmentAdmin() ||
+            !reminderSettingsLoaded) return;
+
+        const session = reminderSession;
+
+        reminderSave.disabled = true;
+
+        reminderMessage.textContent =
+            "Saving reminder settings...";
+
+        try {
+
+            await setDoc(
+                reminderSettingsRef,
+                {
+                    email: reminderEmail.checked,
+                    sms: reminderSms.checked,
+                    hours24: reminder24Hours.checked,
+                    hours2: reminder2Hours.checked,
+                    updatedAt: serverTimestamp()
+                },
+                { merge: true }
+            );
+
+            if (!isAppointmentAdmin() ||
+                session !== reminderSession) return;
+
+            reminderMessage.style.color =
+                "#15803d";
+
+            reminderMessage.textContent =
+                "Reminder settings saved successfully.";
+
+        } catch (error) {
+
+            if (session !== reminderSession) return;
+
+            reminderMessage.style.color =
+                "#b91c1c";
+
+            reminderMessage.textContent =
+                "Unable to save reminder settings.";
+
+            console.error(error);
+
+        } finally {
+
+            if (isAppointmentAdmin() &&
+                session === reminderSession) {
+
+                reminderSave.disabled = false;
+
+            }
+        }
+    }
+);
+
+onAuthStateChanged(auth, user => {
+
+    reminderSession++;
+
+    reminderSettingsLoaded = false;
+
+    reminderSave.disabled = true;
+
+    reminderEmail.checked = false;
+    reminderSms.checked = false;
+    reminder24Hours.checked = true;
+    reminder2Hours.checked = true;
+
+    reminderMessage.textContent = "";
+
+    if (user?.uid === ADMIN_UID) {
+
+        loadReminderSettings();
+
+    }
+});
+
+/* END APPOINTMENT REMINDER SETTINGS */
+
+// END APPOINTMENT MANAGEMENT
+// BOOK NEW APPOINTMENT
+
+const newAppointmentForm =
+    document.getElementById("newAppointmentForm");
+
+const newAppointmentMessage =
+    document.getElementById("newAppointmentMessage");
+
+const newAppointmentSave =
+    document.getElementById("newAppointmentSave");
+
+newAppointmentForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (!isAppointmentAdmin()) return;
+
+    const session = appointmentSession;
+
+    const data = {
+        customerName: document.getElementById("newCustomerName").value.trim(),
+        phone: document.getElementById("newCustomerPhone").value.trim(),
+        service: document.getElementById("newAppointmentService").value.trim(),
+        date: document.getElementById("newAppointmentDate").value,
+        time: document.getElementById("newAppointmentTime").value,
+        status: document.getElementById("newAppointmentStatus").value,
+        notes: document.getElementById("newAppointmentNotes").value.trim()
+    };
+
+    if (!data.customerName || !data.phone || !data.service) {
+        newAppointmentMessage.className = "error";
+        newAppointmentMessage.textContent = "Please complete all required fields.";
+        return;
+    }
+
+    newAppointmentSave.disabled = true;
+    newAppointmentMessage.className = "";
+    newAppointmentMessage.textContent = "Saving appointment...";
+
+    try {
+const existingBookings = await getDocsFromServer(
+    collection(db, "appointments")
+);
+
+if (!isAppointmentAdmin() ||
+    session !== appointmentSession) return;
+
+const alreadyBooked = existingBookings.docs.some(item => {
+
+    const booking = item.data();
+
+    return item.id !== "test_appointment" &&
+        booking.date === data.date &&
+        booking.time === data.time &&
+        calendarActive(booking);
+});
+
+if (alreadyBooked) {
+
+    newAppointmentMessage.className = "error";
+
+    newAppointmentMessage.textContent =
+        "This time is already booked. Please select another time.";
+
+    return;
+}
+const blockedCheck = await getDocFromServer(
+    blockedSlotRef(data.date, data.time)
+);
+
+if (!isAppointmentAdmin() ||
+    session !== appointmentSession) return;
+
+if (blockedCheck.exists() &&
+    blockedCheck.data().blocked === true) {
+
+    newAppointmentMessage.className = "error";
+
+    newAppointmentMessage.textContent =
+        "This time slot is manually blocked. Please select another time.";
+
+    return;
+}
+const appointmentRef = doc(
+    collection(db, "appointments")
+);
+
+await runTransaction(db, async transaction => {
+
+    const lockRef = appointmentSlotRef(
+        data.date,
+        data.time
+    );
+
+    const blockRef = blockedSlotRef(
+        data.date,
+        data.time
+    );
+
+    const lock = await transaction.get(lockRef);
+    const block = await transaction.get(blockRef);
+
+    if (calendarActive(data)) {
+
+        if (lock.exists()) {
+            throw new Error(
+                "This time slot is already booked."
+            );
+        }
+
+        if (block.exists() &&
+            block.data().blocked === true) {
+
+            throw new Error(
+                "This time slot is manually blocked."
+            );
+
+        }
+
+        transaction.set(lockRef, {
+            appointmentId: appointmentRef.id,
+            date: data.date,
+            time: data.time,
+            createdAt: serverTimestamp()
+        });
+
+    }
+
+    transaction.set(appointmentRef, {
+        ...data,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+    });
+
+});
+        if (!isAppointmentAdmin() ||
+            session !== appointmentSession) return;
+
+        newAppointmentForm.reset();
+
+        newAppointmentMessage.className = "success";
+        newAppointmentMessage.textContent =
+            "Appointment booked successfully!";
+
+        appointmentFilter.value = "all";
+        appointmentDateFilter.value = "";
+
+        await loadAppointments();
+
+    } catch (error) {
+
+        if (session !== appointmentSession) return;
+
+        newAppointmentMessage.className = "error";
+        newAppointmentMessage.textContent =
+            "Booking failed: " + (error.code || error.message);
+
+    } finally {
+
+        newAppointmentSave.disabled = false;
+
+    }
+
+});
+
+document.getElementById("newAppointmentClear")
+    .addEventListener("click", () => {
+
+        newAppointmentForm.reset();
+        newAppointmentMessage.textContent = "";
+
+    });
+
+onAuthStateChanged(auth, () => {
+
+    newAppointmentForm.reset();
+    newAppointmentMessage.textContent = "";
+
+});
+
+// APPOINTMENT CALENDAR MANAGEMENT
+
+const calendarDate =
+    document.getElementById("calendarDate");
+
+const calendarSlots =
+    document.getElementById("calendarSlots");
+
+const calendarSummary =
+    document.getElementById("calendarSummary");
+
+let calendarRequest = 0;
+
+function calendarToday() {
+    const now = new Date();
+
+    return now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+}
+
+function calendarActive(data) {
+    return !["rejected", "cancelled", "canceled"]
+        .includes(String(data.status || "").toLowerCase());
+}
+
+// MANUAL TIME SLOT BLOCK MANAGEMENT
+
+function blockedSlotRef(date, time) {
+    return doc(
+        db,
+        "blockedSlots",
+        date + "_" + time.replace(":", "-")
+    );
+}
+function appointmentSlotRef(date, time) {
+
+    return doc(
+        db,
+        "appointmentSlots",
+        date + "_" + time.replace(":", "-")
+    );
+
+}
+
+async function migrateAppointmentSlotLocks() {
+
+    if (!isAppointmentAdmin()) return;
+
+    const snapshot = await getDocsFromServer(
+        collection(db, "appointments")
+    );
+
+    let created = 0;
+    let existing = 0;
+    const conflicts = [];
+
+    for (const item of snapshot.docs) {
+
+        if (item.id === "test_appointment") continue;
+
+        try {
+
+            const result = await runTransaction(
+                db, async transaction => {
+
+                    const current =
+                        await transaction.get(item.ref);
+
+                    if (!current.exists()) return "skip";
+
+                    const data = current.data();
+
+                    if (!calendarActive(data)) return "skip";
+
+                    if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date || "") ||
+                        !/^([01]\d|2[0-3]):[0-5]\d$/.test(data.time || "")) {
+                        throw new Error("Invalid date or time");
+                    }
+
+                    const lockRef = appointmentSlotRef(
+                        data.date, data.time
+                    );
+
+                    const blockRef = blockedSlotRef(
+                        data.date, data.time
+                    );
+
+                    const lock =
+                        await transaction.get(lockRef);
+
+                    const block =
+                        await transaction.get(blockRef);
+
+                    if (block.exists() &&
+                        block.data().blocked === true) {
+                        throw new Error("Manually blocked slot");
+                    }
+
+                    if (lock.exists()) {
+
+                        if (lock.data().appointmentId !== item.id) {
+                            throw new Error("Duplicate booking");
+                        }
+
+                        return "existing";
+                    }
+
+                    transaction.set(lockRef, {
+                        appointmentId: item.id,
+                        date: data.date,
+                        time: data.time,
+                        createdAt: serverTimestamp(),
+                        migrated: true
+                    });
+
+                    return "created";
+
+                }
+            );
+
+            if (result === "created") created++;
+            if (result === "existing") existing++;
+
+        } catch (error) {
+
+            conflicts.push(
+                item.id + ": " + error.message
+            );
+
+        }
+    }
+
+    return { created, existing, conflicts };
+}
+
+async function changeSlotBlock(date, time, blocked) {
+
+    if (!isAppointmentAdmin()) return;
+
+    const session = appointmentSession;
+
+    try {
+
+        if (blocked) {
+
+            const bookings = await getDocsFromServer(
+                collection(db, "appointments")
+            );
+
+            if (!isAppointmentAdmin() ||
+                session !== appointmentSession) return;
+
+            const occupied = bookings.docs.some(item => {
+                const data = item.data();
+
+                return item.id !== "test_appointment" &&
+                    data.date === date &&
+                    data.time === time &&
+                    calendarActive(data);
+            });
+
+            if (occupied) {
+                throw new Error("This slot is already booked.");
+            }
+
+            await runTransaction(db, async transaction => {
+
+                const lockRef = appointmentSlotRef(date, time);
+                const blockRef = blockedSlotRef(date, time);
+
+                const lock = await transaction.get(lockRef);
+
+                if (lock.exists()) {
+                    throw new Error(
+                        "This slot is already booked."
+                    );
+                }
+
+                transaction.set(blockRef, {
+                    date: date,
+                    time: time,
+                    blocked: true,
+                    updatedAt: serverTimestamp()
+                });
+
+            });
+
+        } else {
+
+            await runTransaction(db, async transaction => {
+                transaction.delete(blockedSlotRef(date, time));
+            });
+
+        }
+        
+
+        if (!isAppointmentAdmin() ||
+            session !== appointmentSession) return;
+
+        await loadAppointmentCalendar();
+
+    } catch (error) {
+
+        if (session === appointmentSession) {
+            alert(error.message);
+        }
+
+    }
+}
+
+// END MANUAL TIME SLOT BLOCK MANAGEMENT
+async function loadAppointmentCalendar() {
+
+    if (!isAppointmentAdmin()) return;
+
+    const request = ++calendarRequest;
+    const session = appointmentSession;
+    const date = calendarDate.value;
+
+    calendarSlots.replaceChildren();
+
+    calendarSummary.textContent =
+        "Loading time slots...";
+
+    try {
+
+        const [snapshot, blockedSnapshot] =
+            await Promise.all([
+
+                getDocsFromServer(
+                    collection(db, "appointments")
+                ),
+
+                getDocsFromServer(
+                    collection(db, "blockedSlots")
+                )
+
+            ]);
+
+        if (!isAppointmentAdmin() ||
+            request !== calendarRequest ||
+            session !== appointmentSession) return;
+
+        const records = snapshot.docs
+
+            .filter(item =>
+                item.id !== "test_appointment"
+            )
+
+            .map(item => item.data())
+
+            .filter(data =>
+                data.date === date &&
+                calendarActive(data)
+            );
+
+        const blockedTimes = new Set(
+
+            blockedSnapshot.docs
+
+                .map(item => item.data())
+
+                .filter(data =>
+                    data.date === date &&
+                    data.blocked === true
+                )
+
+                .map(data => data.time)
+
+        );
+
+        const times = new Set();
+
+        for (
+            let minutes = 540;
+            minutes < 1140;
+            minutes += 60
+        ) {
+
+            const hour = Math.floor(minutes / 60);
+            const minute = minutes % 60;
+
+            times.add(
+                String(hour).padStart(2, "0") +
+                ":" +
+                String(minute).padStart(2, "0")
+            );
+
+        }
+
+        records.forEach(data => {
+
+            if (data.time) times.add(data.time);
+
+        });
+
+        blockedTimes.forEach(time => {
+
+            times.add(time);
+
+        });
+
+        let booked = 0;
+        let available = 0;
+        let blocked = 0;
+
+        [...times].sort().forEach(time => {
+
+            const matches = records.filter(
+                data => data.time === time
+            );
+
+            const slot =
+                document.createElement("div");
+
+            slot.className = "calendar-slot";
+
+            const title =
+                document.createElement("strong");
+
+            title.textContent = time;
+
+            slot.appendChild(title);
+
+            function addBlockButton(isBlocked) {
+
+                const button =
+                    document.createElement("button");
+
+                button.type = "button";
+
+                button.className =
+                    "calendar-block-button";
+
+                button.textContent = isBlocked
+                    ? "Unblock Slot"
+                    : "Block Slot";
+
+                button.onclick = async () => {
+
+                    if (!isAppointmentAdmin() ||
+                        session !== appointmentSession ||
+                        request !== calendarRequest) return;
+
+if (!await window.pnaConfirmSlot(
+    date, time, isBlocked
+)) return;
+
+if (!isAppointmentAdmin() ||
+    session !== appointmentSession ||
+    request !== calendarRequest) return;
+                    const buttons =
+                        calendarSlots.querySelectorAll(
+                            "button"
+                        );
+
+                    buttons.forEach(
+                        item => item.disabled = true
+                    );
+
+                    try {
+
+                        await changeSlotBlock(
+                            date,
+                            time,
+                            !isBlocked
+                        );
+
+                    } finally {
+
+                        buttons.forEach(
+                            item => item.disabled = false
+                        );
+
+                    }
+
+                };
+
+                slot.appendChild(button);
+
+            }
+
+            if (matches.length) {
+
+                booked++;
+
+                slot.classList.add("calendar-booked");
+
+                matches.forEach(data => {
+
+                    const details =
+                        document.createElement("p");
+
+                    details.textContent =
+                        "Booked: " +
+                        (data.customerName ||
+                         data.name ||
+                         data.customer ||
+                         "Customer") +
+                        " | " + (data.service || "") +
+                        " | " + (data.status || "pending");
+
+                    slot.appendChild(details);
+
+                });
+
+                if (blockedTimes.has(time)) {
+
+                    const warning =
+                        document.createElement("p");
+
+                    warning.textContent =
+                        "Also manually blocked";
+
+                    slot.appendChild(warning);
+
+                    addBlockButton(true);
+
+                }
+
+            } else if (blockedTimes.has(time)) {
+
+                blocked++;
+
+                slot.classList.add("calendar-blocked");
+
+                const status =
+                    document.createElement("p");
+
+                status.textContent = "Manually Blocked";
+
+                slot.appendChild(status);
+
+                addBlockButton(true);
+
+            } else {
+
+                available++;
+
+                slot.classList.add("calendar-available");
+
+                const status =
+                    document.createElement("p");
+
+                status.textContent = "Available";
+
+                slot.appendChild(status);
+
+                const button =
+                    document.createElement("button");
+
+                button.type = "button";
+
+                button.textContent = "Book This Time";
+
+                button.onclick = () => {
+
+                    if (!isAppointmentAdmin() ||
+                        session !== appointmentSession ||
+                        request !== calendarRequest) return;
+
+                    const menuButtons =
+                        document.querySelectorAll(
+                            "#adminManagementMenu button"
+                        );
+
+                    const bookingButton =
+                        [...menuButtons].find(item =>
+                            item.textContent.trim() ===
+                            "Book New Appointment"
+                        );
+
+                    if (!bookingButton) return;
+
+                    bookingButton.click();
+
+                    document.getElementById(
+                        "newAppointmentDate"
+                    ).value = date;
+
+                    document.getElementById(
+                        "newAppointmentTime"
+                    ).value = time;
+
+                };
+
+                slot.appendChild(button);
+
+                addBlockButton(false);
+
+            }
+
+            calendarSlots.appendChild(slot);
+
+        });
+
+        calendarSummary.textContent =
+
+            "Appointments: " + records.length +
+
+            " | Booked Slots: " + booked +
+
+            " | Blocked Slots: " + blocked +
+
+            " | Available Slots: " + available;
+
+    } catch (error) {
+
+        if (request !== calendarRequest ||
+            session !== appointmentSession) return;
+
+        calendarSlots.replaceChildren();
+
+        calendarSummary.textContent =
+            "Unable to load calendar: " +
+            (error.code || error.message);
+
+    }
+
+}
+
+
+
+calendarDate.addEventListener(
+    "change", loadAppointmentCalendar
+);
+
+document.getElementById("calendarRefresh")
+    .addEventListener("click", loadAppointmentCalendar);
+
+document.getElementById("calendarToday")
+    .addEventListener("click", () => {
+
+        calendarDate.value = calendarToday();
+
+        loadAppointmentCalendar();
+    });
+
+document.addEventListener("click", event => {
+
+    const button = event.target.closest(
+        "#adminManagementMenu button"
+    );
+
+    if (button?.textContent.trim() === "Appointment Calendar" &&
+        button.getAttribute("aria-expanded") === "true") {
+
+        loadAppointmentCalendar();
+    }
+});
+
+onAuthStateChanged(auth, user => {
+
+    calendarRequest++;
+
+    calendarSlots.replaceChildren();
+    calendarSummary.textContent = "";
+
+    calendarDate.value = calendarToday();
+});
+
+// END APPOINTMENT CALENDAR MANAGEMENT
+// END BOOK NEW APPOINTMENT
+const servicesRef = collection(db, "services");
+const serviceForm = document.getElementById("serviceForm");
+const serviceList = document.getElementById("serviceList");
+const serviceMessage = document.getElementById("serviceMessage");
+
+let editingServiceId = null;
+let serviceSession = 0;
+
+function isServiceAdmin() {
+    return auth.currentUser?.uid === ADMIN_UID;
+}
+
+function resetServiceForm() {
+    serviceForm.reset();
+    editingServiceId = null;
+    document.getElementById("saveServiceButton").textContent =
+        "Add Service";
+}
+
+function validServiceImage(value) {
+    if (!value) return true;
+
+    try {
+        return new URL(value).protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+async function loadServices() {
+    if (!isServiceAdmin()) return;
+
+    const session = serviceSession;
+    serviceList.textContent = "Loading services...";
+
+    try {
+        const snapshot = await getDocsFromServer(servicesRef);
+
+        if (!isServiceAdmin() || session !== serviceSession) return;
+
+        serviceList.replaceChildren();
+
+        if (snapshot.empty) {
+            serviceList.textContent = "No services added yet.";
+            return;
+        }
+
+        snapshot.forEach((service) => {
+            const data = service.data();
+
+            const card = document.createElement("div");
+            card.className = "service-item";
+
+            if (data.image && validServiceImage(data.image)) {
+                const image = document.createElement("img");
+                image.src = data.image;
+                image.alt = data.name || "Service";
+                image.loading = "lazy";
+                card.appendChild(image);
+            }
+
+            const name = document.createElement("h3");
+            name.textContent = data.name || "Unnamed Service";
+
+            const price = document.createElement("p");
+            price.textContent = "Price: " + (data.price || "N/A");
+
+            const description = document.createElement("p");
+            description.textContent = data.description || "";
+
+            const actions = document.createElement("div");
+            actions.className = "service-actions";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+
+            editButton.onclick = () => {
+                if (!isServiceAdmin()) return;
+
+                editingServiceId = service.id;
+
+                document.getElementById("serviceName").value =
+                    data.name || "";
+
+                document.getElementById("servicePrice").value =
+                    data.price || "";
+
+                document.getElementById("serviceDescription").value =
+                    data.description || "";
+
+                document.getElementById("serviceImage").value =
+                    data.image || "";
+
+                document.getElementById("saveServiceButton").textContent =
+                    "Update Service";
+
+                serviceForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            };
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-service";
+
+            deleteButton.onclick = async () => {
+                if (!isServiceAdmin()) return;
+
+                if (!confirm("Delete this service permanently?")) return;
+
+                deleteButton.disabled = true;
+
+                try {
+                    await deleteDoc(doc(db, "services", service.id));
+
+                    if (!isServiceAdmin() || session !== serviceSession) return;
+
+                    if (editingServiceId === service.id) {
+                        resetServiceForm();
+                    }
+
+                    serviceMessage.className = "success";
+                    serviceMessage.textContent =
+                        "Service deleted successfully.";
+
+                    await loadServices();
+
+                } catch (error) {
+                    if (session !== serviceSession) return;
+
+                    serviceMessage.className = "error";
+                    serviceMessage.textContent =
+                        "Delete failed: " + error.code;
+
+                    deleteButton.disabled = false;
+                }
+            };
+
+            actions.append(editButton, deleteButton);
+            card.append(name, price, description, actions);
+            serviceList.appendChild(card);
+        });
+
+    } catch (error) {
+        if (session !== serviceSession) return;
+
+        serviceList.textContent =
+            "Unable to load services: " + error.code;
+    }
+}
+
+serviceForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!isServiceAdmin()) return;
+
+    const session = serviceSession;
+    const saveButton = document.getElementById("saveServiceButton");
+
+    const data = {
+        name: document.getElementById("serviceName").value.trim(),
+        price: document.getElementById("servicePrice").value.trim(),
+        description: document.getElementById("serviceDescription").value.trim(),
+        image: document.getElementById("serviceImage").value.trim(),
+        updatedAt: serverTimestamp()
+    };
+
+    if (!data.name || !data.price || !validServiceImage(data.image)) {
+        serviceMessage.className = "error";
+        serviceMessage.textContent =
+            "Enter a name, price and valid HTTPS image URL.";
+        return;
+    }
+
+    saveButton.disabled = true;
+
+    try {
+        if (editingServiceId) {
+            await updateDoc(
+                doc(db, "services", editingServiceId),
+                data
+            );
+        } else {
+            await addDoc(servicesRef, {
+                ...data,
+                createdAt: serverTimestamp()
+            });
+        }
+
+        if (!isServiceAdmin() || session !== serviceSession) return;
+
+        resetServiceForm();
+
+        serviceMessage.className = "success";
+        serviceMessage.textContent =
+            "Service saved successfully.";
+
+        await loadServices();
+
+    } catch (error) {
+        if (session !== serviceSession) return;
+
+        serviceMessage.className = "error";
+        serviceMessage.textContent =
+            "Save failed: " + error.code;
+
+    } finally {
+        saveButton.disabled = false;
+    }
+});
+
+document.getElementById("cancelServiceEdit")
+.addEventListener("click", () => {
+    resetServiceForm();
+    serviceMessage.textContent = "";
+});
+
+onAuthStateChanged(auth, (user) => {
+    serviceSession++;
+
+    resetServiceForm();
+    serviceList.replaceChildren();
+    serviceMessage.textContent = "";
+
+    if (user?.uid === ADMIN_UID) {
+        loadServices();
+    }
+});
+// ========================================
+// BRANDING MANAGEMENT
+// ========================================
+
+import {
+    setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const brandingRef = doc(
+    db,
+    "websiteDrafts",
+    "branding"
+);
+
+const brandingForm =
+    document.getElementById("brandingForm");
+
+const brandingMessage =
+    document.getElementById("brandingMessage");
+
+const brandingSave =
+    document.getElementById("saveBrandingButton");
+
+let brandingSession = 0;
+
+const brandingFields = {
+    brandName: "brandingName",
+    slogan: "brandingSlogan",
+    logo: "brandingLogo",
+    homeTitle: "brandingHomeTitle",
+    homeDescription: "brandingHomeDescription"
+};
+
+function getBrandingData() {
+    const data = {};
+
+    Object.entries(brandingFields).forEach(
+        ([key, id]) => {
+            data[key] =
+                document.getElementById(id).value.trim();
+        }
+    );
+
+    return data;
+}
+
+function validBrandingLogo(value) {
+    if (!value) return true;
+
+    try {
+        return new URL(value).protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+function showBrandingPreview() {
+
+    const data = getBrandingData();
+
+    document.getElementById("previewBrandName")
+        .textContent = data.brandName;
+
+    document.getElementById("previewSlogan")
+        .textContent = data.slogan;
+
+    document.getElementById("previewHomeTitle")
+        .textContent = data.homeTitle;
+
+    document.getElementById("previewHomeDescription")
+        .textContent = data.homeDescription;
+
+    const logo =
+        document.getElementById("previewBrandLogo");
+
+    logo.hidden = true;
+    logo.removeAttribute("src");
+
+    if (data.logo && validBrandingLogo(data.logo)) {
+        logo.src = data.logo;
+        logo.alt = data.brandName;
+        logo.hidden = false;
+    }
+
+    document.getElementById("brandingPreview")
+        .hidden = false;
+}
+
+document.getElementById("previewBrandLogo")
+.addEventListener("error", (event) => {
+    event.target.hidden = true;
+});
+
+async function loadBranding() {
+
+    if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+    const session = brandingSession;
+
+    brandingSave.disabled = true;
+
+    brandingMessage.className = "";
+    brandingMessage.textContent =
+        "Loading branding settings...";
+
+    try {
+
+        const snapshot =
+            await getDocFromServer(brandingRef);
+
+        if (
+            auth.currentUser?.uid !== ADMIN_UID ||
+            session !== brandingSession
+        ) return;
+
+        const data = snapshot.exists()
+            ? snapshot.data()
+            : { brandName: "PATEL NAIL ARTS" };
+
+        Object.entries(brandingFields).forEach(
+            ([key, id]) => {
+                document.getElementById(id).value =
+                    data[key] || "";
+            }
+        );
+
+        brandingMessage.textContent = "";
+
+        brandingSave.disabled = false;
+
+    } catch (error) {
+
+        if (session !== brandingSession) return;
+
+        brandingMessage.className = "error";
+
+        brandingMessage.textContent =
+            "Unable to load branding: " + error.code;
+    }
+}
+
+brandingForm.addEventListener(
+    "submit",
+    async (event) => {
+
+        event.preventDefault();
+
+        if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+        const session = brandingSession;
+        const data = getBrandingData();
+
+        if (
+            !data.brandName ||
+            !validBrandingLogo(data.logo)
+        ) {
+            brandingMessage.className = "error";
+
+            brandingMessage.textContent =
+                "Enter a brand name and valid HTTPS logo URL.";
+
+            return;
+        }
+
+        brandingSave.disabled = true;
+
+        brandingMessage.className = "";
+        brandingMessage.textContent = "Saving draft...";
+
+        try {
+
+            await setDoc(
+                brandingRef,
+                {
+                    ...data,
+                    updatedAt: serverTimestamp()
+                },
+                { merge: true }
+            );
+
+            if (
+                auth.currentUser?.uid !== ADMIN_UID ||
+                session !== brandingSession
+            ) return;
+
+            brandingMessage.className = "success";
+
+            brandingMessage.textContent =
+"Branding saved successfully.";
+
+            showBrandingPreview();
+
+        } catch (error) {
+
+            if (session !== brandingSession) return;
+
+            brandingMessage.className = "error";
+
+            brandingMessage.textContent =
+                "Save failed: " + error.code;
+
+        } finally {
+
+            if (session === brandingSession) {
+                brandingSave.disabled = false;
+            }
+        }
+    }
+);
+
+document.getElementById("previewBrandingButton")
+.addEventListener("click", () => {
+
+    if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+    if (brandingForm.reportValidity()) {
+        showBrandingPreview();
+    }
+});
+
+document.getElementById("reloadBrandingButton")
+.addEventListener("click", () => {
+
+if (
+    auth.currentUser?.uid !== ADMIN_UID ||
+    (brandingSave.disabled && !brandingMessage.classList.contains("error"))
+) return;
+
+    if (confirm("Discard unsaved branding changes?")) {
+
+        document.getElementById("brandingPreview")
+            .hidden = true;
+
+        loadBranding();
+    }
+});
+
+onAuthStateChanged(auth, (user) => {
+
+    brandingSession++;
+
+    brandingForm.reset();
+    brandingMessage.textContent = "";
+    brandingSave.disabled = true;
+
+    document.getElementById("brandingPreview")
+        .hidden = true;
+
+    document.getElementById("previewBrandLogo")
+        .removeAttribute("src");
+
+    if (user?.uid === ADMIN_UID) {
+        loadBranding();
+    }
+});
+
+// ========================================
+// ROYAL NAIL PACKAGE MANAGEMENT
+// ========================================
+
+const royalRef = doc(
+    db,
+    "websiteDrafts",
+    "royalPackage"
+);
+
+const royalForm =
+    document.getElementById("royalForm");
+
+const royalMessage =
+    document.getElementById("royalMessage");
+
+const royalSave =
+    document.getElementById("saveRoyalButton");
+
+let royalSession = 0;
+let royalBusy = false;
+let royalLoaded = false;
+
+const royalFields = {
+    title: "royalTitle",
+    subtitle: "royalSubtitle",
+    originalPrice: "royalOriginalPrice",
+    price: "royalPrice",
+    offer: "royalOffer",
+    description: "royalDescription",
+    benefits: "royalBenefits",
+    image: "royalImage",
+    buttonText: "royalButtonText"
+};
+
+function isRoyalAdmin() {
+    return auth.currentUser?.uid === ADMIN_UID;
+}
+
+function getRoyalData() {
+
+    const data = {};
+
+    Object.entries(royalFields).forEach(
+        ([key, id]) => {
+            data[key] =
+                document.getElementById(id).value.trim();
+        }
+    );
+
+    data.enabled =
+        document.getElementById("royalEnabled").checked;
+
+    return data;
+}
+
+function validRoyalImage(value) {
+
+    if (!value) return true;
+
+    try {
+        return new URL(value).protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+function setRoyalMessage(text, type = "") {
+
+    royalMessage.textContent = text;
+    royalMessage.className = type;
+}
+
+function setRoyalBusy(busy) {
+
+    royalBusy = busy;
+
+    Array.from(royalForm.elements).forEach(
+        element => {
+            element.disabled = busy;
+        }
+    );
+
+    royalSave.disabled = busy || !royalLoaded;
+}
+
+function showRoyalPreview() {
+
+    const data = getRoyalData();
+
+    if (!validRoyalImage(data.image)) {
+
+        setRoyalMessage(
+            "Enter a valid HTTPS photo URL.",
+            "error"
+        );
+
+        return;
+    }
+
+    document.getElementById("previewRoyalTitle")
+        .textContent = data.title;
+
+    document.getElementById("previewRoyalSubtitle")
+        .textContent = data.subtitle;
+
+    document.getElementById("previewRoyalOriginalPrice")
+        .textContent = data.originalPrice;
+
+    document.getElementById("previewRoyalPrice")
+        .textContent = data.price;
+
+    document.getElementById("previewRoyalOffer")
+        .textContent = data.offer;
+
+    document.getElementById("previewRoyalDescription")
+        .textContent = data.description;
+
+    document.getElementById("previewRoyalButton")
+        .textContent = data.buttonText || "Book Now";
+
+    document.getElementById("previewRoyalStatus")
+        .textContent = data.enabled
+            ? "Website visibility: Visible"
+            : "Website visibility: Hidden";
+
+    const benefitsList =
+        document.getElementById("previewRoyalBenefits");
+
+    benefitsList.replaceChildren();
+
+    data.benefits.split("\n")
+        .map(item => item.trim())
+        .filter(Boolean)
+        .forEach(item => {
+
+            const li = document.createElement("li");
+
+            li.textContent = item;
+
+            benefitsList.appendChild(li);
+        });
+
+    const image =
+        document.getElementById("previewRoyalImage");
+
+    image.hidden = true;
+    image.removeAttribute("src");
+
+    if (data.image) {
+
+        image.src = data.image;
+        image.alt = data.title;
+        image.hidden = false;
+    }
+
+    document.getElementById("royalPreview")
+        .hidden = false;
+}
+
+document.getElementById("previewRoyalImage")
+.addEventListener("error", event => {
+
+    event.target.hidden = true;
+});
+
+async function loadRoyalPackage() {
+
+    if (!isRoyalAdmin() || royalBusy) return;
+
+    const session = royalSession;
+
+    royalLoaded = false;
+
+    setRoyalBusy(true);
+
+    setRoyalMessage("Loading package settings...");
+
+    try {
+
+        const snapshot =
+            await getDocFromServer(royalRef);
+
+        if (
+            !isRoyalAdmin() ||
+            session !== royalSession
+        ) return;
+
+        const data = snapshot.exists()
+            ? snapshot.data()
+            : {
+                title: "Royal Nail Package",
+                buttonText: "Book Now",
+                enabled: true
+            };
+
+        Object.entries(royalFields).forEach(
+            ([key, id]) => {
+
+                document.getElementById(id).value =
+                    data[key] || "";
+            }
+        );
+
+        document.getElementById("royalEnabled")
+            .checked = data.enabled !== false;
+
+        royalLoaded = true;
+
+        setRoyalMessage(
+            snapshot.exists()
+                ? "Saved package loaded."
+                : "No package draft saved yet."
+        );
+
+    } catch (error) {
+
+        if (session !== royalSession) return;
+
+        setRoyalMessage(
+            "Loading failed: " + error.code,
+            "error"
+        );
+
+    } finally {
+
+        if (session === royalSession) {
+
+            setRoyalBusy(false);
+        }
+    }
+}
+
+royalForm.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        if (
+            !isRoyalAdmin() ||
+            royalBusy ||
+            !royalLoaded
+        ) return;
+
+        const session = royalSession;
+
+        const data = getRoyalData();
+
+        if (
+            !data.title ||
+            !data.price ||
+            !validRoyalImage(data.image)
+        ) {
+
+            setRoyalMessage(
+                "Enter package name, price and valid photo URL.",
+                "error"
+            );
+
+            return;
+        }
+
+        setRoyalBusy(true);
+
+        setRoyalMessage("Saving package draft...");
+
+        try {
+
+            await setDoc(
+                royalRef,
+                {
+                    ...data,
+                    updatedAt: serverTimestamp()
+                },
+                { merge: true }
+            );
+
+            if (
+                !isRoyalAdmin() ||
+                session !== royalSession
+            ) return;
+
+            showRoyalPreview();
+
+            setRoyalMessage(
+                "Royal Nail Package draft saved successfully.",
+                "success"
+            );
+
+        } catch (error) {
+
+            if (session !== royalSession) return;
+
+            setRoyalMessage(
+                "Save failed: " + error.code,
+                "error"
+            );
+
+        } finally {
+
+            if (session === royalSession) {
+
+                setRoyalBusy(false);
+            }
+        }
+    }
+);
+
+document.getElementById("previewRoyalButtonAction")
+.addEventListener("click", () => {
+
+    if (!isRoyalAdmin() || royalBusy) return;
+
+    if (royalForm.reportValidity()) {
+
+        showRoyalPreview();
+    }
+});
+
+document.getElementById("reloadRoyalButton")
+.addEventListener("click", () => {
+
+    if (!isRoyalAdmin() || royalBusy) return;
+
+    if (confirm("Discard unsaved package changes?")) {
+
+        document.getElementById("royalPreview")
+            .hidden = true;
+
+        loadRoyalPackage();
+    }
+});
+
+onAuthStateChanged(auth, user => {
+
+    royalSession++;
+
+    royalLoaded = false;
+
+    royalForm.reset();
+
+    setRoyalBusy(false);
+
+    setRoyalMessage("");
+
+    document.getElementById("royalPreview")
+        .hidden = true;
+
+    document.getElementById("previewRoyalImage")
+        .removeAttribute("src");
+
+    if (user?.uid === ADMIN_UID) {
+
+        loadRoyalPackage();
+    }
+});
+// ========================================
+// GALLERY MANAGEMENT
+// ========================================
+
+const galleryRef = collection(db, "gallery");
+
+const galleryForm = document.getElementById("galleryForm");
+const galleryList = document.getElementById("galleryList");
+const galleryMessage = document.getElementById("galleryMessage");
+const gallerySave = document.getElementById("gallerySave");
+
+let galleryEditId = null;
+let gallerySession = 0;
+let galleryBusy = false;
+
+function isGalleryAdmin() {
+    return auth.currentUser?.uid === ADMIN_UID;
+}
+
+function setGalleryMessage(message, type = "") {
+    galleryMessage.textContent = message;
+    galleryMessage.className = type;
+}
+
+function resetGalleryForm() {
+    galleryForm.reset();
+    galleryEditId = null;
+    gallerySave.textContent = "Add Photo";
+}
+
+function validGalleryURL(value) {
+    try {
+        return new URL(value).protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+async function loadGallery() {
+
+    if (!isGalleryAdmin()) return;
+
+    const session = gallerySession;
+
+    galleryList.textContent = "Loading gallery...";
+
+    try {
+
+        const snapshot = await getDocsFromServer(galleryRef);
+
+        if (!isGalleryAdmin() || session !== gallerySession) return;
+
+        galleryList.replaceChildren();
+
+        const photos = snapshot.docs.sort((a, b) =>
+            (a.data().order || 0) - (b.data().order || 0)
+            || a.id.localeCompare(b.id)
+        );
+
+        if (!photos.length) {
+            galleryList.textContent = "No gallery photos added yet.";
+            return;
+        }
+
+        photos.forEach(photo => {
+
+            const data = photo.data();
+
+            const card = document.createElement("div");
+            card.className = "gallery-item";
+
+            const image = document.createElement("img");
+
+            if (validGalleryURL(data.image)) {
+                image.src = data.image;
+            }
+
+            image.alt = data.title || "Gallery Photo";
+            image.loading = "lazy";
+
+            const title = document.createElement("h3");
+            title.textContent = data.title || "Gallery Photo";
+
+            const description = document.createElement("p");
+            description.textContent = data.description || "";
+
+            const order = document.createElement("p");
+            order.textContent = "Display Order: " + (data.order || 0);
+
+            const status = document.createElement("p");
+            status.textContent = data.visible === false
+                ? "Status: Hidden"
+                : "Status: Visible";
+
+            const actions = document.createElement("div");
+            actions.className = "service-actions";
+
+            const edit = document.createElement("button");
+            edit.textContent = "Edit";
+
+            edit.onclick = () => {
+
+                if (!isGalleryAdmin() || galleryBusy) return;
+
+                galleryEditId = photo.id;
+
+                document.getElementById("galleryTitle").value =
+                    data.title || "";
+
+                document.getElementById("galleryImage").value =
+                    data.image || "";
+
+                document.getElementById("galleryDescription").value =
+                    data.description || "";
+
+                document.getElementById("galleryOrder").value =
+                    data.order || 0;
+
+                document.getElementById("galleryVisible").checked =
+                    data.visible !== false;
+
+                gallerySave.textContent = "Update Photo";
+
+                galleryForm.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            };
+
+            const toggle = document.createElement("button");
+
+            toggle.textContent = data.visible === false
+                ? "Show"
+                : "Hide";
+
+            toggle.onclick = async () => {
+
+                if (!isGalleryAdmin() || galleryBusy) return;
+
+                galleryBusy = true;
+                gallerySave.disabled = true;
+
+                try {
+
+                    await updateDoc(doc(db, "gallery", photo.id), {
+                        visible: data.visible === false,
+                        updatedAt: serverTimestamp()
+                    });
+
+                    if (session !== gallerySession) return;
+
+                    if (galleryEditId === photo.id) {
+                        document.getElementById("galleryVisible").checked =
+                            data.visible === false;
+                    }
+
+                    setGalleryMessage(
+                        "Photo visibility updated.",
+                        "success"
+                    );
+
+                    await loadGallery();
+
+                } catch (error) {
+
+                    if (session !== gallerySession) return;
+
+                    setGalleryMessage(
+                        "Update failed: " + error.code,
+                        "error"
+                    );
+
+                } finally {
+
+                    if (session === gallerySession) {
+                        galleryBusy = false;
+                        gallerySave.disabled = false;
+                    }
+                }
+            };
+
+            const remove = document.createElement("button");
+
+            remove.textContent = "Delete";
+            remove.className = "delete-service";
+
+            remove.onclick = async () => {
+
+                if (!isGalleryAdmin() || galleryBusy) return;
+
+                if (!confirm("Delete this gallery photo permanently?")) return;
+
+                galleryBusy = true;
+                gallerySave.disabled = true;
+
+                try {
+
+                    await deleteDoc(doc(db, "gallery", photo.id));
+
+                    if (session !== gallerySession) return;
+
+                    if (galleryEditId === photo.id) {
+                        resetGalleryForm();
+                    }
+
+                    setGalleryMessage(
+                        "Photo deleted successfully.",
+                        "success"
+                    );
+
+                    await loadGallery();
+
+                } catch (error) {
+
+                    if (session !== gallerySession) return;
+
+                    setGalleryMessage(
+                        "Delete failed: " + error.code,
+                        "error"
+                    );
+
+                } finally {
+
+                    if (session === gallerySession) {
+                        galleryBusy = false;
+                        gallerySave.disabled = false;
+                    }
+                }
+            };
+
+            actions.append(edit, toggle, remove);
+
+            card.append(
+                image,
+                title,
+                description,
+                order,
+                status,
+                actions
+            );
+
+            galleryList.appendChild(card);
+        });
+
+    } catch (error) {
+
+        if (session !== gallerySession) return;
+
+        galleryList.textContent =
+            "Unable to load gallery: " + error.code;
+    }
+}
+
+galleryForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!isGalleryAdmin() || galleryBusy) return;
+
+    const session = gallerySession;
+
+    const data = {
+
+        title: document.getElementById("galleryTitle").value.trim(),
+
+        image: document.getElementById("galleryImage").value.trim(),
+
+        description: document.getElementById("galleryDescription").value.trim(),
+
+        order: Number(document.getElementById("galleryOrder").value),
+
+        visible: document.getElementById("galleryVisible").checked,
+
+        updatedAt: serverTimestamp()
+    };
+
+    if (
+        !data.title ||
+        !validGalleryURL(data.image) ||
+        !Number.isSafeInteger(data.order) ||
+        data.order < 0
+    ) {
+        setGalleryMessage(
+            "Enter a title, valid HTTPS photo URL and display order.",
+            "error"
+        );
+
+        return;
+    }
+
+    galleryBusy = true;
+    gallerySave.disabled = true;
+
+    try {
+
+        if (galleryEditId) {
+
+            await updateDoc(
+                doc(db, "gallery", galleryEditId),
+                data
+            );
+
+        } else {
+
+            await addDoc(galleryRef, {
+                ...data,
+                createdAt: serverTimestamp()
+            });
+        }
+
+        if (!isGalleryAdmin() || session !== gallerySession) return;
+
+        resetGalleryForm();
+
+        setGalleryMessage(
+            "Gallery photo saved successfully.",
+            "success"
+        );
+
+        await loadGallery();
+
+    } catch (error) {
+
+        if (session !== gallerySession) return;
+
+        setGalleryMessage(
+            "Save failed: " + error.code,
+            "error"
+        );
+
+    } finally {
+
+        if (session === gallerySession) {
+            galleryBusy = false;
+            gallerySave.disabled = false;
+        }
+    }
+});
+
+document.getElementById("galleryCancel")
+.addEventListener("click", () => {
+
+    if (!isGalleryAdmin() || galleryBusy) return;
+
+    resetGalleryForm();
+    setGalleryMessage("");
+});
+
+onAuthStateChanged(auth, user => {
+
+    gallerySession++;
+    galleryBusy = false;
+
+    resetGalleryForm();
+
+    galleryList.replaceChildren();
+
+    setGalleryMessage("");
+
+    gallerySave.disabled = user?.uid !== ADMIN_UID;
+
+    if (user?.uid === ADMIN_UID) {
+        loadGallery();
+    }
+});
+// ========================================
+// PREMIUM MEMBERSHIP MANAGEMENT
+// ========================================
+
+{
+    const ref = doc(db, "websiteDrafts", "premiumMembership");
+
+    const form = document.getElementById("membershipForm");
+    const save = document.getElementById("membershipSave");
+    const msg = document.getElementById("membershipMessage");
+    const preview = document.getElementById("membershipPreview");
+
+    let session = 0;
+
+    const fields = [
+        "title",
+        "subtitle",
+        "originalPrice",
+        "price",
+        "duration",
+        "offer",
+        "description",
+        "benefits",
+        "buttonText"
+    ];
+
+    const field = name =>
+        document.getElementById("membership_" + name);
+
+    function isAdmin() {
+        return auth.currentUser?.uid === ADMIN_UID;
+    }
+
+    function readData() {
+        const data = {};
+
+        fields.forEach(name => {
+            data[name] = field(name).value.trim();
+        });
+
+        data.enabled = field("enabled").checked;
+
+        return data;
+    }
+
+    function showPreview() {
+        const data = readData();
+
+        preview.replaceChildren();
+
+        function add(tag, value, className = "") {
+            if (!value) return;
+
+            const el = document.createElement(tag);
+
+            el.textContent = value;
+            el.className = className;
+
+            preview.appendChild(el);
+        }
+
+        add("h2", data.title);
+        add("p", data.subtitle);
+        add("p", data.offer, "membership-offer");
+        add("p", data.originalPrice, "membership-old-price");
+        add("h2", data.price, "membership-price");
+        add("p", data.duration);
+        add("p", data.description);
+
+        const list = document.createElement("ul");
+
+        data.benefits.split("\n").forEach(value => {
+            if (!value.trim()) return;
+
+            const li = document.createElement("li");
+
+            li.textContent = value.trim();
+
+            list.appendChild(li);
+        });
+
+        preview.appendChild(list);
+
+        add(
+            "span",
+            data.buttonText || "Join Now",
+            "membership-preview-button"
+        );
+
+        add(
+            "p",
+            data.enabled
+                ? "Website visibility: ON"
+                : "Website visibility: OFF"
+        );
+
+        preview.hidden = false;
+    }
+
+    async function loadMembership() {
+        if (!isAdmin()) return;
+
+        const current = session;
+
+        save.disabled = true;
+        msg.className = "";
+        msg.textContent = "Loading membership...";
+
+        try {
+            const snapshot = await getDocFromServer(ref);
+
+            if (!isAdmin() || current !== session) return;
+
+            const data = snapshot.exists()
+                ? snapshot.data()
+                : {
+                    title: "Premium Membership",
+                    buttonText: "Join Now",
+                    enabled: true
+                };
+
+            fields.forEach(name => {
+                field(name).value = data[name] ?? "";
+            });
+
+            field("enabled").checked = data.enabled !== false;
+
+            msg.textContent = "";
+            save.disabled = false;
+
+        } catch (error) {
+            if (current !== session) return;
+
+            msg.className = "error";
+            msg.textContent =
+                "Loading failed: " + error.code;
+        }
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (!isAdmin() || save.disabled) return;
+
+        const current = session;
+        const data = readData();
+
+        if (!data.title || !data.price || !data.duration) {
+            msg.className = "error";
+            msg.textContent =
+                "Enter membership name, price and duration.";
+            return;
+        }
+
+        save.disabled = true;
+        msg.className = "";
+        msg.textContent = "Saving membership draft...";
+
+        try {
+            await setDoc(
+                ref,
+                {
+                    ...data,
+                    updatedAt: serverTimestamp()
+                },
+                { merge: true }
+            );
+
+            if (!isAdmin() || current !== session) return;
+
+            msg.className = "success";
+
+            msg.textContent =
+                "Membership draft saved successfully.";
+
+            showPreview();
+
+        } catch (error) {
+            if (current !== session) return;
+
+            msg.className = "error";
+            msg.textContent =
+                "Save failed: " + error.code;
+
+        } finally {
+            if (isAdmin() && current === session) {
+                save.disabled = false;
+            }
+        }
+    });
+
+    document.getElementById("membershipPreviewButton")
+    .addEventListener("click", () => {
+        if (!isAdmin()) return;
+
+        if (form.reportValidity()) {
+            showPreview();
+        }
+    });
+
+    document.getElementById("membershipReload")
+    .addEventListener("click", () => {
+        if (!isAdmin() || save.disabled) return;
+
+        if (confirm("Discard unsaved membership changes?")) {
+            preview.hidden = true;
+            loadMembership();
+        }
+    });
+
+    onAuthStateChanged(auth, user => {
+        session++;
+
+        form.reset();
+        preview.hidden = true;
+        preview.replaceChildren();
+
+        msg.textContent = "";
+        save.disabled = true;
+
+        if (user?.uid === ADMIN_UID) {
+            loadMembership();
+        }
+    });
+}
+// ========================================
+// BOOKING FORM MANAGEMENT
+// ========================================
+
+const bookingConfigRef = doc(
+    db,
+    "websiteDrafts",
+    "bookingForm"
+);
+
+const bookingEditor =
+    document.getElementById("bookingEditor");
+
+const bookingFieldsList =
+    document.getElementById("bookingFieldsList");
+
+const bookingConfigMessage =
+    document.getElementById("bookingConfigMessage");
+
+const bookingConfigSave =
+    document.getElementById("bookingConfigSave");
+
+let bookingFields = [];
+let bookingConfigSession = 0;
+let bookingConfigLoaded = false;
+let bookingConfigBusy = false;
+
+const bookingFieldTypes = {
+    text: "Text",
+    email: "Email",
+    tel: "Phone Number",
+    date: "Date",
+    time: "Time",
+    select: "Dropdown",
+    textarea: "Long Text",
+    number: "Number"
+};
+
+function isBookingConfigAdmin() {
+    return auth.currentUser?.uid === ADMIN_UID;
+}
+
+function bookingConfigStatus(text, type = "") {
+    bookingConfigMessage.textContent = text;
+    bookingConfigMessage.className = type;
+}
+
+function defaultBookingFields() {
+
+    return [
+        {
+            id: "customerName",
+            label: "Full Name",
+            type: "text",
+            placeholder: "Enter your name",
+            required: true,
+            visible: true,
+            options: []
+        },
+        {
+            id: "phone",
+            label: "Phone Number",
+            type: "tel",
+            placeholder: "Enter phone number",
+            required: true,
+            visible: true,
+            options: []
+        },
+        {
+            id: "email",
+            label: "Email Address",
+            type: "email",
+            placeholder: "Enter email address",
+            required: false,
+            visible: true,
+            options: []
+        },
+        {
+            id: "service",
+            label: "Select Service",
+            type: "select",
+            placeholder: "Choose a service",
+            required: true,
+            visible: true,
+            options: []
+        },
+        {
+            id: "date",
+            label: "Appointment Date",
+            type: "date",
+            placeholder: "",
+            required: true,
+            visible: true,
+            options: []
+        },
+        {
+            id: "time",
+            label: "Appointment Time",
+            type: "time",
+            placeholder: "",
+            required: true,
+            visible: true,
+            options: []
+        },
+        {
+            id: "notes",
+            label: "Additional Notes",
+            type: "textarea",
+            placeholder: "Enter additional details",
+            required: false,
+            visible: true,
+            options: []
+        }
+    ];
+}
+
+function setBookingConfigBusy(busy) {
+
+    bookingConfigBusy = busy;
+
+    Array.from(
+        bookingEditor.elements
+    ).forEach(element => {
+        element.disabled =
+            busy || !bookingConfigLoaded;
+    });
+
+    document.getElementById(
+        "bookingConfigReload"
+    ).disabled = busy;
+
+    bookingConfigSave.disabled =
+        busy || !bookingConfigLoaded;
+}
+
+function bookingFieldControl(
+    container,
+    label,
+    value,
+    onChange,
+    type = "text"
+) {
+
+    const wrapper =
+        document.createElement("label");
+
+    const caption =
+        document.createElement("span");
+
+    caption.textContent = label;
+
+    const input =
+        document.createElement("input");
+
+    input.type = type;
+
+    if (type === "checkbox") {
+
+        input.checked = Boolean(value);
+        wrapper.className = "booking-toggle";
+
+    } else {
+
+        input.value = value || "";
+        input.maxLength = 200;
+    }
+
+    input.addEventListener("input", () => {
+
+        onChange(
+            type === "checkbox"
+                ? input.checked
+                : input.value
+        );
+
+    });
+
+    wrapper.append(caption, input);
+
+    container.appendChild(wrapper);
+
+    return input;
+}
+
+function renderBookingFields() {
+
+    bookingFieldsList.replaceChildren();
+
+    bookingFields.forEach((field, index) => {
+
+        const card =
+            document.createElement("div");
+
+        card.className = "booking-field-card";
+
+        const title =
+            document.createElement("h4");
+
+        title.textContent =
+            "Field " + (index + 1);
+
+        card.appendChild(title);
+
+        bookingFieldControl(
+            card,
+            "Field Name",
+            field.label,
+            value => field.label = value
+        );
+
+        const typeLabel =
+            document.createElement("label");
+
+        typeLabel.textContent = "Field Type";
+
+        const typeSelect =
+            document.createElement("select");
+
+        Object.entries(bookingFieldTypes)
+            .forEach(([value, label]) => {
+
+                const option =
+                    document.createElement("option");
+
+                option.value = value;
+                option.textContent = label;
+
+                typeSelect.appendChild(option);
+            });
+
+        typeSelect.value = field.type;
+
+        typeSelect.onchange = () => {
+
+            field.type = typeSelect.value;
+
+            renderBookingFields();
+        };
+
+        typeLabel.appendChild(typeSelect);
+
+        card.appendChild(typeLabel);
+
+        bookingFieldControl(
+            card,
+            "Placeholder",
+            field.placeholder,
+            value => field.placeholder = value
+        );
+
+        if (field.type === "select") {
+
+            const optionLabel =
+                document.createElement("label");
+
+            optionLabel.textContent =
+                "Dropdown Options — one per line";
+
+            const optionInput =
+                document.createElement("textarea");
+
+            optionInput.rows = 4;
+            optionInput.maxLength = 3000;
+
+            optionInput.value =
+                (field.options || []).join("\n");
+
+            optionInput.oninput = () => {
+
+                field.options = optionInput.value
+                    .split("\n")
+                    .map(item => item.trim())
+                    .filter(Boolean);
+            };
+
+            optionLabel.appendChild(optionInput);
+
+            card.appendChild(optionLabel);
+
+            if (field.id === "service") {
+
+                const hint =
+                    document.createElement("p");
+
+                hint.textContent =
+                    "Leave blank to use website services after integration.";
+
+                card.appendChild(hint);
+            }
+        }
+
+        bookingFieldControl(
+            card,
+            "Required Field",
+            field.required,
+            value => field.required = value,
+            "checkbox"
+        );
+
+        bookingFieldControl(
+            card,
+            "Show on Website",
+            field.visible,
+            value => field.visible = value,
+            "checkbox"
+        );
+
+        const actions =
+            document.createElement("div");
+
+        actions.className = "service-actions";
+
+        const up =
+            document.createElement("button");
+
+        up.type = "button";
+        up.textContent = "↑ Move Up";
+        up.disabled = index === 0;
+
+        up.onclick = () => {
+
+            if (
+                !isBookingConfigAdmin() ||
+                bookingConfigBusy ||
+                index === 0
+            ) return;
+
+            [
+                bookingFields[index - 1],
+                bookingFields[index]
+            ] = [
+                bookingFields[index],
+                bookingFields[index - 1]
+            ];
+
+            renderBookingFields();
+        };
+
+        const down =
+            document.createElement("button");
+
+        down.type = "button";
+        down.textContent = "↓ Move Down";
+
+        down.disabled =
+            index === bookingFields.length - 1;
+
+        down.onclick = () => {
+
+            if (
+                !isBookingConfigAdmin() ||
+                bookingConfigBusy ||
+                index >= bookingFields.length - 1
+            ) return;
+
+            [
+                bookingFields[index],
+                bookingFields[index + 1]
+            ] = [
+                bookingFields[index + 1],
+                bookingFields[index]
+            ];
+
+            renderBookingFields();
+        };
+
+        const remove =
+            document.createElement("button");
+
+        remove.type = "button";
+        remove.textContent = "Delete Field";
+        remove.className = "delete-service";
+
+        remove.onclick = () => {
+
+            if (
+                !isBookingConfigAdmin() ||
+                bookingConfigBusy
+            ) return;
+
+            if (!confirm("Delete this field?")) {
+                return;
+            }
+
+            bookingFields.splice(index, 1);
+
+            renderBookingFields();
+        };
+
+        actions.append(up, down, remove);
+
+        card.appendChild(actions);
+
+        bookingFieldsList.appendChild(card);
+    });
+
+    if (!bookingFields.length) {
+
+        bookingFieldsList.textContent =
+            "No booking fields added.";
+    }
+}
+
+document.getElementById("bookingAddField")
+.addEventListener("click", () => {
+
+    if (
+        !isBookingConfigAdmin() ||
+        !bookingConfigLoaded ||
+        bookingConfigBusy
+    ) return;
+
+    if (bookingFields.length >= 30) {
+
+        bookingConfigStatus(
+            "Maximum 30 fields allowed.",
+            "error"
+        );
+
+        return;
+    }
+
+    bookingFields.push({
+        id: "custom_" + crypto.randomUUID(),
+        label: "New Field",
+        type: "text",
+        placeholder: "",
+        required: false,
+        visible: true,
+        options: []
+    });
+
+    renderBookingFields();
+});
+
+function getBookingConfigData() {
+
+    return {
+        title: document.getElementById(
+            "bookingConfigTitle"
+        ).value.trim(),
+
+        description: document.getElementById(
+            "bookingConfigDescription"
+        ).value.trim(),
+
+        buttonText: document.getElementById(
+            "bookingConfigButtonText"
+        ).value.trim(),
+
+        buttonPosition: document.getElementById(
+            "bookingConfigButtonPosition"
+        ).value,
+
+        enabled: document.getElementById(
+            "bookingConfigEnabled"
+        ).checked,
+
+        fields: bookingFields.map(field => ({
+            id: field.id,
+            label: field.label.trim(),
+            type: field.type,
+            placeholder: field.placeholder || "",
+            required: Boolean(field.required),
+            visible: Boolean(field.visible),
+            options: field.options || []
+        }))
+    };
+}
+
+function validateBookingConfig(data) {
+
+    if (!data.title || !data.buttonText) {
+
+        bookingConfigStatus(
+            "Enter form title and button text.",
+            "error"
+        );
+
+        return false;
+    }
+
+    if (data.fields.some(field => !field.label)) {
+
+        bookingConfigStatus(
+            "Every field must have a name.",
+            "error"
+        );
+
+        return false;
+    }
+
+    if (
+        data.enabled &&
+        !data.fields.some(field => field.visible)
+    ) {
+
+        bookingConfigStatus(
+            "Keep at least one visible field.",
+            "error"
+        );
+
+        return false;
+    }
+
+    const invalidDropdown = data.fields.some(
+        field =>
+            field.visible &&
+            field.type === "select" &&
+            field.id !== "service" &&
+            field.options.length === 0
+    );
+
+    if (invalidDropdown) {
+
+        bookingConfigStatus(
+            "Add options to each visible dropdown.",
+            "error"
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+function showBookingConfigPreview() {
+
+    const data = getBookingConfigData();
+
+    if (!validateBookingConfig(data)) return;
+
+    const preview =
+        document.getElementById("bookingConfigPreview");
+
+    preview.replaceChildren();
+
+    const heading =
+        document.createElement("h2");
+
+    heading.textContent = data.title;
+
+    const description =
+        document.createElement("p");
+
+    description.textContent = data.description;
+
+    preview.append(heading, description);
+
+    if (!data.enabled) {
+
+        const status =
+            document.createElement("p");
+
+        status.textContent =
+            "Booking form is hidden on website.";
+
+        preview.appendChild(status);
+    }
+
+    const fieldsContainer =
+        document.createElement("div");
+
+    data.fields
+        .filter(field => field.visible)
+        .forEach(field => {
+
+            const label =
+                document.createElement("label");
+
+            label.textContent =
+                field.label +
+                (field.required ? " *" : "");
+
+            let input;
+
+            if (field.type === "textarea") {
+
+                input =
+                    document.createElement("textarea");
+
+                input.rows = 3;
+
+            } else if (field.type === "select") {
+
+                input =
+                    document.createElement("select");
+
+                const first =
+                    document.createElement("option");
+
+                first.value = "";
+
+                first.textContent =
+                    field.placeholder || "Select";
+
+                input.appendChild(first);
+
+                field.options.forEach(value => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = value;
+                    option.textContent = value;
+
+                    input.appendChild(option);
+                });
+
+            } else {
+
+                input =
+                    document.createElement("input");
+
+                input.type = field.type;
+            }
+
+            input.placeholder =
+                field.placeholder || "";
+
+            input.required = field.required;
+
+            label.appendChild(input);
+
+            fieldsContainer.appendChild(label);
+        });
+
+    const buttonWrapper =
+        document.createElement("div");
+
+    buttonWrapper.className =
+        "booking-preview-action";
+
+    const button =
+        document.createElement("button");
+
+    button.type = "button";
+    button.textContent = data.buttonText;
+
+    button.onclick = () => {
+
+        bookingConfigStatus(
+            "Preview only. No appointment submitted."
+        );
+    };
+
+    buttonWrapper.appendChild(button);
+
+    if (data.buttonPosition === "top") {
+
+        preview.append(
+            buttonWrapper,
+            fieldsContainer
+        );
+
+    } else {
+
+        buttonWrapper.style.textAlign =
+            data.buttonPosition === "bottom-left"
+                ? "left"
+                : data.buttonPosition === "bottom-right"
+                    ? "right"
+                    : "center";
+
+        preview.append(
+            fieldsContainer,
+            buttonWrapper
+        );
+    }
+
+    preview.hidden = false;
+}
+
+async function loadBookingConfig() {
+
+    if (
+        !isBookingConfigAdmin() ||
+        bookingConfigBusy
+    ) return;
+
+    const session = bookingConfigSession;
+
+    bookingConfigLoaded = false;
+
+    setBookingConfigBusy(true);
+
+    bookingConfigStatus(
+        "Loading booking form settings..."
+    );
+
+    try {
+
+        const snapshot =
+            await getDocFromServer(bookingConfigRef);
+
+        if (
+            !isBookingConfigAdmin() ||
+            session !== bookingConfigSession
+        ) return;
+
+        const data = snapshot.exists()
+            ? snapshot.data()
+            : {
+                title: "Book My Appointment",
+                description: "",
+                buttonText: "Book Appointment",
+                buttonPosition: "bottom-center",
+                enabled: true,
+                fields: defaultBookingFields()
+            };
+
+        document.getElementById(
+            "bookingConfigTitle"
+        ).value = data.title || "";
+
+        document.getElementById(
+            "bookingConfigDescription"
+        ).value = data.description || "";
+
+        document.getElementById(
+            "bookingConfigButtonText"
+        ).value = data.buttonText || "";
+
+        document.getElementById(
+            "bookingConfigButtonPosition"
+        ).value =
+            data.buttonPosition || "bottom-center";
+
+        document.getElementById(
+            "bookingConfigEnabled"
+        ).checked = data.enabled !== false;
+
+        bookingFields = Array.isArray(data.fields)
+            ? data.fields
+            : defaultBookingFields();
+
+        renderBookingFields();
+
+        bookingConfigLoaded = true;
+
+        bookingConfigStatus(
+            snapshot.exists()
+                ? "Saved booking form loaded."
+                : "Default booking fields loaded."
+        );
+
+    } catch (error) {
+
+        if (session !== bookingConfigSession) return;
+
+        bookingConfigStatus(
+            "Loading failed: " + error.code,
+            "error"
+        );
+
+    } finally {
+
+        if (session === bookingConfigSession) {
+
+            setBookingConfigBusy(false);
+
+            if (bookingConfigLoaded) {
+                renderBookingFields();
+            }
+        }
+    }
+}
+
+bookingEditor.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        if (
+            !isBookingConfigAdmin() ||
+            !bookingConfigLoaded ||
+            bookingConfigBusy
+        ) return;
+
+        const data = getBookingConfigData();
+
+        if (!validateBookingConfig(data)) return;
+
+        const session = bookingConfigSession;
+
+        setBookingConfigBusy(true);
+
+        bookingConfigStatus("Saving booking draft...");
+
+        try {
+
+            await setDoc(
+                bookingConfigRef,
+                {
+                    ...data,
+                    updatedAt: serverTimestamp()
+                },
+                { merge: true }
+            );
+
+            if (
+                !isBookingConfigAdmin() ||
+                session !== bookingConfigSession
+            ) return;
+
+            showBookingConfigPreview();
+
+            bookingConfigStatus(
+                "Booking form draft saved successfully.",
+                "success"
+            );
+
+        } catch (error) {
+
+            if (session !== bookingConfigSession) return;
+
+            bookingConfigStatus(
+                "Save failed: " + error.code,
+                "error"
+            );
+
+        } finally {
+
+            if (session === bookingConfigSession) {
+
+                setBookingConfigBusy(false);
+
+                renderBookingFields();
+            }
+        }
+    }
+);
+
+document.getElementById("bookingConfigPreviewButton")
+.addEventListener("click", () => {
+
+    if (
+        !isBookingConfigAdmin() ||
+        !bookingConfigLoaded ||
+        bookingConfigBusy
+    ) return;
+
+    showBookingConfigPreview();
+});
+
+document.getElementById("bookingConfigReload")
+.addEventListener("click", () => {
+
+    if (
+        !isBookingConfigAdmin() ||
+        bookingConfigBusy
+    ) return;
+
+    if (!confirm("Discard unsaved changes?")) return;
+
+    document.getElementById(
+        "bookingConfigPreview"
+    ).hidden = true;
+
+    loadBookingConfig();
+});
+
+onAuthStateChanged(auth, user => {
+
+    bookingConfigSession++;
+
+    bookingConfigLoaded = false;
+
+    bookingFields = [];
+
+    bookingEditor.reset();
+
+    bookingFieldsList.replaceChildren();
+
+    document.getElementById(
+        "bookingConfigPreview"
+    ).replaceChildren();
+
+    document.getElementById(
+        "bookingConfigPreview"
+    ).hidden = true;
+
+    setBookingConfigBusy(false);
+
+    bookingConfigStatus("");
+
+    if (user?.uid === ADMIN_UID) {
+
+        loadBookingConfig();
+    }
+});
+// ========================================
+// CUSTOMER REVIEWS MANAGEMENT
+// ========================================
+
+const customerReviewsRef = collection(db, "reviews");
+
+const customerReviewsList =
+    document.getElementById("customerReviewsList");
+
+const customerReviewsMessage =
+    document.getElementById("customerReviewsMessage");
+
+const customerReviewsFilter =
+    document.getElementById("customerReviewsFilter");
+
+const customerReviewsRefresh =
+    document.getElementById("customerReviewsRefresh");
+
+let customerReviewsData = [];
+let customerReviewsSession = 0;
+let customerReviewsBusy = false;
+let customerReviewsLoaded = false;
+
+function isCustomerReviewsAdmin() {
+    return auth.currentUser?.uid === ADMIN_UID;
+}
+
+function setCustomerReviewsMessage(message, type = "") {
+
+    customerReviewsMessage.textContent = message;
+    customerReviewsMessage.className = type;
+}
+
+function getCustomerReviewStatus(data) {
+
+    if (data.status === "approved") {
+        return "approved";
+    }
+
+    if (data.status === "hidden") {
+        return "hidden";
+    }
+
+    return "pending";
+}
+
+function renderCustomerReviews() {
+
+    if (!isCustomerReviewsAdmin()) return;
+
+    customerReviewsList.replaceChildren();
+
+    const filter = customerReviewsFilter.value;
+
+    const total = customerReviewsData.length;
+
+    const pending = customerReviewsData.filter(
+        item => getCustomerReviewStatus(item.data) === "pending"
+    ).length;
+
+    const approved = customerReviewsData.filter(
+        item => getCustomerReviewStatus(item.data) === "approved"
+    ).length;
+
+    const hidden = customerReviewsData.filter(
+        item => getCustomerReviewStatus(item.data) === "hidden"
+    ).length;
+
+    document.getElementById("reviewsTotal").textContent = total;
+
+    document.getElementById("reviewsPending").textContent = pending;
+
+    document.getElementById("reviewsApproved").textContent = approved;
+
+    document.getElementById("reviewsHidden").textContent = hidden;
+
+    if (!customerReviewsLoaded) {
+
+        customerReviewsList.textContent =
+            "Reviews have not been loaded.";
+
+        return;
+    }
+
+    const filteredReviews = customerReviewsData.filter(item => {
+
+        return filter === "all" ||
+            getCustomerReviewStatus(item.data) === filter;
+    });
+
+    if (!filteredReviews.length) {
+
+        customerReviewsList.textContent =
+            "No reviews found.";
+
+        return;
+    }
+
+    filteredReviews.forEach(item => {
+
+        const data = item.data;
+
+        const status = getCustomerReviewStatus(data);
+
+        const card = document.createElement("div");
+
+        card.className = "customer-review-card";
+
+        const name = document.createElement("h3");
+
+        name.textContent =
+            data.customerName || data.name || "Anonymous Customer";
+
+        const rating = document.createElement("div");
+
+        rating.className = "customer-review-stars";
+
+        const ratingNumber = Number(data.rating);
+
+        if (
+            Number.isInteger(ratingNumber) &&
+            ratingNumber >= 1 &&
+            ratingNumber <= 5
+        ) {
+
+            rating.textContent =
+                "★".repeat(ratingNumber) +
+                "☆".repeat(5 - ratingNumber);
+
+        } else {
+
+            rating.textContent = "Rating unavailable";
+        }
+
+        const review = document.createElement("p");
+
+        review.className = "customer-review-text";
+
+        review.textContent =
+            data.review || data.comment || data.message || "";
+
+        const service = document.createElement("p");
+
+        service.textContent =
+            "Service: " + (data.service || "Not specified");
+
+        const date = document.createElement("p");
+
+        date.className = "customer-review-date";
+
+        const reviewDate = data.createdAt?.toDate?.();
+
+        date.textContent = reviewDate
+            ? "Date: " + reviewDate.toLocaleString()
+            : "Date: Not available";
+
+        const statusLabel = document.createElement("span");
+
+        statusLabel.className =
+            "customer-review-status review-status-" + status;
+
+        statusLabel.textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+        const actions = document.createElement("div");
+
+        actions.className = "service-actions";
+
+        if (status !== "approved") {
+
+            const approveButton = document.createElement("button");
+
+            approveButton.textContent =
+                status === "hidden"
+                    ? "Show Review"
+                    : "Approve Review";
+
+            approveButton.className = "review-approve-button";
+
+            approveButton.disabled = customerReviewsBusy;
+
+            approveButton.onclick = () => {
+
+                changeCustomerReviewStatus(
+                    item.id,
+                    "approved"
+                );
+            };
+
+            actions.appendChild(approveButton);
+        }
+
+        if (status !== "hidden") {
+
+            const hideButton = document.createElement("button");
+
+            hideButton.textContent = "Hide Review";
+
+            hideButton.className = "review-hide-button";
+
+            hideButton.disabled = customerReviewsBusy;
+
+            hideButton.onclick = () => {
+
+                changeCustomerReviewStatus(
+                    item.id,
+                    "hidden"
+                );
+            };
+
+            actions.appendChild(hideButton);
+        }
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete Review";
+
+        deleteButton.className = "delete-service";
+
+        deleteButton.disabled = customerReviewsBusy;
+
+        deleteButton.onclick = () => {
+
+            deleteCustomerReview(item.id);
+        };
+
+        actions.appendChild(deleteButton);
+
+        card.append(
+            name,
+            rating,
+            review,
+            service,
+            date,
+            statusLabel,
+            actions
+        );
+
+        customerReviewsList.appendChild(card);
+    });
+}
+
+async function loadCustomerReviews() {
+
+    if (!isCustomerReviewsAdmin()) return;
+
+    const session = customerReviewsSession;
+
+    customerReviewsLoaded = false;
+
+    customerReviewsList.textContent =
+        "Loading customer reviews...";
+
+    try {
+
+        const snapshot = await getDocsFromServer(
+            customerReviewsRef
+        );
+
+        if (
+            !isCustomerReviewsAdmin() ||
+            session !== customerReviewsSession
+        ) return;
+
+        customerReviewsData = snapshot.docs.map(item => ({
+
+            id: item.id,
+
+            data: item.data()
+        }));
+
+        customerReviewsData.sort((a, b) => {
+
+            const first =
+                a.data.createdAt?.toMillis?.() || 0;
+
+            const second =
+                b.data.createdAt?.toMillis?.() || 0;
+
+            return second - first;
+        });
+
+        customerReviewsLoaded = true;
+
+        renderCustomerReviews();
+
+    } catch (error) {
+
+        if (session !== customerReviewsSession) return;
+
+        customerReviewsData = [];
+        customerReviewsLoaded = false;
+
+        renderCustomerReviews();
+
+        customerReviewsList.textContent =
+            "Unable to load reviews: " + error.code;
+    }
+}
+
+async function changeCustomerReviewStatus(id, status) {
+
+    if (
+        !isCustomerReviewsAdmin() ||
+        customerReviewsBusy ||
+        !customerReviewsLoaded
+    ) return;
+
+    if (!["approved", "hidden"].includes(status)) return;
+
+    const session = customerReviewsSession;
+
+    customerReviewsBusy = true;
+
+    customerReviewsRefresh.disabled = true;
+
+    renderCustomerReviews();
+
+    try {
+
+        await updateDoc(
+            doc(db, "reviews", id),
+            {
+                status: status,
+                updatedAt: serverTimestamp()
+            }
+        );
+
+        if (
+            !isCustomerReviewsAdmin() ||
+            session !== customerReviewsSession
+        ) return;
+
+        setCustomerReviewsMessage(
+            "Review status saved successfully.",
+            "success"
+        );
+
+        await loadCustomerReviews();
+
+    } catch (error) {
+
+        if (session !== customerReviewsSession) return;
+
+        setCustomerReviewsMessage(
+            "Update failed: " + error.code,
+            "error"
+        );
+
+    } finally {
+
+        if (session === customerReviewsSession) {
+
+            customerReviewsBusy = false;
+
+            customerReviewsRefresh.disabled = false;
+
+            renderCustomerReviews();
+        }
+    }
+}
+
+async function deleteCustomerReview(id) {
+
+    if (
+        !isCustomerReviewsAdmin() ||
+        customerReviewsBusy ||
+        !customerReviewsLoaded
+    ) return;
+
+    if (!confirm(
+        "Permanently delete this customer review?"
+    )) return;
+
+    const session = customerReviewsSession;
+
+    customerReviewsBusy = true;
+
+    customerReviewsRefresh.disabled = true;
+
+    renderCustomerReviews();
+
+    try {
+
+        await deleteDoc(
+            doc(db, "reviews", id)
+        );
+
+        if (
+            !isCustomerReviewsAdmin() ||
+            session !== customerReviewsSession
+        ) return;
+
+        setCustomerReviewsMessage(
+            "Review deleted successfully.",
+            "success"
+        );
+
+        await loadCustomerReviews();
+
+    } catch (error) {
+
+        if (session !== customerReviewsSession) return;
+
+        setCustomerReviewsMessage(
+            "Delete failed: " + error.code,
+            "error"
+        );
+
+    } finally {
+
+        if (session === customerReviewsSession) {
+
+            customerReviewsBusy = false;
+
+            customerReviewsRefresh.disabled = false;
+
+            renderCustomerReviews();
+        }
+    }
+}
+
+customerReviewsFilter.addEventListener(
+    "change",
+    () => {
+
+        if (!customerReviewsBusy) {
+
+            renderCustomerReviews();
+        }
+    }
+);
+
+customerReviewsRefresh.addEventListener(
+    "click",
+    async () => {
+
+        if (
+            !isCustomerReviewsAdmin() ||
+            customerReviewsBusy
+        ) return;
+
+        const session = customerReviewsSession;
+
+        customerReviewsBusy = true;
+
+        customerReviewsRefresh.disabled = true;
+
+        setCustomerReviewsMessage("");
+
+        try {
+
+            await loadCustomerReviews();
+
+        } finally {
+
+            if (session === customerReviewsSession) {
+
+                customerReviewsBusy = false;
+
+                customerReviewsRefresh.disabled = false;
+
+                renderCustomerReviews();
+            }
+        }
+    }
+);
+
+onAuthStateChanged(auth, async user => {
+
+    const session = ++customerReviewsSession;
+
+    customerReviewsBusy = false;
+
+    customerReviewsLoaded = false;
+
+    customerReviewsData = [];
+
+    customerReviewsList.replaceChildren();
+
+    customerReviewsFilter.value = "all";
+
+    setCustomerReviewsMessage("");
+
+    [
+        "reviewsTotal",
+        "reviewsPending",
+        "reviewsApproved",
+        "reviewsHidden"
+    ].forEach(id => {
+
+        document.getElementById(id).textContent = "0";
+    });
+
+    customerReviewsRefresh.disabled = true;
+
+    if (user?.uid === ADMIN_UID) {
+
+        customerReviewsBusy = true;
+
+        await loadCustomerReviews();
+
+        if (session !== customerReviewsSession) return;
+
+        customerReviewsBusy = false;
+
+        customerReviewsRefresh.disabled = false;
+
+        renderCustomerReviews();
+    }
+});
+</script>
+<style>
+#adminManagementMenu {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#adminManagementMenu button {
+    padding: 18px 10px;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #c9a45c;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+}
+
+#adminManagementMenu button:hover,
+#adminManagementMenu button.active {
+    background: #b38a46;
+    color: #ffffff;
+}
+
+.admin-manager-hidden {
+    display: none !important;
+}
+/* ======================================== */
+/* CREATIVE ADMIN PREMIUM THEME */
+/* ======================================== */
+
+:root {
+    --admin-text: #334155;
+    --admin-primary: #6366f1;
+    --admin-border: #e2e8f0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--admin-text);
+    background: linear-gradient(
+        135deg,
+        #f8fafc,
+        #ede9fe,
+        #dbeafe,
+        #fce7f3
+    );
+    background-attachment: fixed;
+}
+
+/* ADMIN LOGIN BACKGROUND */
+
+#loginSection {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            #bfdbfe 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            #fbcfe8 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #ede9fe,
+            #dbeafe
+        );
+}
+
+.login-box {
+    max-width: 420px;
+    padding: 38px 30px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid #ffffff;
+    border-radius: 26px;
+    box-shadow: 0 20px 60px #6366f126;
+    backdrop-filter: blur(18px);
+    animation: adminEntrance 0.6s ease;
+}
+
+.login-box::before {
+    content: "✦";
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #ddd6fe,
+        #bfdbfe
+    );
+    color: #6366f1;
+    font-size: 34px;
+}
+
+.login-box h1 {
+    color: #334155;
+    font-size: 27px;
+    letter-spacing: 1.5px;
+}
+
+.login-box > p {
+    color: #64748b;
+}
+
+.login-box input {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+#loginButton {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+    border-radius: 12px;
+    padding: 15px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px #6366f133;
+}
+
+/* ADMIN DASHBOARD BACKGROUND */
+
+#adminSection {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at top left,
+            #dbeafe,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            #fce7f3,
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #ede9fe
+        );
+}
+
+/* ADMIN HEADER */
+
+#adminSection header {
+    background: linear-gradient(
+        120deg,
+        #334155,
+        #475569
+    );
+    padding: 18px 25px;
+    box-shadow: 0 5px 20px #33415526;
+}
+
+#adminSection header strong {
+    letter-spacing: 1px;
+    font-size: 17px;
+}
+
+#logoutButton {
+    background: #64748b;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+}
+
+.dashboard {
+    max-width: 1250px;
+    padding: 25px;
+}
+
+.dashboard > h2 {
+    font-size: 28px;
+    color: #334155;
+    letter-spacing: 0.5px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard > .card {
+    background: rgba(255,255,255,0.94);
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #3341550d;
+    padding: 25px;
+}
+
+.dashboard > .card > h3 {
+    color: #334155;
+    margin-top: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard > .card:nth-of-type(1) {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #ede9fe
+    );
+    border-left: 5px solid #8b5cf6;
+}
+
+.dashboard > .card:nth-of-type(2) {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #dcfce7
+    );
+    border-left: 5px solid #22c55e;
+}
+
+/* COLORFUL MANAGEMENT MENU */
+
+#adminManagementMenu {
+    grid-template-columns:
+        repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+#adminManagementMenu button {
+    --tile: #ede9fe;
+    --accent: #6d28d9;
+
+    min-height: 85px;
+    padding: 18px 12px;
+    background: var(--tile);
+    color: #334155;
+    border: 1px solid #ffffff;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px #33415512;
+    transition: 0.25s ease;
+}
+
+#adminManagementMenu button:nth-child(1) {
+    --tile: #dbeafe;
+    --accent: #2563eb;
+}
+
+#adminManagementMenu button:nth-child(2) {
+    --tile: #dcfce7;
+    --accent: #15803d;
+}
+
+#adminManagementMenu button:nth-child(3) {
+    --tile: #ede9fe;
+    --accent: #7c3aed;
+}
+
+#adminManagementMenu button:nth-child(4) {
+    --tile: #fce7f3;
+    --accent: #be185d;
+}
+
+#adminManagementMenu button:nth-child(5) {
+    --tile: #fef3c7;
+    --accent: #a16207;
+}
+
+#adminManagementMenu button:nth-child(6) {
+    --tile: #ffedd5;
+    --accent: #c2410c;
+}
+
+#adminManagementMenu button:nth-child(7) {
+    --tile: #cffafe;
+    --accent: #0e7490;
+}
+
+#adminManagementMenu button:nth-child(8) {
+    --tile: #e0e7ff;
+    --accent: #4338ca;
+}
+
+#adminManagementMenu button:nth-child(9) {
+    --tile: #ccfbf1;
+    --accent: #0f766e;
+}
+
+#adminManagementMenu button:nth-child(10) {
+    --tile: #ffe4e6;
+    --accent: #be123c;
+}
+
+#adminManagementMenu button:hover,
+#adminManagementMenu button.active {
+    background: var(--accent);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #33415526;
+}
+
+/* FORM DESIGN */
+
+#adminSection input:not([type="checkbox"])
+:not([type="radio"]),
+#adminSection textarea,
+#adminSection select {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    color: #334155;
+    transition: 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+#adminSection button:not(
+    #adminManagementMenu button
+) {
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+button:not(:disabled):hover {
+    filter: brightness(1.04);
+}
+
+.service-item,
+.gallery-item,
+.booking-field-card,
+.customer-review-card {
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #3341550a;
+}
+
+/* SMOOTH ANIMATION */
+
+@keyframes adminEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        padding: 14px;
+    }
+
+    .dashboard > .card {
+        padding: 18px;
+    }
+
+    #adminSection header {
+        padding: 15px;
+    }
+
+    #adminSection header strong {
+        font-size: 13px;
+    }
+
+    #adminManagementMenu {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #adminManagementMenu button {
+        min-height: 75px;
+        font-size: 12px;
+    }
+
+    .login-box {
+        padding: 28px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-box {
+        animation: none;
+    }
+
+    #adminManagementMenu button {
+        transition: none;
+    }
+}
+
+/* END CREATIVE ADMIN PREMIUM THEME */
+</style>
+
+<script>
+(function () {
+
+    const dashboard = document.querySelector(
+        "#adminSection .dashboard"
+    );
+
+    if (!dashboard) return;
+
+    const managers = [
+        ["appointmentList", "Appointment Manager"],
+        ["newAppointmentForm", "Book New Appointment"],
+        ["appointmentCalendar", "Appointment Calendar"],
+        ["serviceForm", "Services Manager"],
+        ["brandingManagement", "Branding Manager"],
+        ["royalManagement", "Royal Nail Package"],
+        ["galleryManagement", "Gallery Manager"],
+        ["membershipManagement", "Premium Membership"],
+        ["bookingManagement", "Booking Form"],
+        ["customerReviewsManagement", "Customer Reviews"]
+    ];
+
+    const menu = document.createElement("div");
+    menu.id = "adminManagementMenu";
+
+    const panels = [];
+    const buttons = [];
+
+    function closeAllManagers() {
+        panels.forEach(panel => {
+            panel.classList.add(
+                "admin-manager-hidden"
+            );
+        });
+
+        buttons.forEach(button => {
+            button.classList.remove("active");
+            button.setAttribute(
+                "aria-expanded", "false"
+            );
+        });
+    }
+
+    managers.forEach(([id, name]) => {
+
+        const element = document.getElementById(id);
+
+        if (!element) return;
+
+        const panel = element.closest(".card");
+
+        if (!panel) return;
+
+        panels.push(panel);
+
+        panel.classList.add(
+            "admin-manager-hidden"
+        );
+
+        const button = document.createElement(
+            "button"
+        );
+
+        button.type = "button";
+        button.textContent = name;
+        button.setAttribute(
+            "aria-expanded", "false"
+        );
+
+        buttons.push(button);
+
+        button.addEventListener("click", function () {
+
+            const wasOpen = !panel.classList.contains(
+                "admin-manager-hidden"
+            );
+
+            closeAllManagers();
+
+            if (!wasOpen) {
+                panel.classList.remove(
+                    "admin-manager-hidden"
+                );
+
+                button.classList.add("active");
+
+                button.setAttribute(
+                    "aria-expanded", "true"
+                );
+            }
+
+        });
+
+        menu.appendChild(button);
+
+    });
+
+    if (panels.length) {
+        dashboard.insertBefore(menu, panels[0]);
+    }
+
+    document.getElementById("logoutButton")
+        ?.addEventListener(
+            "click", closeAllManagers
+        );
+
+})();
+</script>
+
+<style>
+#pnaSlotPopup {
+    position: fixed;
+    inset: 0;
+    width: min(420px, calc(100% - 32px));
+    max-height: 90vh;
+    margin: auto;
+    padding: 30px;
+    border: none;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #243247;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 25px 80px #00000040;
+}
+
+#pnaSlotPopup[open] {
+    animation: pnaPopupOpen .25s ease;
+}
+
+#pnaSlotPopup::backdrop {
+    background: rgba(15, 23, 42, .55);
+    backdrop-filter: blur(6px);
+}
+
+@keyframes pnaPopupOpen {
+    from {
+        opacity: 0;
+        transform: scale(.88);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#pnaPopupIcon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fce7f3;
+    font-size: 30px;
+}
+
+#pnaPopupTitle {
+    font-size: 24px;
+    margin: 0 0 12px;
+    font-weight: 800;
+}
+
+#pnaPopupMessage {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pna-popup-details {
+    background: #f8f1f5;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 22px 0;
+}
+
+#pnaPopupDate {
+    font-size: 15px;
+    font-weight: 600;
+    color: #914263;
+}
+
+#pnaPopupTime {
+    font-size: 30px;
+    font-weight: 800;
+    color: #914263;
+    margin-top: 8px;
+}
+
+.pna-popup-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+#pnaSlotPopup button {
+    flex: 1;
+    padding: 14px 8px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease;
+}
+
+#pnaSlotPopup button:hover {
+    transform: translateY(-2px);
+}
+
+#pnaPopupCancel {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+#pnaPopupConfirm {
+    background: linear-gradient(135deg,
+        #b95680, #91365d);
+    color: white;
+    border: none;
+}
+</style>
+
+<dialog id="pnaSlotPopup"
+        aria-labelledby="pnaPopupTitle">
+
+    <div id="pnaPopupIcon">🔒</div>
+
+    <h2 id="pnaPopupTitle"></h2>
+
+    <p id="pnaPopupMessage"></p>
+
+    <div class="pna-popup-details">
+        <div id="pnaPopupDate"></div>
+        <div id="pnaPopupTime"></div>
+    </div>
+
+    <div class="pna-popup-buttons">
+        <button type="button"
+                id="pnaPopupCancel">
+            Cancel
+        </button>
+
+        <button type="button"
+                id="pnaPopupConfirm">
+            Confirm
+        </button>
+    </div>
+
+</dialog>
+
+<script>
+window.pnaConfirmSlot = function (
+    date, time, isBlocked
+) {
+    return new Promise(resolve => {
+
+        const popup =
+            document.getElementById("pnaSlotPopup");
+
+        if (popup.open) {
+            resolve(false);
+            return;
+        }
+
+        const confirmButton =
+            document.getElementById("pnaPopupConfirm");
+
+        const cancelButton =
+            document.getElementById("pnaPopupCancel");
+
+        const action =
+            isBlocked ? "Unblock" : "Block";
+
+        document.getElementById(
+            "pnaPopupIcon"
+        ).textContent = isBlocked ? "🔓" : "🔒";
+
+        document.getElementById(
+            "pnaPopupTitle"
+        ).textContent = action + " Time Slot?";
+
+        document.getElementById(
+            "pnaPopupMessage"
+        ).textContent =
+            "Are you sure you want to " +
+            action.toLowerCase() +
+            " this appointment slot?";
+
+        const selectedDate =
+            new Date(date + "T00:00:00");
+
+        document.getElementById(
+            "pnaPopupDate"
+        ).textContent =
+            selectedDate.toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            });
+
+        const [hour, minute] =
+            time.split(":").map(Number);
+
+        document.getElementById(
+            "pnaPopupTime"
+        ).textContent =
+            (hour % 12 || 12) + ":" +
+            String(minute).padStart(2, "0") +
+            (hour >= 12 ? " PM" : " AM");
+
+        confirmButton.textContent =
+            action + " Slot";
+
+        confirmButton.style.background =
+            isBlocked
+            ? "linear-gradient(135deg,#22c55e,#15803d)"
+            : "linear-gradient(135deg,#b95680,#91365d)";
+
+        popup.returnValue = "cancel";
+
+        popup.addEventListener("close", () => {
+            resolve(popup.returnValue === "confirm");
+        }, { once: true });
+
+        confirmButton.onclick = () =>
+            popup.close("confirm");
+
+        cancelButton.onclick = () =>
+            popup.close("cancel");
+
+        popup.showModal();
+        cancelButton.focus();
+
+    });
+};
+</script>
+
+<style>
+
+/* PATEL NAIL ARTS
+   UNIVERSAL ROYAL FORM THEME */
+
+:root {
+    --form-navy: #14233c;
+    --form-navy-light: #263b58;
+    --form-gold: #d4af60;
+    --form-input: #fff0cb;
+    --form-label: #f4e5bc;
+    --form-text: #352a18;
+}
+
+/* ALL FORM BACKGROUNDS */
+
+#adminSection form,
+#loginSection .login-box {
+    background: linear-gradient(
+        145deg,
+        var(--form-navy),
+        var(--form-navy-light)
+    ) !important;
+
+    color: #ffffff !important;
+    border: 1px solid var(--form-gold) !important;
+    border-radius: 20px !important;
+    padding: 25px;
+    box-shadow: 0 12px 30px #14233c25;
+}
+
+/* LOGIN FORM */
+
+#loginSection #loginForm {
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* FORM HEADINGS AND LABELS */
+
+#adminSection form label,
+#adminSection form h1,
+#adminSection form h2,
+#adminSection form h3,
+#adminSection form h4,
+#loginSection label,
+#loginSection .login-box h1 {
+    color: var(--form-label) !important;
+    font-weight: 600;
+}
+
+/* FORM DESCRIPTION */
+
+#adminSection form p,
+#loginSection .login-box > p {
+    color: #e2e8f0 !important;
+}
+
+/* ALL GOLDEN INPUT BOXES */
+
+#adminSection input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="color"]):not([type="range"]),
+#adminSection textarea,
+#adminSection select,
+#loginForm input {
+    background: linear-gradient(
+        135deg,
+        #fff8e7,
+        var(--form-input)
+    ) !important;
+
+    color: var(--form-text) !important;
+    border: 1px solid #c9a354 !important;
+    border-radius: 12px !important;
+    padding: 13px 15px;
+    box-shadow: inset 0 2px 5px #b48b3012;
+    transition: 0.25s ease;
+}
+
+/* PLACEHOLDERS */
+
+#adminSection input::placeholder,
+#adminSection textarea::placeholder,
+#loginForm input::placeholder {
+    color: #89754e !important;
+    opacity: 1;
+}
+
+/* GOLDEN FOCUS EFFECT */
+
+#adminSection input:focus,
+#adminSection textarea:focus,
+#adminSection select:focus,
+#loginForm input:focus {
+    outline: none !important;
+    border-color: #e5bc63 !important;
+    box-shadow:
+        0 0 0 3px #d4af6040,
+        0 0 12px #d4af6030 !important;
+}
+
+/* DROPDOWN OPTIONS */
+
+#adminSection select option {
+    background: #fff0cb;
+    color: #352a18;
+}
+
+/* CHECKBOX AND RADIO */
+
+#adminSection input[type="checkbox"],
+#adminSection input[type="radio"] {
+    accent-color: var(--form-gold);
+}
+
+/* ALL FORM BUTTONS */
+
+#adminSection form button,
+#loginForm button {
+    background: linear-gradient(
+        135deg,
+        #f3dda0,
+        #d4af60,
+        #bc913d
+    ) !important;
+
+    color: #14233c !important;
+    border: 1px solid #e9c879 !important;
+    border-radius: 12px !important;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+/* BUTTON HOVER */
+
+#adminSection form button:not(:disabled):hover,
+#loginForm button:not(:disabled):hover {
+    background: #f3dda0 !important;
+    transform: translateY(-2px);
+}
+
+/* DISABLED BUTTONS */
+
+#adminSection form button:disabled,
+#loginForm button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* DYNAMIC BOOKING FIELD FORMS */
+
+#adminSection .booking-field-card {
+    background: linear-gradient(
+        145deg,
+        #14233c,
+        #263b58
+    ) !important;
+
+    color: #ffffff !important;
+    border: 1px solid #d4af60 !important;
+    border-radius: 15px !important;
+}
+
+/* FORM DIVIDERS */
+
+#adminSection form hr {
+    border: none;
+    border-top: 1px solid #d4af6060;
+    margin: 22px 0;
+}
+
+/* SUCCESS AND ERROR */
+
+#adminSection form .success,
+#loginSection .success {
+    color: #86efac !important;
+}
+
+#adminSection form .error,
+#loginSection .error {
+    color: #fca5a5 !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    #adminSection form,
+    #loginSection .login-box {
+        padding: 18px;
+        border-radius: 16px !important;
+    }
+}
+
+/* END UNIVERSAL ROYAL FORM THEME */
+
+</style>
+
+<style>
+
+/* ADMIN LIGHT / DARK MODE */
+
+#adminHeaderActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#adminThemeToggle {
+    background: #d4af60;
+    color: #14233c;
+    border: 1px solid #f3dda0;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#adminThemeToggle:hover {
+    background: #f3dda0;
+    transform: translateY(-2px);
+}
+
+/* DARK MODE BACKGROUND */
+
+body.pna-dark {
+    background: #0b1220 !important;
+    color: #e2e8f0;
+}
+
+body.pna-dark #adminSection {
+    background: #0b1220 !important;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+body.pna-dark #adminSection header {
+    background: linear-gradient(
+        135deg,
+        #14233c,
+        #263b58
+    ) !important;
+
+    border-bottom: 1px solid #d4af60;
+}
+
+body.pna-dark .dashboard {
+    background: transparent !important;
+}
+
+body.pna-dark .dashboard > h2 {
+    color: #f4e5bc !important;
+}
+
+/* DARK DASHBOARD CARDS */
+
+body.pna-dark .dashboard > .card {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+    box-shadow: 0 8px 25px #00000040;
+}
+
+body.pna-dark .dashboard > .card > h3 {
+    color: #f4e5bc !important;
+    border-bottom-color: #475569;
+}
+
+body.pna-dark #adminSection .service-item,
+body.pna-dark #adminSection .gallery-item,
+body.pna-dark #adminSection .customer-review-card,
+body.pna-dark #adminSection .review-stat-card {
+    background: #263449 !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+body.pna-dark #adminSection .service-item h3,
+body.pna-dark #adminSection .gallery-item h3,
+body.pna-dark #adminSection .customer-review-card h3,
+body.pna-dark #adminSection .review-stat-card span,
+body.pna-dark #adminSection .review-stat-card p {
+    color: #f4e5bc !important;
+}
+
+/* DARK MANAGEMENT MENU */
+
+body.pna-dark #adminManagementMenu button {
+    background: #263449;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 5px 15px #00000025;
+}
+
+body.pna-dark #adminManagementMenu button:hover,
+body.pna-dark #adminManagementMenu button.active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+/* DARK CALENDAR */
+
+body.pna-dark .calendar-available {
+    background: #163b30 !important;
+    color: #bbf7d0 !important;
+    border-color: #22c55e !important;
+}
+
+body.pna-dark .calendar-booked {
+    background: #451f2b !important;
+    color: #fecaca !important;
+    border-color: #ef4444 !important;
+}
+
+body.pna-dark .calendar-blocked {
+    background: #3f3520 !important;
+    color: #fde68a !important;
+    border-color: #d4af60 !important;
+}
+
+body.pna-dark .calendar-slot strong {
+    color: inherit !important;
+}
+
+/* DARK STATUS MESSAGES */
+
+body.pna-dark #adminSection .success {
+    color: #86efac !important;
+}
+
+body.pna-dark #adminSection .error {
+    color: #fca5a5 !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    #adminSection header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    #adminHeaderActions {
+        gap: 8px;
+    }
+
+    #adminThemeToggle {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+</style>
+
+<script>
+(function () {
+
+    const themeButton =
+        document.getElementById("adminThemeToggle");
+
+    if (!themeButton) return;
+
+    const storageKey = "pnaAdminTheme";
+
+    let savedTheme = "light";
+
+    try {
+        savedTheme =
+            localStorage.getItem(storageKey) || "light";
+    } catch (error) {
+        savedTheme = "light";
+    }
+
+    function applyTheme(theme) {
+
+        const isDark = theme === "dark";
+
+        document.body.classList.toggle(
+            "pna-dark",
+            isDark
+        );
+
+        themeButton.textContent = isDark
+            ? "☀️ Light Mode"
+            : "🌙 Dark Mode";
+
+        themeButton.setAttribute(
+            "aria-pressed",
+            String(isDark)
+        );
+
+        try {
+            localStorage.setItem(
+                storageKey,
+                isDark ? "dark" : "light"
+            );
+        } catch (error) {
+            console.warn("Theme preference not saved.");
+        }
+    }
+
+    themeButton.addEventListener("click", function () {
+
+        const isDark =
+            document.body.classList.contains("pna-dark");
+
+        applyTheme(isDark ? "light" : "dark");
+
+    });
+
+    applyTheme(savedTheme);
+
+})();
+</script>
+
+</body>
+</html>
