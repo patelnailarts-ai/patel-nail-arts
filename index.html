@@ -26,14 +26,14 @@
       content="Creative design, professional printing and complete business branding solutions.">
 
 <meta property="og:image"
-      content="NEW LOGO 01.png">
+      content="images/NEW LOGO 01.png">
 
 <link rel="icon"
       type="image/png"
-      href="NEW LOGO 01.png">
+      href="images/NEW LOGO 01.png">
 
 <link rel="apple-touch-icon"
-      href="NEW LOGO 01.png">
+      href="images/NEW LOGO 01.png">
 
 <script type="application/ld+json">
 {
@@ -1091,8 +1091,6 @@ header {
     width: 100%;
     height: 100%;
 
-    background-image:
-        url("images/Patel Nail Arts Golden Nail Salon Animation.gif");
 
     background-size: cover;
     background-position: center;
@@ -3273,7 +3271,7 @@ body:has(#royalServicePopup[open]) {
      class="website-loader"
      aria-hidden="true">
 
-    <img src="NEW LOGO 01.png"
+    <img src="images/NEW LOGO 01.png"
          alt=""
          width="120"
          height="120">
@@ -3323,7 +3321,7 @@ body:has(#royalServicePopup[open]) {
 
     <div class="brand">
 
-        <img src="NEW LOGO 01.png"
+        <img src="images/NEW LOGO 01.png"
              alt="Patel Nail Arts Logo"
              class="logo"
              width="60"
@@ -3397,7 +3395,7 @@ body:has(#royalServicePopup[open]) {
     <div class="hero-content">
 
 
-        <img src="NEW LOGO 01.png"
+        <img src="images/NEW LOGO 01.png"
              class="hero-logo"
              alt="Patel Nail Arts"
              width="140"
@@ -3568,8 +3566,7 @@ body:has(#royalServicePopup[open]) {
 </div>
 
 </div>
-</div>
-
+        <div class="hero-actions"></div>
     </div>
 
 </section>
@@ -3747,9 +3744,9 @@ body:has(#royalServicePopup[open]) {
         <div class="service-card"
              data-category="logo">
 
-            <a href="logo.png">
+            <a href="images/logo.png">
 
-                <img src="logo.png"
+                <img src="images/logo.png"
                      alt="Logo Design"
                      class="gallery-image"
                      loading="lazy"
@@ -3764,9 +3761,9 @@ body:has(#royalServicePopup[open]) {
         <div class="service-card"
              data-category="branding">
 
-            <a href="NEW LOGO 01.png">
+            <a href="images/NEW LOGO 01.png">
 
-                <img src="NEW LOGO 01.png"
+                <img src="images/NEW LOGO 01.png"
                      alt="Brand Design"
                      class="gallery-image"
                      loading="lazy"
@@ -5394,9 +5391,8 @@ document.addEventListener("DOMContentLoaded", function() {
         );
     });
 
-    navigation.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", closeMenu);
+    navigation.addEventListener("click", function (event) {
+        if (event.target.closest("a")) closeMenu();
     });
 
     document.addEventListener("keydown", function(e) {
@@ -6929,6 +6925,9 @@ header #mainNavigation a.active-nav {
 
     header #mainNavigation a {
         width: 100%;
+        height: 65px;
+        padding: 0 12% 0 32%;
+        line-height: 1.15;
     }
 }
 
@@ -6949,7 +6948,7 @@ header #mainNavigation a.active-nav {
 
     <div class="pna-layout">
 
-        <img src="NEW LOGO 01.png"
+        <img src="images/NEW LOGO 01.png"
              alt="Patel Nail Arts">
 
         <form id="pnaBookingForm">
@@ -7314,7 +7313,8 @@ pnaUpdatePrice();
             customer_email: f.get("email"),
             customer_phone: f.get("phone"),
             service: f.get("service"),
-            <p><strong>📍 Location:</strong> Lancaster, PA</p>
+            location: "Lancaster, PA",
+            appointment_date: f.get("date"),
             appointment_time: f.get("time"),
 reminder_email:
     f.get("reminder_email") === "yes"
@@ -7421,9 +7421,9 @@ document.getElementById("pnaOptionalSms")
 </script>
 <style>
 
-/* ALL 8 NAIL BUTTONS IN ONE LINE */
+/* Desktop nail-shaped navigation */
 
-@media (min-width: 1101px) {
+@media (min-width: 1200px) {
 
     header #mainNavigation {
         display: flex !important;
@@ -7816,16 +7816,6 @@ margin: 0 auto;
         }
     ];
 
-    // ADD FUTURE IMAGE FILE PATHS HERE
-
-    const photos = {
-        french: ["", "", "", ""],
-        acrylic: ["", "", "", ""],
-        gel: ["", "", "", ""],
-        ombre: ["", "", "", ""],
-        chrome: ["", "", "", ""],
-        bridal: ["", "", "", ""]
-    };
 
     const list = document.getElementById("pnsList");
     const search = document.getElementById("pnsSearch");
@@ -7859,7 +7849,7 @@ margin: 0 auto;
             const card = document.createElement("article");
             card.className = "pns-card";
 
-            const image = photos[category.id][index];
+            const image = `images/${category.id}-${index + 1}.webp`;
 
             card.innerHTML = `
                 <div class="pns-photo">
@@ -7888,17 +7878,15 @@ margin: 0 auto;
                 </button>
             `;
 
-            if (image) {
-                const photo = document.createElement("img");
-                photo.src = image;
-                photo.alt = design[0];
-                photo.loading = "lazy";
-
-                photo.onload = function () {
-                    card.querySelector(".pns-photo")
-                        .replaceChildren(photo);
-                };
-            }
+            const slot = card.querySelector(".pns-photo");
+            const fallback = [...slot.childNodes];
+            const photo = document.createElement("img");
+            photo.alt = design[0];
+            photo.loading = "lazy";
+            photo.decoding = "async";
+            photo.addEventListener("error", () => slot.replaceChildren(...fallback), { once: true });
+            photo.src = image;
+            slot.replaceChildren(photo);
 
             card.querySelector("button")
                 .addEventListener("click", function () {
@@ -8302,7 +8290,6 @@ body {
 
 .royal-background {
     background-image:
-                url("images/royal-light-background.webp"),
         linear-gradient(135deg,
             #fffdf8,
             #f5e7cc,
@@ -8687,7 +8674,7 @@ const sloganElement =
             sloganElement?.textContent.trim()
             || "Where Every Nail Becomes a Masterpiece.",
 
-        logo: "NEW LOGO 01.png",
+        logo: "images/NEW LOGO 01.png",
 
         homeDescription: ""
 
@@ -9322,75 +9309,5 @@ footer,
     background: rgba(80, 32, 57, .38);
 }
 </style>
-<script>
-(async function loadNailServicePhotos() {
-    const menu = document.getElementById("pnaServiceMenu");
-    if (!menu) return;
-
-    const photoCards = menu.querySelectorAll("details[data-category] .pns-card");
-    if (!photoCards.length) return;
-
-    try {
-        const response = await fetch("./nail-service-photos%20(1).zip");
-        if (!response.ok) {
-            throw new Error("Photo ZIP could not be loaded.");
-        }
-
-        const bytes = await response.arrayBuffer();
-        const view = new DataView(bytes);
-        const decoder = new TextDecoder();
-        const photos = new Map();
-
-        // The supplied ZIP stores each WebP without additional compression.
-        let offset = 0;
-        while (
-            offset + 30 <= view.byteLength &&
-            view.getUint32(offset, true) === 0x04034b50
-        ) {
-            const flags = view.getUint16(offset + 6, true);
-            const method = view.getUint16(offset + 8, true);
-            const size = view.getUint32(offset + 18, true);
-            const nameLength = view.getUint16(offset + 26, true);
-            const extraLength = view.getUint16(offset + 28, true);
-            const nameStart = offset + 30;
-            const dataStart = nameStart + nameLength + extraLength;
-            const dataEnd = dataStart + size;
-
-            if ((flags & 9) || method !== 0 || dataEnd > view.byteLength) {
-                throw new Error("Use the supplied nail-service-photos.zip.");
-            }
-
-            const name = decoder.decode(
-                new Uint8Array(bytes, nameStart, nameLength)
-            );
-            photos.set(name, new Blob(
-                [new Uint8Array(bytes, dataStart, size)],
-                { type: "image/webp" }
-            ));
-            offset = dataEnd;
-        }
-
-        for (const section of menu.querySelectorAll("details[data-category]")) {
-            const category = section.dataset.category;
-            const serviceName = section.querySelector("summary").textContent.trim();
-
-            section.querySelectorAll(".pns-photo").forEach((slot, index) => {
-                const number = index + 1;
-                const file = photos.get(`${category}/${category}-${number}.webp`);
-                if (!file) return;
-
-                const photo = document.createElement("img");
-                photo.alt = `${serviceName} – example ${number}`;
-                photo.loading = "lazy";
-                photo.decoding = "async";
-                photo.src = URL.createObjectURL(file);
-                slot.replaceChildren(photo);
-            });
-        }
-    } catch (error) {
-        console.warn("Nail service photos:", error.message);
-    }
-})();
-</script>
 </body>
 </html>
