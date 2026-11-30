@@ -26,14 +26,14 @@
       content="Creative design, professional printing and complete business branding solutions.">
 
 <meta property="og:image"
-      content="./logo (3).png">
+      content="images/logo (3).png">
 
 <link rel="icon"
       type="image/png"
-      href="./logo (3).png">
+      href="images/logo (3).png">
 
 <link rel="apple-touch-icon"
-      href="./logo (3).png">
+      href="images/logo (3).png">
 
 <script type="application/ld+json">
 {
@@ -3271,7 +3271,7 @@ body:has(#royalServicePopup[open]) {
      class="website-loader"
      aria-hidden="true">
 
-    <img src="./logo (3).png"
+    <img src="images/logo (3).png"
          alt=""
          width="120"
          height="120">
@@ -3321,7 +3321,7 @@ body:has(#royalServicePopup[open]) {
 
     <div class="brand">
 
-        <img src="./logo (3).png"
+        <img src="images/logo (3).png"
              alt="Patel Nail Arts Logo"
              class="logo"
              width="60"
@@ -3338,9 +3338,10 @@ body:has(#royalServicePopup[open]) {
 
             <option value="en">English</option>
 
-            <option value="gu">ગુજરાતી</option>
+            <option value="es" lang="es">Español</option>
 
-            <option value="hi">हिन्दी</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="ne" lang="ne">नेपाली</option>
 
         </select>
 
@@ -3395,7 +3396,7 @@ body:has(#royalServicePopup[open]) {
     <div class="hero-content">
 
 
-        <img src="./logo (3).png"
+        <img src="images/logo (3).png"
              class="hero-logo"
              alt="Patel Nail Arts"
              width="140"
@@ -3652,7 +3653,7 @@ body:has(#royalServicePopup[open]) {
                 Final quote subject to confirmation.
             </p>
 
-            <button type="button" id="pnsBook">
+            <button type="button" id="pnsBook" data-i18n="requestQuote">
                 Book My Appointment
             </button>
 
@@ -3744,9 +3745,9 @@ body:has(#royalServicePopup[open]) {
         <div class="service-card"
              data-category="logo">
 
-            <a href="./logo (3).png">
+            <a href="images/logo (3).png">
 
-                <img src="./logo (3).png"
+                <img src="images/logo (3).png"
                      alt="Logo Design"
                      class="gallery-image"
                      loading="lazy"
@@ -3857,7 +3858,7 @@ body:has(#royalServicePopup[open]) {
             Final price depends on your nail design.
         </p>
 
-        <button type="button" id="pnaPriceBook">
+        <button type="button" id="pnaPriceBook" data-i18n="requestQuote">
             Book My Appointment
         </button>
 
@@ -5939,79 +5940,157 @@ if (document.readyState === "loading") {
     ================================= */
 
     const translations = {
+    "en": {
+        "home": "Home",
+        "about": "About",
+        "services": "Services",
+        "gallery": "Gallery",
+        "contact": "Contact",
+        "pricing": "Pricing",
+        "getQuote": "Book Your Appointment",
+        "ourServices": "Our Services",
+        "ourGallery": "Our Gallery",
+        "packages": "Royal Nail Packages",
+        "ourPricing": "Our Pricing",
+        "requestQuote": "Book My Appointment",
+        "contactUs": "Contact Us",
+        "aboutUs": "About Patel Nail Arts",
+        "reviews": "Customer Reviews",
+        "service": "Service",
+        "name": "Name",
+        "phone": "Phone Number",
+        "email": "Email Address",
+        "date": "Preferred date",
+        "time": "Preferred time",
+        "customize": "Customize Your Service",
+        "quantity": "Quantity",
+        "package": "Design Package",
+        "tip": "Tip / Gratuity (Optional)",
+        "summary": "Live Price Summary",
+        "base": "Base Price",
+        "subtotal": "Subtotal",
+        "discount": "Automatic Discount",
+        "rush": "Rush Service",
+        "tax": "Estimated Sales Tax",
+        "optionalTip": "Optional Tip",
+        "total": "Estimated Total",
+        "sms": "Text Appointment Request",
+        "submitted": "Submitted"
+    },
+    "es": {
+        "home": "Inicio",
+        "about": "Nosotros",
+        "services": "Servicios",
+        "gallery": "Galería",
+        "contact": "Contacto",
+        "pricing": "Precios",
+        "getQuote": "Reserva tu cita",
+        "ourServices": "Nuestros servicios",
+        "ourGallery": "Nuestra galería",
+        "packages": "Paquetes Royal de uñas",
+        "ourPricing": "Nuestros precios",
+        "requestQuote": "Reservar mi cita",
+        "contactUs": "Contáctanos",
+        "aboutUs": "Sobre Patel Nail Arts",
+        "reviews": "Opiniones de clientes",
+        "service": "Servicio",
+        "name": "Nombre",
+        "phone": "Número de teléfono",
+        "email": "Correo electrónico",
+        "date": "Fecha preferida",
+        "time": "Hora preferida",
+        "customize": "Personaliza tu servicio",
+        "quantity": "Cantidad",
+        "package": "Paquete de diseño",
+        "tip": "Propina (opcional)",
+        "summary": "Resumen de precios",
+        "base": "Precio base",
+        "subtotal": "Subtotal",
+        "discount": "Descuento automático",
+        "rush": "Servicio urgente",
+        "tax": "Impuesto estimado",
+        "optionalTip": "Propina opcional",
+        "total": "Total estimado",
+        "sms": "Enviar solicitud por SMS",
+        "submitted": "Enviada"
+    },
+    "hi": {
+        "home": "होम",
+        "about": "हमारे बारे में",
+        "services": "सेवाएँ",
+        "gallery": "गैलरी",
+        "contact": "संपर्क",
+        "pricing": "कीमतें",
+        "getQuote": "अपॉइंटमेंट बुक करें",
+        "ourServices": "हमारी सेवाएँ",
+        "ourGallery": "हमारी गैलरी",
+        "packages": "रॉयल नेल पैकेज",
+        "ourPricing": "हमारी कीमतें",
+        "requestQuote": "मेरा अपॉइंटमेंट बुक करें",
+        "contactUs": "हमसे संपर्क करें",
+        "aboutUs": "Patel Nail Arts के बारे में",
+        "reviews": "ग्राहकों की राय",
+        "service": "सेवा",
+        "name": "नाम",
+        "phone": "फ़ोन नंबर",
+        "email": "ईमेल पता",
+        "date": "पसंदीदा तारीख",
+        "time": "पसंदीदा समय",
+        "customize": "सेवा के विकल्प चुनें",
+        "quantity": "मात्रा",
+        "package": "डिज़ाइन पैकेज",
+        "tip": "टिप (वैकल्पिक)",
+        "summary": "कीमत का विवरण",
+        "base": "मूल कीमत",
+        "subtotal": "उप-योग",
+        "discount": "स्वचालित छूट",
+        "rush": "त्वरित सेवा",
+        "tax": "अनुमानित बिक्री कर",
+        "optionalTip": "वैकल्पिक टिप",
+        "total": "अनुमानित कुल",
+        "sms": "एसएमएस से अनुरोध भेजें",
+        "submitted": "अनुरोध भेजा गया"
+    },
+    "ne": {
+        "home": "गृहपृष्ठ",
+        "about": "हाम्रो बारेमा",
+        "services": "सेवाहरू",
+        "gallery": "ग्यालरी",
+        "contact": "सम्पर्क",
+        "pricing": "मूल्य",
+        "getQuote": "अपोइन्टमेन्ट बुक गर्नुहोस्",
+        "ourServices": "हाम्रा सेवाहरू",
+        "ourGallery": "हाम्रो ग्यालरी",
+        "packages": "रोयल नेल प्याकेजहरू",
+        "ourPricing": "हाम्रा मूल्यहरू",
+        "requestQuote": "मेरो अपोइन्टमेन्ट बुक गर्नुहोस्",
+        "contactUs": "हामीलाई सम्पर्क गर्नुहोस्",
+        "aboutUs": "Patel Nail Arts बारे",
+        "reviews": "ग्राहकका समीक्षा",
+        "service": "सेवा",
+        "name": "नाम",
+        "phone": "फोन नम्बर",
+        "email": "इमेल ठेगाना",
+        "date": "रुचाइएको मिति",
+        "time": "रुचाइएको समय",
+        "customize": "सेवाका विकल्प छान्नुहोस्",
+        "quantity": "परिमाण",
+        "package": "डिजाइन प्याकेज",
+        "tip": "टिप (ऐच्छिक)",
+        "summary": "मूल्य विवरण",
+        "base": "आधार मूल्य",
+        "subtotal": "उपजम्मा",
+        "discount": "स्वचालित छुट",
+        "rush": "द्रुत सेवा",
+        "tax": "अनुमानित बिक्री कर",
+        "optionalTip": "ऐच्छिक टिप",
+        "total": "अनुमानित जम्मा",
+        "sms": "एसएमएसबाट अनुरोध पठाउनुहोस्",
+        "submitted": "अनुरोध पठाइयो"
+    }
+};
 
-        en: {
-            home: "Home",
-            about: "About",
-            services: "Services",
-            gallery: "Gallery",
-            contact: "Contact",
-            pricing: "Pricing",
-            getQuote: "Book Your Appointment",
-            explore: "Explore Our Services",
-            tagline: "Your One Stop Solution for Graphic Design, Printing & Branding",
-            ourServices: "Our Services",
-            ourGallery: "Our Gallery",
-            packages: "Royal Nail Packages",
-            ourPricing: "Our Pricing",
-            requestQuote: "Book My Appointment",
-            contactUs: "Contact Us",
-            aboutUs: "About Patel Nail Arts",
-            process: "How We Work",
-            reviews: "Customer Reviews",
-            faq: "Frequently Asked Questions",
-            calculator: "Instant Price Calculator",
-            bookNow: "Book Now"
-        },
-
-        gu: {
-            home: "હોમ",
-            about: "અમારા વિશે",
-            services: "સેવાઓ",
-            gallery: "ગેલેરી",
-            contact: "સંપર્ક",
-            pricing: "કિંમત",
-            getQuote: "ક્વોટ મેળવો",
-            explore: "અમારી સેવાઓ જુઓ",
-            tagline: "ગ્રાફિક ડિઝાઇન, પ્રિન્ટિંગ અને બ્રાન્ડિંગ માટે તમારું એકમાત્ર સોલ્યુશન",
-            ourServices: "અમારી સેવાઓ",
-            ourGallery: "અમારી ગેલેરી",
-            packages: "ક્રિએટિવ પેકેજ",
-            ourPricing: "અમારી કિંમતો",
-            requestQuote: "ક્વોટ માટે વિનંતી",
-            contactUs: "અમારો સંપર્ક કરો",
-            aboutUs: "પટેલ નીલ આર્ટ્સ વિશે",
-            process: "અમે કેવી રીતે કામ કરીએ છીએ",
-            reviews: "ગ્રાહકોના પ્રતિભાવો",
-            faq: "વારંવાર પૂછાતા પ્રશ્નો",
-            calculator: "કિંમત કેલ્ક્યુલેટર",
-            bookNow: "હમણાં બુક કરો"
-        },
-
-        hi: {
-            home: "होम",
-            about: "हमारे बारे में",
-            services: "सेवाएँ",
-            gallery: "गैलरी",
-            contact: "संपर्क",
-            pricing: "कीमत",
-            getQuote: "कोटेशन प्राप्त करें",
-            explore: "हमारी सेवाएँ देखें",
-            tagline: "ग्राफिक डिजाइन, प्रिंटिंग और ब्रांडिंग के लिए आपका संपूर्ण समाधान",
-            ourServices: "हमारी सेवाएँ",
-            ourGallery: "हमारी गैलरी",
-            packages: "क्रिएटिव पैकेज",
-            ourPricing: "हमारी कीमतें",
-            requestQuote: "कोटेशन का अनुरोध",
-            contactUs: "हमसे संपर्क करें",
-            aboutUs: "पटेल नील आर्ट्स के बारे में",
-            process: "हम कैसे काम करते हैं",
-            reviews: "ग्राहकों की प्रतिक्रिया",
-            faq: "अक्सर पूछे जाने वाले प्रश्न",
-            calculator: "कीमत कैलकुलेटर",
-            bookNow: "अभी बुक करें"
-        }
-    };
+    window.pnaLabel = key => translations[document.documentElement.lang]?.[key] || translations.en[key];
 
     const headingKeys = {
 
@@ -6935,17 +7014,17 @@ header #mainNavigation a.active-nav {
 
     <div class="pna-layout">
 
-        <img src="./logo (3).png"
+        <img src="images/logo (3).png"
              alt="Patel Nail Arts">
 
         <form id="pnaBookingForm">
 
-<h2 style="color:#d4af37;text-align:center;">
+<h2 data-i18n="requestQuote" style="color:#d4af37;text-align:center;">
     Book My Appointment
 </h2>
 
             <label>
-                Service
+                <span data-i18n="service">Service</span>
 <select name="service"
         id="calculatorService"
         required>
@@ -6959,14 +7038,14 @@ header #mainNavigation a.active-nav {
             </label>
 
             <label>
-                Name
+                <span data-i18n="name">Name</span>
                 <input name="name"
                        required
                        autocomplete="name">
             </label>
 
 <label>
-    Phone Number
+    <span data-i18n="phone">Phone Number</span>
     <input type="tel"
            name="phone"
            placeholder="Your Phone Number"
@@ -6975,7 +7054,7 @@ header #mainNavigation a.active-nav {
 </label>
 
 <label>
-    Email Address
+    <span data-i18n="email">Email Address</span>
     <input type="email"
            name="email"
            placeholder="Your Email Address"
@@ -6984,14 +7063,14 @@ header #mainNavigation a.active-nav {
 </label>
 
             <label>
-                Preferred date
+                <span data-i18n="date">Preferred date</span>
                 <input name="date"
                        type="date"
                        required>
             </label>
 
             <label>
-                Preferred time
+                <span data-i18n="time">Preferred time</span>
                 <input name="time"
                        type="time"
                        required>
@@ -7005,11 +7084,11 @@ header #mainNavigation a.active-nav {
             margin:20px 0;">
 
     <h3 style="color:#d4af37;text-align:center;">
-        Customize Your Service
+        <span data-i18n="customize">Customize Your Service</span>
     </h3>
 
     <label>
-        Quantity
+        <span data-i18n="quantity">Quantity</span>
         <input type="number"
                id="calculatorQuantity"
                value="1"
@@ -7020,7 +7099,7 @@ header #mainNavigation a.active-nav {
     </label>
 
     <label>
-        Design Package
+        <span data-i18n="package">Design Package</span>
         <select id="pnaPackage">
             <option value="0">Standard</option>
             <option value="15">Premium (+$15)</option>
@@ -7041,7 +7120,7 @@ header #mainNavigation a.active-nav {
     </label>
 
     <label>
-        Tip / Gratuity (Optional)
+        <span data-i18n="tip">Tip / Gratuity (Optional)</span>
 
         <select id="pnaTip">
             <option value="0">No Tip ($0.00)</option>
@@ -7068,7 +7147,7 @@ header #mainNavigation a.active-nav {
     <h3 style="color:#d4af37;
                text-align:center;
                margin:25px 0 15px;">
-        Live Price Summary
+        <span data-i18n="summary">Live Price Summary</span>
     </h3>
 
     <div style="display:grid;
@@ -7076,32 +7155,32 @@ header #mainNavigation a.active-nav {
                 gap:14px;
                 color:#f8e7b0;">
 
-        <span>Base Price</span>
+        <span><span data-i18n="base">Base Price</span></span>
         <strong id="pnaBase">$35.00</strong>
 
-        <span>Subtotal</span>
+        <span><span data-i18n="subtotal">Subtotal</span></span>
         <strong id="pnaSubtotal">$35.00</strong>
 
-        <span>Automatic Discount</span>
+        <span><span data-i18n="discount">Automatic Discount</span></span>
         <strong id="pnaDiscount"
                 style="color:#4ade80;">
             $0.00
         </strong>
 
-        <span>Rush Service</span>
+        <span><span data-i18n="rush">Rush Service</span></span>
         <strong id="pnaRushTotal">$0.00</strong>
 
-        <span>Estimated Sales Tax</span>
+        <span><span data-i18n="tax">Estimated Sales Tax</span></span>
         <strong id="pnaTaxTotal">$0.00</strong>
 
-        <span>Optional Tip</span>
+        <span><span data-i18n="optionalTip">Optional Tip</span></span>
         <strong id="pnaTipTotal">$0.00</strong>
 
     </div>
 
     <div class="calculator-result">
 
-        <p>Estimated Total</p>
+        <p><span data-i18n="total">Estimated Total</span></p>
 
         <strong id="calculatorTotal"
                 aria-live="polite">
@@ -7207,7 +7286,7 @@ name="reminder_sms"
 <!-- END CUSTOMER REMINDER PREFERENCES -->
 
 <button type="submit"  
-id="pnaFinalSubmit"
+data-i18n="requestQuote" id="pnaFinalSubmit"
         style="width:100%;">
 Book My Appointment
 </button>
@@ -7215,7 +7294,7 @@ Book My Appointment
 <button type="button" id="pnaOptionalSms"
         style="width:100%;background:transparent;color:#f8dfa0;
                border:1px solid #d4af37;box-shadow:none;">
-    Text Appointment Request
+    <span data-i18n="sms">Text Appointment Request</span>
 </button>
 <p id="pnaBookingStatus"
    role="status"
@@ -7260,6 +7339,7 @@ Book My Appointment
 
     btn.type = 'button';
     btn.className = 'royal-button';
+    btn.dataset.i18n = 'requestQuote';
     btn.textContent = 'Book My Appointment';
 
     btn.addEventListener('click', open);
@@ -7271,7 +7351,8 @@ Book My Appointment
     const nav = document.createElement('a');
 
     nav.href = '#pnaBooking';
-nav.textContent = 'Book My Appointment';
+nav.dataset.i18n = 'requestQuote';
+    nav.textContent = 'Book My Appointment';
    nav.addEventListener('click', e => {
         e.preventDefault();
         open();
@@ -7292,8 +7373,7 @@ nav.textContent = 'Book My Appointment';
         document.getElementById("pnaBookingStatus");
 
     function getBookingDetails() {
-pnaUpdatePrice();
-        const f = new FormData(form);
+const f = new FormData(form);
 
         return {
             customer_name: f.get("name"),
@@ -7328,7 +7408,7 @@ reminder_email:
 
         try {
 
-            const serviceId = "YOUR_SERVICE_ID";
+            const serviceId = "patelnailarts";
             const templateId = "template_gu7if2k";
             const publicKey = "GVXZBt9gvq9ofa8QX";
 
@@ -7352,7 +7432,8 @@ reminder_email:
 
             bookingStatus.textContent =
                 "Appointment request sent. We will contact you to confirm.";
-            submitButton.textContent = "Submitted";
+            submitButton.dataset.i18n = "submitted";
+            submitButton.textContent = window.pnaLabel("submitted");
 
         } catch (error) {
 
@@ -7369,9 +7450,10 @@ reminder_email:
         const button =
             document.getElementById("pnaFinalSubmit");
 
-        if (button.textContent === "Submitted") {
+        if (button.dataset.i18n === "submitted") {
             button.disabled = false;
-button.textContent = "Book My Appointment";
+button.dataset.i18n = "requestQuote";
+            button.textContent = window.pnaLabel("requestQuote");
             bookingStatus.textContent = "";
         }
     });
@@ -8661,7 +8743,7 @@ const sloganElement =
             sloganElement?.textContent.trim()
             || "Where Every Nail Becomes a Masterpiece.",
 
-        logo: "./logo (3).png",
+        logo: "images/logo (3).png",
 
         homeDescription: ""
 
