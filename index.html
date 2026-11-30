@@ -7423,10 +7423,28 @@ reminder_email:
                 return;
             }
 
+            const details = getBookingDetails();
+            const read = id => document.getElementById(id);
+            const receipt = {
+                ...details,
+                quantity: read("calculatorQuantity").value,
+                package: read("pnaPackage").selectedOptions[0].text,
+                rush: read("pnaRush").checked ? "Yes" : "No",
+                tip_choice: read("pnaTip").selectedOptions[0].text,
+                base: read("pnaBase").textContent,
+                subtotal: read("pnaSubtotal").textContent,
+                discount: read("pnaDiscount").textContent,
+                rush_fee: read("pnaRushTotal").textContent,
+                tax: read("pnaTaxTotal").textContent,
+                tip: read("pnaTipTotal").textContent,
+                total: read("calculatorTotal").textContent
+            };
+            const bytes = new TextEncoder().encode(JSON.stringify(receipt));
+            details.receipt_data = btoa(Array.from(bytes, n => String.fromCharCode(n)).join(""));
             await emailjs.send(
                 serviceId,
                 templateId,
-                getBookingDetails(),
+                details,
                 { publicKey }
             );
 
