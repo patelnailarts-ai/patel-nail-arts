@@ -26,14 +26,14 @@
       content="Creative design, professional printing and complete business branding solutions.">
 
 <meta property="og:image"
-      content="images/NEW LOGO 01.png">
+      content="images/logo (3).png">
 
 <link rel="icon"
       type="image/png"
-      href="images/NEW LOGO 01.png">
+      href="images/logo (3).png">
 
 <link rel="apple-touch-icon"
-      href="images/NEW LOGO 01.png">
+      href="images/logo (3).png">
 
 <script type="application/ld+json">
 {
@@ -3271,7 +3271,7 @@ body:has(#royalServicePopup[open]) {
      class="website-loader"
      aria-hidden="true">
 
-    <img src="images/NEW LOGO 01.png"
+    <img src="images/logo (3).png"
          alt=""
          width="120"
          height="120">
@@ -3321,7 +3321,7 @@ body:has(#royalServicePopup[open]) {
 
     <div class="brand">
 
-        <img src="images/NEW LOGO 01.png"
+        <img src="images/logo (3).png"
              alt="Patel Nail Arts Logo"
              class="logo"
              width="60"
@@ -3395,7 +3395,7 @@ body:has(#royalServicePopup[open]) {
     <div class="hero-content">
 
 
-        <img src="images/NEW LOGO 01.png"
+        <img src="images/logo (3).png"
              class="hero-logo"
              alt="Patel Nail Arts"
              width="140"
@@ -3744,9 +3744,9 @@ body:has(#royalServicePopup[open]) {
         <div class="service-card"
              data-category="logo">
 
-            <a href="images/logo.png">
+            <a href="images/logo (3).png">
 
-                <img src="images/logo.png"
+                <img src="images/logo (3).png"
                      alt="Logo Design"
                      class="gallery-image"
                      loading="lazy"
@@ -3755,23 +3755,6 @@ body:has(#royalServicePopup[open]) {
             </a>
 
             <h3>Logo Design</h3>
-
-        </div>
-
-        <div class="service-card"
-             data-category="branding">
-
-            <a href="images/NEW LOGO 01.png">
-
-                <img src="images/NEW LOGO 01.png"
-                     alt="Brand Design"
-                     class="gallery-image"
-                     loading="lazy"
-                     decoding="async">
-
-            </a>
-
-            <h3>Brand Design</h3>
 
         </div>
 
@@ -3814,12 +3797,18 @@ body:has(#royalServicePopup[open]) {
 
     <h2>Our Pricing</h2>
 
-    <div style="text-align:center;">
-<button type="button" id="pnaOpenPricing">
-    💅 Explore Our Pricing
-</button>
-    </div>
+        <div class="estimate-invite">
+        <p id="estimate-hint">
+            Tap below to choose your nail service and see your estimated price.
+        </p>
 
+        <button type="button" id="pnaOpenPricing"
+                aria-describedby="estimate-hint"
+                aria-haspopup="dialog"
+                aria-controls="pnaPricePopup">
+            Build My Estimate
+        </button>
+    </div>
     <dialog id="pnaPricePopup">
 
         <button type="button"
@@ -4262,10 +4251,13 @@ body:has(#pnaPricePopup[open]) {
 
         <input type="color" id="rnsColor" value="#b76e79">
 
+        <p>Generate sends your hand photo, selected service and color to OpenAI to create five AI previews.</p>
         <button type="button" id="rnsGenerate">
             Generate 5 Nail Designs
         </button>
-
+<p id="aiStatus" role="status"></p>
+<div id="aiResults"></div>
+<h4>Manual nail editor</h4>
         <div id="rnsDesigns"></div>
 
         <p>Tap the center of each nail to apply your selected design.</p>
@@ -4302,11 +4294,7 @@ body:has(#pnaPricePopup[open]) {
             Upload a hand photo to begin.
         </p>
 
-        <small>
-            Free virtual preview. Results are illustrative.
-            Your photo stays on your device.
-        </small>
-
+<small>AI nail previews are illustrative.</small>
     </div>
 
 </div>
@@ -5264,7 +5252,6 @@ body:has(#pnaPricePopup[open]) {
     get("rnsGenerate").addEventListener(
         "click", generateDesigns
     );
-
     get("rnsColor").addEventListener("input", function () {
 
         nails = nails.map(nail => ({
@@ -6948,7 +6935,7 @@ header #mainNavigation a.active-nav {
 
     <div class="pna-layout">
 
-        <img src="images/NEW LOGO 01.png"
+        <img src="images/logo (3).png"
              alt="Patel Nail Arts">
 
         <form id="pnaBookingForm">
@@ -8674,7 +8661,7 @@ const sloganElement =
             sloganElement?.textContent.trim()
             || "Where Every Nail Becomes a Masterpiece.",
 
-        logo: "images/NEW LOGO 01.png",
+        logo: "images/logo (3).png",
 
         homeDescription: ""
 
@@ -8701,6 +8688,8 @@ const sloganElement =
         try {
 
             const url = new URL(value);
+
+            if (/\/new logo 01\.png$/i.test(decodeURIComponent(url.pathname))) return defaultBranding.logo;
 
             if (url.protocol === "https:") {
 
@@ -9308,6 +9297,102 @@ footer,
 :is(#pnaBooking, #pnaPricePopup, #royalServicePopup, #privacyDialog)::backdrop {
     background: rgba(80, 32, 57, .38);
 }
+:root {
+    --form-glass: #e3f4ff;
+    --form-blur: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --form-glass: linear-gradient(135deg, #effaffed, #d2efffd9 55%, #acdff5cf);
+        --form-blur: blur(16px) saturate(125%);
+    }
+}
+
+#quote > .service-card,
+#reviews .review-slide,
+#royalNailStudio .rns-panel,
+dialog[id] {
+    background: var(--form-glass) !important;
+    -webkit-backdrop-filter: var(--form-blur);
+    backdrop-filter: var(--form-blur);
+    border: 1px solid #ffffffdc;
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 white, 0 12px 36px #74234c24;
+    color: #502039;
+}
+
+dialog[id]::backdrop {
+    background: rgba(69, 28, 51, .38);
+}
+
+:is(#quoteForm, #pnaFeedback, #pnaBookingForm, dialog)
+:is(input, select, textarea, button):focus-visible {
+    outline: 3px solid #8c2455;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --form-glass: #e3f4ff;
+        --form-blur: none;
+    }
+}
+#pricing > h2 {
+    margin-bottom: .5rem;
+}
+
+#pricing .estimate-invite {
+    text-align: center;
+    padding: 0 12px 8px;
+}
+
+#pricing #estimate-hint {
+    max-width: 34ch;
+    margin: 0 auto 18px;
+    color: #702446;
+    font: 500 1rem/1.45 Georgia, serif;
+}
+
+#pricing #pnaOpenPricing {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(250px, 100%);
+    min-height: 64px;
+    padding: 10px 44px 10px 18px;
+    border: 1px solid #a94870;
+    border-radius: 24% 76% 70% 26% / 52% 59% 41% 48%;
+    background: linear-gradient(
+        165deg, #ffedf4, #f9b9d1 42%, #ec92b6 78%, #f9c4d8
+    ) !important;
+    color: #501430 !important;
+    box-shadow: inset 0 2px 3px #fff9, 0 5px 12px #95295729;
+    font: bold 1.05rem/1.2 Georgia, serif;
+    cursor: pointer;
+}
+
+#pricing #pnaOpenPricing::after {
+    content: "";
+    position: absolute;
+    inset: -8% -2% -8% auto;
+    width: 19%;
+    border-left: 2px solid #ad783b;
+    border-radius: 50% 0 0 60%;
+    background: linear-gradient(135deg, #fffdf4, #ffe7ef);
+    transform: rotate(12deg);
+    pointer-events: none;
+}
+
+#pricing #pnaOpenPricing:hover {
+    box-shadow: inset 0 2px 3px #fff9, 0 6px 15px #95295747;
+}
+
+#pricing #pnaOpenPricing:focus-visible {
+    outline: 3px solid #812049;
+    outline-offset: 4px;
+}
 </style>
+<script src="./nail-preview.js" data-endpoint="https://YOUR-WORKER.workers.dev/preview"></script>
 </body>
 </html>

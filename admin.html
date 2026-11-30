@@ -833,6 +833,48 @@ header {
 }
 
 /* END MANUAL BLOCKED SLOT DESIGN */
+/* CONTACT US — ADMIN FORM DESIGN */
+
+#cuFields {
+    min-width: 0;
+    margin: 1em 0;
+    padding: 0;
+    border: 0;
+}
+
+#cuFields > label {
+    display: block;
+    margin-top: 12px;
+}
+
+#cuFields legend,
+#cuWeek legend {
+    font-weight: bold;
+}
+
+#cuWeek fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1em;
+    min-width: 0;
+    margin: 0 0 1em;
+    padding: 12px;
+    border: 1px solid #c7a6b2;
+    border-radius: 8px;
+}
+
+#cuWeek label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+#cuWeek input {
+    width: auto;
+}
+
+/* END CONTACT US — ADMIN FORM DESIGN */
 </style>
 </head>
 
@@ -890,6 +932,12 @@ header {
         aria-pressed="false">
         🌙 Dark Mode
     </button>
+    <button
+    type="button"
+    id="headerEditContact"
+    aria-controls="cuForm">
+    Edit Contact Us
+</button>
 
     <button id="logoutButton">
         Logout
@@ -918,8 +966,54 @@ header {
             </p>
         </div>
 
-        <div class="card">
-            <h3>Appointment Management</h3>
+<!-- CONTACT US — ADMIN FORM -->
+<section class="card" aria-labelledby="cuHeading">
+    <h3 id="cuHeading">Contact Us</h3>
+
+    <button
+        type="button"
+        id="cuToggle"
+        aria-controls="cuForm"
+        aria-expanded="false">
+        Edit Contact Us
+    </button>
+
+    <form id="cuForm" hidden>
+        <fieldset id="cuFields" disabled>
+            <legend>Store contact details</legend>
+
+            <label>
+                Store name
+                <input type="text" name="store" maxlength="140" required>
+            </label>
+
+            <label>
+                Contact number
+                <input type="tel" name="phone" maxlength="30" required>
+            </label>
+
+            <label>
+                Email address
+                <input type="email" name="mail" maxlength="254" required>
+            </label>
+
+            <label>
+                Location / address
+                <input type="text" name="location" maxlength="300" required>
+            </label>
+
+            <h4>Weekly opening hours</h4>
+            <div id="cuWeek"></div>
+
+            <button type="submit">Save Contact Us</button>
+        </fieldset>
+
+        <p id="cuStatus" role="status"></p>
+    </form>
+</section>
+<!-- END CONTACT US — ADMIN FORM -->
+<div class="card">
+<h3>Appointment Management</h3>
 <label for="appointmentFilter">
     Filter by Status
 </label>
@@ -2989,7 +3083,198 @@ onAuthStateChanged(auth, user => {
 });
 
 /* END APPOINTMENT REMINDER SETTINGS */
+// CONTACT US — ADMIN EDITOR
 
+const cuRef = doc(db, "settings", "contactUs");
+
+const cuForm = document.getElementById("cuForm");
+const cuFields = document.getElementById("cuFields");
+const cuToggle = document.getElementById("cuToggle");
+const cuStatus = document.getElementById("cuStatus");
+const cuWeek = document.getElementById("cuWeek");
+
+const cuDays = [
+    "Monday", "Tuesday", "Wednesday", "Thursday",
+    "Friday", "Saturday", "Sunday"
+];
+
+const cuDefaults = {
+    store: "PATEL NAIL ARTS",
+    phone: "+1 7175981604",
+    mail: "yp2905024@gmail.com",
+    location: "yash patel and navinchandra, lancaster pa"
+};
+
+let cuSession = 0;
+let cuReady = false;
+
+// દરેક દિવસ માટે Closed, Opens અને Closes બનાવે છે.
+const cuRows = cuDays.map(day => {
+    const row = document.createElement("fieldset");
+
+    row.innerHTML = `
+        <legend>${day}</legend>
+
+        <label>
+            <input type="checkbox">
+            Closed
+        </label>
+
+        <label>
+            Opens
+            <input type="time" required>
+        </label>
+
+        <label>
+            Closes
+            <input type="time" required>
+        </label>
+    `;
+
+    cuWeek.append(row);
+
+    const [closed, open, close] = row.querySelectorAll("input");
+
+    function refresh() {
+        open.disabled = closed.checked;
+        close.disabled = closed.checked;
+
+        const invalidTime =
+            !closed.checked &&
+            open.value &&
+            close.value &&
+            close.value <= open.value;
+
+        close.setCustomValidity(
+            invalidTime ? "Closing time must be later than opening time." : ""
+        );
+    }
+
+    row.addEventListener("input", refresh);
+
+    return { day, closed, open, close, refresh };
+});
+
+// લોગિન બદલાય ત્યારે ફોર્મ ફરી બંધ કરે છે.
+onAuthStateChanged(auth, () => {
+    cuSession++;
+    cuReady = false;
+    cuFields.disabled = true;
+    cuForm.hidden = true;
+    cuToggle.setAttribute("aria-expanded", "false");
+    cuStatus.textContent = "";
+});
+
+// Edit Contact Us બટન દબાવતાં સાચવેલી વિગતો લાવે છે.
+cuToggle.addEventListener("click", async () => {
+    if (auth.currentUser?.uid !== ADMIN_UID) return;
+
+    cuForm.hidden = !cuForm.hidden;
+    cuToggle.setAttribute("aria-expanded", String(!cuForm.hidden));
+
+    if (cuForm.hidden || cuReady) return;
+
+    const session = ++cuSession;
+    cuStatus.textContent = "Loading contact details…";
+
+    try {
+        const snapshot = await getDocFromServer(cuRef);
+
+        if (session !== cuSession) return;
+
+        const data = snapshot.data() || {};
+
+        for (const [key, fallback] of Object.entries(cuDefaults)) {
+            cuForm.elements[key].value = data[key] ?? fallback;
+        }
+
+        for (const row of cuRows) {
+            const hours = data.hours?.[row.day];
+
+            row.closed.checked = hours?.closed ?? (row.day === "Sunday");
+            row.open.value = hours?.open || "09:00";
+            row.close.value = hours?.close || "20:00";
+            row.refresh();
+        }
+
+        cuReady = true;
+        cuFields.disabled = false;
+        cuStatus.textContent = "";
+
+    } catch (error) {
+        if (session === cuSession) {
+            cuStatus.textContent =
+                "Could not load details. Close and reopen to retry. " + error.code;
+        }
+    }
+});
+
+// Save Contact Us બટન વિગતો અને સાતેય દિવસના સમય સાચવે છે.
+cuForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!cuReady || cuFields.disabled || auth.currentUser?.uid !== ADMIN_UID) {
+        return;
+    }
+
+    const data = { hours: {} };
+
+    for (const key of Object.keys(cuDefaults)) {
+        const input = cuForm.elements[key];
+        input.value = input.value.trim();
+
+        if (!input.reportValidity()) return;
+
+        data[key] = input.value;
+    }
+
+    const digits = data.phone.replace(/\D/g, "");
+
+    if (!/^[+\d ().-]+$/.test(data.phone) || digits.length < 10 || digits.length > 15) {
+        cuStatus.textContent =
+            "Enter a phone number with 10–15 digits, including the area code.";
+        cuForm.elements.phone.focus();
+        return;
+    }
+
+    for (const { day, closed, open, close } of cuRows) {
+        data.hours[day] = closed.checked
+            ? { closed: true }
+            : { closed: false, open: open.value, close: close.value };
+    }
+
+    const session = cuSession;
+    cuFields.disabled = true;
+    cuStatus.textContent = "Saving…";
+
+    try {
+        await setDoc(cuRef, data, {
+            mergeFields: [...Object.keys(cuDefaults), "hours"]
+        });
+
+        if (session === cuSession) {
+            cuStatus.textContent = "Contact details and weekly hours saved.";
+        }
+
+    } catch (error) {
+        if (session === cuSession) {
+            cuStatus.textContent = "Save failed. Please try again. " + error.code;
+        }
+
+    } finally {
+        if (session === cuSession) cuFields.disabled = false;
+    }
+});
+
+// END CONTACT US — ADMIN EDITOR
+document.getElementById("headerEditContact").addEventListener("click", () => {
+    if (cuForm.hidden) {
+        cuToggle.click();
+    }
+
+    cuToggle.focus({ preventScroll: true });
+    cuToggle.scrollIntoView({ block: "center", behavior: "smooth" });
+});
 // END APPOINTMENT MANAGEMENT
 // BOOK NEW APPOINTMENT
 
