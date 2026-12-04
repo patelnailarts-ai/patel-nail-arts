@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>
-    Patel Nail Arts | Graphic Design, Printing & Branding
+    Patel Nail Arts | Nail Art &amp; Extensions in Lancaster, PA
 </title>
 
 <meta name="description"
-      content="Patel Nail Arts provides logo design, banner design, visiting cards, social media design, printing and business branding services in Lancaster, Pennsylvania.">
+       content="Explore gel nail art, nail extensions and bridal nails in Lancaster, Pennsylvania. Browse designs, compare estimates and request an appointment.">
 
 <meta name="robots"
       content="index, follow">
@@ -20,10 +20,10 @@
       content="website">
 
 <meta property="og:title"
-      content="Patel Nail Arts - Graphic Design, Printing & Branding">
+      content="Patel Nail Arts | Nail Art &amp; Extensions in Lancaster, PA">
 
 <meta property="og:description"
-      content="Creative design, professional printing and complete business branding solutions.">
+      content="Explore nail designs, build an estimate and request an appointment in Lancaster, PA.">
 
 <meta property="og:image"
       content="images/logo (3).png">
@@ -38,9 +38,9 @@
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "NailSalon",
     "name": "Patel Nail Arts",
-    "description": "Graphic Design, Printing and Branding Services",
+    "description": "Gel nail art, nail extensions and bridal nail designs in Lancaster, Pennsylvania.",
     "telephone": "+1-717-598-1604",
     "email": "patelnailarts@gmail.com",
     "address": {
@@ -3279,7 +3279,74 @@ body:has(#royalServicePopup[open]) {
     text-decoration: underline;
 }
 </style>
+<style>
+#home.salon-home {
+  background: #fff4f7 !important;
+  min-height: 0;
+  padding: clamp(24px, 5vw, 64px) 20px;
+}
+#home.salon-home .hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(20px, 5vw, 60px);
+}
+#home.salon-home h1 { margin: 0; color: #502039 !important; }
+#home.salon-home .salon-actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+}
+#home.salon-home .salon-actions a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 16px; color: #502039; font-weight: 600;
+}
+#home.salon-home .salon-book {
+  background: #702944; color: white !important;
+  border-radius: 24px; text-decoration: none;
+}
+#home.salon-home .salon-photo {
+  display: block; width: 100%; aspect-ratio: 4 / 3;
+  object-fit: cover; border: 1px solid #c6a66b; border-radius: 20px;
+}
+@media (max-width: 680px) {
+  #home.salon-home .hero-content { grid-template-columns: 1fr; }
+  #home.salon-home .salon-photo { max-height: 260px; }
+}
+</style>
+<style>
+#nailGalleryCards .service-card:not(.removal-card) > button {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px;
+  margin: 4px 2px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: 16px;
+}
 
+@media (pointer: coarse) {
+  #nailGalleryCards .service-card:not(.removal-card) > button {
+    min-height: 36px;
+  }
+}
+#nailGalleryCards .service-card:not(.removal-card) > button[aria-pressed] {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  vertical-align: middle;
+  border: 1px solid #b9708d;
+  border-radius: 50%;
+  background: #fff4f8;
+  color: #86294e;
+  font: 19px/1 Arial, sans-serif;
+  box-shadow: none;
+}
+</style>
 </head>
 <body>
     <!-- WEBSITE LOADING ANIMATION -->
@@ -3408,187 +3475,20 @@ body:has(#royalServicePopup[open]) {
 
 </header>
 
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-
-        <img src="images/logo (3).png"
-             class="hero-logo"
-             alt="Patel Nail Arts"
-             width="140"
-             height="140">
-
-        <h1>Patel Nail Arts</h1>
-
-        <div class="royal-divider">
-
-            <span>◆</span>
-
-        </div>
-
-<div style="text-align:center; margin:25px auto;">
-
-    <svg viewBox="0 0 340 345"
-         role="img"
-         aria-label="Your Nails. Your Happiness. Your Memories."
-         style="
-            display:block;
-            width:300px;
-            max-width:100%;
-            height:auto;
-            margin:auto;
-            filter:drop-shadow(
-                0 0 15px rgba(212,175,55,.4)
-            );
-         ">
-
-        <defs>
-
-            <linearGradient id="nailBlack"
-                x1="0%" y1="0%"
-                x2="100%" y2="100%">
-
-                <stop offset="0%"
-                      stop-color="#39332b"/>
-
-                <stop offset="40%"
-                      stop-color="#080808"/>
-
-                <stop offset="100%"
-                      stop-color="#21170b"/>
-
-            </linearGradient>
-
-            <linearGradient id="nailGold"
-                x1="0%" y1="0%"
-                x2="100%" y2="100%">
-
-                <stop offset="0%"
-                      stop-color="#99701c"/>
-
-                <stop offset="45%"
-                      stop-color="#fff1b3"/>
-
-                <stop offset="100%"
-                      stop-color="#c69b36"/>
-
-            </linearGradient>
-
-        </defs>
-
-        <path d="
-            M170 12
-            C238 12 294 116 294 221
-            C294 285 248 321 170 321
-            C92 321 46 285 46 221
-            C46 116 102 12 170 12 Z
-        "
-        fill="url(#nailBlack)"
-        stroke="url(#nailGold)"
-        stroke-width="5"/>
-
-        <path d="
-            M170 23
-            C230 23 283 120 283 221
-            C283 279 242 310 170 310
-            C98 310 57 279 57 221
-            C57 120 110 23 170 23 Z
-        "
-        fill="none"
-        stroke="#a98030"
-        stroke-width="1"/>
-
-        <path d="
-            M155 89 L170 70
-            L185 89 L170 108 Z
-        "
-        fill="url(#nailGold)"/>
-
-        <g text-anchor="middle"
-           fill="#f5d780"
-           font-size="25"
-           font-weight="bold">
-
-            <text x="170" y="151"
-                  style="font-family:Georgia,serif;">
-                Your Nails
-            </text>
-
-            <text x="170" y="187"
-                  style="font-family:Georgia,serif;">
-                Your Happiness
-            </text>
-
-            <text x="170" y="223"
-                  style="font-family:Georgia,serif;">
-                Your Memories
-            </text>
-
-        </g>
-
-        <path d="
-            M105 260
-            Q145 280 170 260
-            Q195 280 235 260
-        "
-        fill="none"
-        stroke="#d4af37"
-        stroke-width="1.5"/>
-
-        <path d="
-            M170 251 L176 260
-            L170 269 L164 260 Z
-        "
-        fill="#e8c46b"/>
-
-    </svg>
-
-
-<div style="
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    max-width:95%;
-    box-sizing:border-box;
-    background:linear-gradient(145deg,#30271a,#100e0b);
-    border:4px double #d4af37;
-    border-radius:60px;
-    padding:14px 24px;
-    margin:18px auto 10px;
-    box-shadow:0 5px 22px #d4af3755;
-">
-
-    <span style="color:#d4af37;font-size:18px;">
-        ◆
-    </span>
-
-<span id="pnaBrandSlogan" style="
-    color:#502039 !important;
-        font-family:Georgia,serif;
-        font-size:clamp(14px,2.2vw,22px);
-        font-style:italic;
-        font-weight:700;
-        text-align:center;
-        line-height:1.5;
-        text-shadow:0 0 8px #d4af3733;
-    ">
-        Where Every Nail Becomes a Masterpiece
-    </span>
-
-    <span style="color:#d4af37;font-size:18px;">
-        ◆
-    </span>
-
-</div>
-
-</div>
-
+<section class="hero salon-home" id="home" aria-labelledby="homeTitle">
+  <div class="hero-content">
+    <div class="salon-intro">
+      <h1 id="homeTitle">Patel Nail Arts</h1>
+      <p><span id="pnaBrandSlogan">Where Every Nail Becomes a Masterpiece</span></p>
+      <div class="salon-actions">
+        <a class="salon-book" href="#quote">Book Appointment</a>
+        <a href="#gallery">View Designs</a>
+      </div>
     </div>
-
+    <img class="salon-photo" src="images/Blush Almond Nails with Cherry Accent-1.png"
+         alt="Blush almond nails with a cherry accent" fetchpriority="high">
+  </div>
 </section>
-
 <section class="services" id="services">
 
     <h2>Patel Nail Arts Services</h2>
@@ -3818,10 +3718,13 @@ body:has(#royalServicePopup[open]) {
                 card.dataset.category = key;
                 card.append(document.getElementById("removalContent").content.cloneNode(true));
 
-                const contact = document.createElement("a");
-                contact.href = "#contact";
-                contact.textContent = "Ask about removal";
-                card.append(contact);
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = "Book Removal";
+                button.addEventListener("click", () => {
+                    document.getElementById("bookRemovalService").click();
+                });
+                card.append(button);
                 cards.append(card);
             }
             names.forEach((name, index) => {
@@ -6060,19 +5963,9 @@ if (document.readyState === "loading") {
     <h2>About Patel Nail Arts</h2>
 
     <div class="service-card">
-        <p>
-            Patel Nail Arts is a professional Graphic Design,
-            Printing and Branding studio. We specialize in
-            Logo Design, Banner Design, Visiting Cards,
-            Social Media Creatives, Brochures, Printing
-            Solutions and Complete Business Branding.
-        </p>
+        <p>Patel Nail Arts offers gel nail art, nail extensions, acrylic nails and bridal nail designs in Lancaster, Pennsylvania.</p>
 
-        <p>
-            Our mission is to provide creative, affordable
-            and high-quality design services that help
-            businesses build a strong brand identity.
-        </p>
+        <p>Browse the gallery, choose a look you love and build an estimate before requesting your appointment.</p>
     </div>
 </section>
 
@@ -7657,6 +7550,29 @@ margin: 0 auto;
             });
 
             if (category.id === "removal") {
+                book.style.cssText =
+                    "display:inline-block;padding:9px 16px;border-radius:22px;" +
+                    "background:#702944;color:white;font-weight:600;text-decoration:none";
+
+                book.addEventListener("click", (event) => {
+                    event.preventDefault();
+
+                    const message = document.getElementById("quoteMessage");
+                    const note = "I would like to book Nail Care & Removal.";
+                    const lines = message.value.split(/\r?\n/);
+
+                    if (!lines.some(line => line.trim() === note)) {
+                        const separator =
+                            message.value && !message.value.endsWith("\n") ? "\n" : "";
+                        message.value += separator + note;
+                        message.dispatchEvent(new Event("input", { bubbles: true }));
+                    }
+
+                    location.hash = "quote";
+                    message.focus({ preventScroll: true });
+                    message.scrollIntoView({ block: "center" });
+                });
+                book.id = "bookRemovalService";
                 info.classList.add("removal-card");
                 info.append(document.getElementById("removalContent").content.cloneNode(true));
             } else {
@@ -8546,7 +8462,7 @@ const title =
         /* BROWSER TITLE */
 
 document.title =
-    brandName + " | Graphic Design, Printing & Branding";
+    brandName + " | Nail Art & Extensions in Lancaster, PA";
 
         /* WEBSITE DESCRIPTION */
 
@@ -8560,7 +8476,7 @@ document.title =
            metaDescription.content =
     description || (
         brandName +
-        " - Graphic Design, Printing and Business Branding Services."
+        " offers nail art, extensions and bridal nails in Lancaster, PA."
     );
         }
 
@@ -9345,7 +9261,234 @@ dialog[id]::backdrop {
       }
     });
     document.head.append(script);
-  }).catch(()=>{byId("quoteStatus").textContent="Online booking could not connect. Refresh or text the salon.";});
+  }).catch((error) => {
+    console.warn("Booking setup failed:", error.message);
+
+    for (const id of ["quoteStatus", "pnaBookingStatus"]) {
+      const message = byId(id);
+      message.textContent = "Online booking is unavailable. ";
+
+      const sms = document.querySelector(".floating-sms");
+      if (sms) {
+        const link = document.createElement("a");
+        link.href = sms.href;
+        link.textContent = "Text the salon to request a time";
+        message.append(link);
+      }
+    }
+  });
+})();
+</script>
+<script>
+(() => {
+  const title = document.querySelector("#home h1");
+  const photo = document.querySelector("#home .salon-photo");
+
+  if (title) {
+    function formatTitle() {
+      const name = title.textContent.trim().replace(/\s+/g, " ");
+      if (name.toLowerCase() !== "patel nail arts") return;
+
+      const formatted = "Patel\nNail\u00a0Arts";
+      if (title.textContent !== formatted) title.textContent = formatted;
+    }
+
+    title.style.whiteSpace = "pre-line";
+    title.style.lineHeight = "1.05";
+    title.style.fontSize = "clamp(36px, 5vw, 72px)";
+    formatTitle();
+
+    new MutationObserver(formatTitle).observe(title, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  }
+
+  if (!photo) return;
+
+  const frame = document.createElement("div");
+  frame.style.cssText = "position:relative;min-width:0";
+  photo.before(frame);
+  frame.append(photo);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.style.cssText =
+    "position:absolute;right:10px;bottom:10px;padding:8px 14px;" +
+    "border:0;border-radius:20px;background:#502039;color:white;cursor:pointer";
+  frame.append(button);
+
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = motion.matches;
+  let lastPhoto = photo.src;
+  let timer;
+  let version = 0;
+
+  function schedule() {
+    clearTimeout(timer);
+    version++;
+    button.textContent = paused ? "Play slideshow" : "Pause slideshow";
+    if (!paused && !document.hidden) timer = setTimeout(showNext, 6000);
+  }
+
+  function showNext() {
+    const designs = new Map();
+    document.querySelectorAll("#gallery img, #pnsList .pns-photo img")
+      .forEach(img => {
+        if (img.src) designs.set(img.src, img.alt);
+      });
+
+    const urls = [...designs.keys()];
+    if (!urls.length) return schedule();
+
+    const url = urls[(urls.indexOf(lastPhoto) + 1) % urls.length];
+    lastPhoto = url;
+
+    const request = version;
+    const next = new Image();
+
+    next.onload = () => {
+      if (request !== version) return;
+      photo.src = url;
+      photo.alt = designs.get(url) || "Patel Nail Arts design";
+      if (!motion.matches) {
+        photo.animate([{ opacity: 0.5 }, { opacity: 1 }], 450);
+      }
+      schedule();
+    };
+
+    next.onerror = () => {
+      if (request === version) schedule();
+    };
+
+    next.src = url;
+  }
+
+  button.addEventListener("click", () => {
+    paused = !paused;
+    schedule();
+  });
+
+  document.addEventListener("visibilitychange", schedule);
+  motion.addEventListener("change", () => {
+    paused = motion.matches;
+    schedule();
+  });
+
+  schedule();
+})();
+</script>
+<script>
+(() => {
+  const id = name => document.getElementById(name);
+  const filters = id("nailGalleryFilters");
+  const cards = [...id("nailGalleryCards").children];
+  const saved = new Set();
+  const storageKey = "patel-nail-arts.saved-looks.v1";
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(stored)) stored.forEach(key => saved.add(key));
+  } catch {}
+
+  const savedTab = document.createElement("button");
+  savedTab.type = "button";
+  savedTab.className = "gallery-filter";
+  savedTab.textContent = "My Saved Looks";
+  savedTab.setAttribute("aria-pressed", "false");
+  filters.append(savedTab);
+
+  const empty = id("galleryEmpty");
+  const originalMessage = empty.textContent;
+
+  function showSaved() {
+    for (const tab of filters.querySelectorAll("button")) {
+      tab.classList.toggle("active", tab === savedTab);
+      tab.setAttribute("aria-pressed", String(tab === savedTab));
+    }
+    for (const card of cards) card.hidden = !saved.has(card.dataset.look);
+    empty.textContent = "Tap Save Look on a design to find it here.";
+    empty.hidden = cards.some(card => !card.hidden);
+  }
+
+  savedTab.addEventListener("click", showSaved);
+  filters.addEventListener("click", event => {
+    if (event.target.closest("[data-filter]")) empty.textContent = originalMessage;
+  });
+
+  const style = id("estimateStyle");
+
+  for (const card of cards) {
+    const photo = card.querySelector("img");
+    if (!photo) continue;
+
+    const key = photo.getAttribute("src");
+    card.dataset.look = new URL(key, document.baseURI).pathname.split("/images/").pop();
+    const look = card.dataset.look;
+    const save = document.createElement("button");
+    save.type = "button";
+
+    function render() {
+      save.textContent = saved.has(look) ? "♥" : "♡";
+      save.setAttribute("aria-label", "Save " + photo.alt);
+      save.title = saved.has(look) ? "Remove from My Saved Looks" : "Save this look";
+      save.setAttribute("aria-pressed", String(saved.has(look)));
+    }
+
+    save.onclick = () => {
+      if (saved.has(look)) saved.delete(look);
+      else saved.add(look);
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...saved]));
+      } catch {}
+
+      render();
+      if (savedTab.classList.contains("active")) showSaved();
+    };
+
+    render();
+
+    card.querySelector("button").addEventListener("click", () => {
+      style.value = [...style.options].some(o => o.value === photo.alt) ? photo.alt : "";
+      style.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    card.append(save);
+  }
+
+  const chosen = id("chosenLook");
+  id("quoteForm").prepend(chosen);
+
+  const summary = document.createElement("p");
+  const change = document.createElement("a");
+  change.href = "#gallery";
+  change.textContent = "Change Design";
+  chosen.append(summary, change);
+
+  function refresh() {
+    summary.textContent = style.value
+      ? "Estimate: " + id("estimatePrice").textContent + " · " + id("estimateTime").textContent
+      : "Service starting price: " + id("estimatePrice").textContent + " · Final price confirmed by salon.";
+  }
+
+  new MutationObserver(refresh).observe(id("estimateSummary"), { childList: true });
+
+  id("pnsList").addEventListener("click", event => {
+    if (event.target.closest('details[data-category="extensions"] button')) {
+      style.value = "";
+      style.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+
+  id("bookRemovalService").addEventListener("click", () => {
+    id("removeChosenLook").click();
+    style.value = "";
+    style.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+
+  refresh();
 })();
 </script>
 </body>

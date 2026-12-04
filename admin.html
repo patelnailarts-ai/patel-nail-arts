@@ -875,6 +875,51 @@ header {
 }
 
 /* END CONTACT US — ADMIN FORM DESIGN */
+.pna-sections, .pna-today-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pna-sections button { width: auto; }
+.pna-sections [aria-pressed="true"] { outline: 3px solid #b38a46; }
+
+#adminManagementMenu button[hidden],
+.dashboard .card[hidden] {
+    display: none !important;
+}
+
+button.pna-thumb {
+    width: 64px;
+    height: 64px;
+    padding: 2px;
+    cursor: zoom-in;
+}
+
+.pna-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+#designDialog {
+    max-width: 94vw;
+    max-height: 94vh;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+#largeDesign {
+    display: block;
+    max-width: 85vw;
+    max-height: 76vh;
+    object-fit: contain;
+}
+
+#designDialog::backdrop { background: rgb(0 0 0 / 65%); }
+</style>
 </style>
 </head>
 
@@ -949,23 +994,24 @@ header {
 
     <main class="dashboard">
 
-        <h2>Admin Dashboard</h2>
+        <h2>Today’s Appointments</h2>
 
-        <div class="card">
-            <h3>Welcome, Admin</h3>
+        <section class="card" aria-label="Today's appointments">
+            <div id="todayList" aria-live="polite">
+                Loading today’s appointments…
+            </div>
+        </section>
+
+        <details class="card">
+            <summary>Connection status</summary>
             <p id="adminEmail"></p>
-            <p class="success">
-                Admin Authentication Successful
-            </p>
-        </div>
+            <p id="databaseStatus" role="status">Checking connection...</p>
+        </details>
 
-        <div class="card">
-            <h3>Firebase Database</h3>
-            <p id="databaseStatus" role="status">
-                Checking connection...
-            </p>
-        </div>
-
+        <dialog id="designDialog" aria-label="Selected nail design">
+            <button type="button" id="closeDesign" autofocus>Close photo</button>
+            <img id="largeDesign" alt="Selected nail design enlarged">
+        </dialog>
 <!-- CONTACT US — ADMIN FORM -->
 <section class="card" aria-labelledby="cuHeading">
     <h3 id="cuHeading">Contact Us</h3>
@@ -2144,7 +2190,9 @@ import {
     getDocFromServer,
     collection,
     getDocsFromServer,
-runTransaction
+    query,
+    where,
+    runTransaction
 }
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -2337,7 +2385,102 @@ const appointmentMessage =
 let appointmentSession = 0;
 let appointmentRecords = [];
 let appointmentLoadId = 0;
+const todayList = document.getElementById("todayList");
+const photoDialog = document.getElementById("designDialog");
+const largePhoto = document.getElementById("largeDesign");
 
+photoDialog.onclose = () => largePhoto.removeAttribute("src");
+document.getElementById("closeDesign").onclick = () => photoDialog.close();
+
+function addDesignPhoto(container, { id, data }) {
+    const ai = Boolean(
+        data.aiJob && Number.isInteger(data.chosen) && data.chosen >= 0
+    );
+
+    let source = "";
+    if (typeof data.galleryPhoto === "string" && data.galleryPhoto.trim()) {
+        try {
+            const url = new URL(data.galleryPhoto, location.href);
+            if (["https:", "http:"].includes(url.protocol)) source = url.href;
+        } catch {}
+    }
+    if (!ai && !source) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pna-thumb";
+    button.setAttribute("aria-label", "Enlarge selected nail design");
+
+    const image = new Image();
+    image.alt = "Selected nail design";
+    button.append(image);
+    container.append(button);
+
+    button.onclick = () => {
+        if (!image.naturalWidth) return;
+        largePhoto.src = image.src;
+        photoDialog.showModal();
+    };
+
+    function unavailable() {
+        button.replaceWith(document.createTextNode("Design photo unavailable"));
+    }
+
+    image.onerror = unavailable;
+
+    if (!ai) {
+        image.loading = "lazy";
+        image.src = source;
+        return;
+    }
+
+    const observer = new IntersectionObserver(async entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        const session = appointmentSession;
+
+        try {
+            const file = await salonAdmin("file", { id, kind: "design" });
+            if (session === appointmentSession && button.isConnected) {
+                image.src = "data:image/jpeg;base64," + file.base64;
+            }
+        } catch {
+            unavailable();
+        }
+    });
+
+    observer.observe(button);
+}
+
+function renderToday() {
+    const today = calendarToday();
+    const records = appointmentRecords.filter(({ data }) => data.date === today);
+
+    records.sort((a, b) =>
+        String(a.data.time || "").localeCompare(String(b.data.time || ""))
+    );
+
+    todayList.replaceChildren();
+    if (!records.length) todayList.textContent = "No appointments today.";
+
+    for (const item of records) {
+        const data = item.data;
+        const row = document.createElement("div");
+        row.className = "service-item pna-today-row";
+
+        const info = document.createElement("span");
+        info.textContent = [
+            data.time || "Time unavailable",
+            data.customerName || data.name || data.customer || "Customer",
+            data.service || "Service unavailable",
+            data.status || "Pending"
+        ].join(" · ");
+
+        row.append(info);
+        todayList.append(row);
+        addDesignPhoto(row, item);
+    }
+}
 function isAppointmentAdmin() {
     return auth.currentUser?.uid === ADMIN_UID;
 }
@@ -2348,7 +2491,7 @@ async function loadAppointments() {
 
     const session = appointmentSession;
     const loadId = ++appointmentLoadId;
-
+    todayList.textContent = "Loading today’s appointments…";
     appointmentList.textContent =
         "Loading appointments...";
 
@@ -2377,7 +2520,7 @@ async function loadAppointments() {
             loadId !== appointmentLoadId) return;
 
         appointmentRecords = [];
-
+        todayList.textContent = "Unable to load today’s appointments.";
         appointmentList.textContent =
             "Unable to load appointments: " +
             error.code;
@@ -2385,7 +2528,7 @@ async function loadAppointments() {
 }
 
 function renderAppointments() {
-
+    if (isAppointmentAdmin()) renderToday();
     appointmentList.replaceChildren();
 
     if (!isAppointmentAdmin()) return;
@@ -2448,7 +2591,7 @@ function renderAppointments() {
                 card.appendChild(line);
             }
         );
-
+        addDesignPhoto(card, item);
         const actions =
             document.createElement("div");
 
@@ -2938,7 +3081,8 @@ onAuthStateChanged(auth, (user) => {
     appointmentSession++;
     appointmentLoadId++;
     appointmentRecords = [];
-
+    todayList.replaceChildren();
+    if (photoDialog.open) photoDialog.close();
     appointmentList.replaceChildren();
     appointmentMessage.textContent = "";
     appointmentFilter.value = "all";
@@ -3707,19 +3851,14 @@ async function loadAppointmentCalendar() {
 
     try {
 
-        const [snapshot, blockedSnapshot] =
-            await Promise.all([
+        const forDate = name => getDocsFromServer(
+            query(collection(db, name), where("date", "==", date))
+        );
 
-                getDocsFromServer(
-                    collection(db, "appointments")
-                ),
-
-                getDocsFromServer(
-                    collection(db, "blockedSlots")
-                )
-
-            ]);
-
+        const [snapshot, blockedSnapshot] = await Promise.all([
+            forDate("appointments"),
+            forDate("blockedSlots")
+        ]);
         if (!isAppointmentAdmin() ||
             request !== calendarRequest ||
             session !== appointmentSession) return;
@@ -3752,7 +3891,24 @@ async function loadAppointmentCalendar() {
 
         );
 
-        const { all } = await salonAdmin("slots",{date});
+        let all;
+
+        try {
+            ({ all } = await salonAdmin("slots", { date }));
+
+            if (!Array.isArray(all)) {
+                throw new Error("Invalid slot list");
+            }
+        } catch (error) {
+            if (request !== calendarRequest || session !== appointmentSession) return;
+
+            console.warn("Calendar availability failed:", error.message);
+            calendarSummary.textContent =
+                "Appointments: " + records.length +
+                " | Blocked times: " + blockedTimes.size +
+                " | Availability unavailable. Click Refresh Calendar to retry.";
+            return;
+        }
         if(request !== calendarRequest || session !== appointmentSession)return;
         const times = new Set(all);
 
@@ -7002,24 +7158,22 @@ body {
     backdrop-filter: blur(18px);
     animation: adminEntrance 0.6s ease;
 }
-
 .login-box::before {
-    content: "✦";
-    display: grid;
-    place-items: center;
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 20px;
-    border-radius: 22px;
-    background: linear-gradient(
-        135deg,
-        #ddd6fe,
-        #bfdbfe
-    );
-    color: #6366f1;
-    font-size: 34px;
+    content: "";
+    display: block;
+    box-sizing: border-box;
+    width: 156px;
+    height: 106px;
+    margin: 0 auto 18px;
+    border: 1px solid #d6b779;
+    border-radius: 20px;
+    background:
+        url("images/logo (3).png") center / 132px auto no-repeat,
+        linear-gradient(145deg, #ffffff 10%, #fff0f5 65%, #fae9d3);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.20),
+        0 0 16px rgba(241, 204, 145, 0.16);
 }
-
 .login-box h1 {
     color: #334155;
     font-size: 27px;
@@ -7421,6 +7575,44 @@ button:not(:disabled):hover {
         menu.appendChild(button);
 
     });
+
+    const groups = [
+        ["Appointments", [0, 1, 2]],
+        ["Services & Gallery", [3, 5, 6, 7]],
+        ["Website Settings", [4, 8, 9]]
+    ];
+    const contact = document.getElementById("cuHeading").closest(".card");
+    const sections = document.createElement("nav");
+    sections.className = "pna-sections";
+    sections.setAttribute("aria-label", "Admin sections");
+    dashboard.insertBefore(sections, contact);
+    let current = 0;
+
+    function showSection(index) {
+        current = index;
+        closeAllManagers();
+        buttons.forEach((button, i) => {
+            button.hidden = !groups[index][1].includes(i);
+        });
+        contact.hidden = index !== 2;
+        Array.from(sections.children).forEach((button, i) => {
+            button.setAttribute("aria-pressed", String(i === index));
+        });
+    }
+
+    groups.forEach(([name], index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = name;
+        button.onclick = () => showSection(index);
+        sections.append(button);
+    });
+
+    showSection(0);
+
+    document.getElementById("headerEditContact").addEventListener("click", () => {
+        if (current !== 2) showSection(2);
+    }, true);
 
     if (panels.length) {
         dashboard.insertBefore(menu, panels[0]);
