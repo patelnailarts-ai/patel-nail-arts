@@ -26,14 +26,14 @@
       content="Explore nail designs, build an estimate and request an appointment in Lancaster, PA.">
 
 <meta property="og:image"
-      content="image/Other/logo (3).png">
+      content="images/Other/logo (3).png">
 
 <link rel="icon"
       type="image/png"
-      href="image/Other/logo (3).png">
+      href="images/Other/logo (3).png">
 
 <link rel="apple-touch-icon"
-      href="image/Other/logo (3).png">
+      href="images/Other/logo (3).png">
 
 <script type="application/ld+json">
 {
@@ -355,7 +355,7 @@ header nav a {
     width: 220px;
     height: 85px;
 
-    background-image: url("image/princess-normal.png.png");
+    background-image: url("images/princess-normal.png.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -374,7 +374,7 @@ header nav a {
 
 header nav a:hover,
 header nav a:focus-visible {
-    background-image: url("image/princess-hover.png.png");
+    background-image: url("images/princess-hover.png.png");
     color: #241707;
     transform: translateY(-3px);
 }
@@ -1528,7 +1528,7 @@ header nav a {
 header nav a.active-nav {
 
     background-image:
-        url("image/princess-hover.png.png");
+        url("images/princess-hover.png.png");
 
     filter: drop-shadow(
         0 0 6px rgba(212,175,55,.6)
@@ -3001,7 +3001,7 @@ body:has(#royalServicePopup[open]) {
     padding: 10px 35px 10px 65px;
 
     background: transparent
-        url("image/princess-normal.png.png")
+        url("images/princess-normal.png.png")
         center / 100% 100% no-repeat;
 
     color: #241707;
@@ -3017,7 +3017,7 @@ body:has(#royalServicePopup[open]) {
 .popup-view-button:hover,
 #popupBookNow:hover {
     background-image:
-        url("image/princess-hover.png.png");
+        url("images/princess-hover.png.png");
 
     box-shadow: none;
 
@@ -3560,7 +3560,7 @@ body:has(#royalServicePopup[open]) {
      class="website-loader"
      aria-hidden="true">
 
-    <img src="image/Other/logo (3).png"
+    <img src="images/Other/logo (3).png"
          alt=""
          width="120"
          height="120">
@@ -3610,7 +3610,7 @@ body:has(#royalServicePopup[open]) {
 
     <div class="brand">
 
-        <img src="image/Other/logo (3).png"
+        <img src="images/Other/logo (3).png"
              alt="Patel Nail Arts Logo"
              class="logo"
              width="60"
@@ -3694,7 +3694,7 @@ body:has(#royalServicePopup[open]) {
     margin:0 auto 18px;
 ">
     <img
-        src="image/Other/logo (3).png"
+        src="images/Other/logo (3).png"
         alt="Patel Nail Arts Logo"
         style="
             display:block;
@@ -3719,7 +3719,7 @@ body:has(#royalServicePopup[open]) {
         <a href="#gallery">View Designs</a>
       </div>
     </div>
-    <img class="salon-photo" src="image/Other/Blush Almond Nails with Cherry Accent-1.png"
+    <img class="salon-photo" src="images/Other/Blush Almond Nails with Cherry Accent-1.png"
          alt="Blush almond nails with a cherry accent" fetchpriority="high">
   </div>
 </section>
@@ -4342,8 +4342,8 @@ body:has(#royalServicePopup[open]) {
 
                 const link = document.createElement("a");
                 link.href = files
-                    ? "image/Other/" + files[index]
-                    : `image/Other/${key}-${index + 1}.webp`;
+                    ? "images/Other/" + files[index]
+                    : `images/Other/${key}-${index + 1}.webp`;
                 const image = document.createElement("img");
                 image.className = "gallery-image";
                 image.src = link.href;
@@ -4420,7 +4420,7 @@ body:has(#royalServicePopup[open]) {
         </span>
 
         <h2>
-            Choose your <em>membership.</em>
+Membership &amp; <em>Offers.</em>
         </h2>
 
         <p>
@@ -5878,7 +5878,7 @@ function pnaBasePrice(service){
            rel="noopener noreferrer">
 
             <img
-                src="image/Other/patel-branded-instagram-qr.png"
+                src="images/Other/patel-branded-instagram-qr.png"
                 alt="Scan and follow Patel Nail Arts on Instagram"
                 style="width:150px !important;
                        max-width:150px !important;
@@ -7422,7 +7422,7 @@ header {
 
 header #mainNavigation a {
     background: transparent
-        url("image/princess-normal.png.png")
+        url("images/princess-normal.png.png")
         center / 100% 100% no-repeat !important;
 
     color: #241707 !important;
@@ -7441,7 +7441,7 @@ header #mainNavigation a:hover,
 header #mainNavigation a:focus-visible,
 header #mainNavigation a.active-nav {
     background-image:
-        url("image/princess-hover.png.png")
+        url("images/princess-hover.png.png")
         !important;
 
     filter: drop-shadow(
@@ -7552,7 +7552,7 @@ header #mainNavigation a.active-nav {
 
     <div class="pna-layout">
 
-        <img src="image/Other/logo (3).png"
+        <img src="images/Other/logo (3).png"
              alt="Patel Nail Arts">
 
         <form id="pnaBookingForm" onsubmit="event.preventDefault()">
@@ -8361,7 +8361,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     `;
 
                     const photo = document.createElement("img");
-                    photo.src = "image/Other/" + category.photoFiles[index];
+                    photo.src = "images/Other/" + category.photoFiles[index];
                     photo.alt = name;
                     photo.loading = "lazy";
 
@@ -8394,7 +8394,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const card = document.createElement("article");
             card.className = "pns-card";
 
-            const image = category.photoFiles?.[index] ? "image/Other/" + category.photoFiles[index] : null;
+            const image = category.photoFiles?.[index] ? "images/Other/" + category.photoFiles[index] : null;
 
             card.innerHTML = `
                 <div class="pns-photo">
@@ -9097,7 +9097,7 @@ const sloganElement =
             sloganElement?.textContent.trim()
             || "Where Every Nail Becomes a Masterpiece.",
 
-        logo: "image/Other/logo (3).png",
+        logo: "images/Other/logo (3).png",
 
         homeDescription: ""
 
@@ -10228,7 +10228,7 @@ dialog[id]::backdrop {
   }
 
   function showNext() {
-    const designs = new Map([["image/Other/01-cherry-micro-french.png", "01-cherry-micro-french"], ["image/Other/02-blue-porcelain-vines.png", "02-blue-porcelain-vines"], ["image/Other/03-mauve-velvet-cat-eye.png", "03-mauve-velvet-cat-eye"], ["image/Other/04-emerald-gold-marble.png", "04-emerald-gold-marble"], ["image/Other/05-milky-daisy-meadow.png", "05-milky-daisy-meadow"], ["image/Other/06-pastel-aura.png", "06-pastel-aura"], ["image/Other/08-white-lace-french.png", "08-white-lace-french"], ["image/Other/09-rose-gold-filigree.png", "09-rose-gold-filigree"], ["image/Other/10-pressed-forget-me-nots.png", "10-pressed-forget-me-nots"], ["image/Other/12-opal-shell-shimmer.png", "12-opal-shell-shimmer"], ["image/Other/13-amber-tortoiseshell.png", "13-amber-tortoiseshell"], ["image/Other/14-espresso-swirls.png", "14-espresso-swirls"], ["image/Other/16-cocoa-leopard.png", "16-cocoa-leopard"], ["image/Other/17-burgundy-half-moons.png", "17-burgundy-half-moons"], ["image/Other/18-midnight-starbursts.png", "18-midnight-starbursts"], ["image/Other/19-turquoise-tide.png", "19-turquoise-tide"], ["image/Other/20-coral-hibiscus.png", "20-coral-hibiscus"], ["image/Other/21-lemon-branch.png", "21-lemon-branch"], ["image/Other/23-orange-slice-tips.png", "23-orange-slice-tips"], ["image/Other/24-watermelon-jelly.png", "24-watermelon-jelly"], ["image/Other/25-silver-mirror-chrome.png", "25-silver-mirror-chrome"], ["image/Other/28-pink-glaze.png", "28-pink-glaze"], ["image/Other/29-holographic-lilac.png", "29-holographic-lilac"], ["image/Other/30-black-crystal-stars.png", "30-black-crystal-stars"], ["image/Other/32-peach-ombre.png", "32-peach-ombre"], ["image/Other/33-black-micro-french.png", "33-black-micro-french"], ["image/Other/34-rose-quartz.png", "34-rose-quartz"], ["image/Other/35-mint-daisies.png", "35-mint-daisies"], ["image/Other/36-terracotta-arches.png", "36-terracotta-arches"], ["image/Other/39-cobalt-waves.png", "39-cobalt-waves"], ["image/Other/41-lavender-lilacs.png", "41-lavender-lilacs"], ["image/Other/42-copper-foil.png", "42-copper-foil"], ["image/Other/43-red-poppies.png", "43-red-poppies"], ["image/Other/44-jade-stone.png", "44-jade-stone"], ["image/Other/45-raspberry-ribbons.png", "45-raspberry-ribbons"], ["image/Other/46-silver-snowflakes.png", "46-silver-snowflakes"], ["image/Other/48-nude-gold-cuffs.png", "48-nude-gold-cuffs"], ["image/Other/49-peacock-feathers.png", "49-peacock-feathers"], ["image/Other/50-plum-orchids.png", "50-plum-orchids"], ["image/Other/acrylic-1.webp", "acrylic-1"], ["image/Other/acrylic-2.webp", "acrylic-2"], ["image/Other/acrylic-3.webp", "acrylic-3"], ["image/Other/acrylic-4.webp", "acrylic-4"], ["image/Other/Amber tortoiseshell coffin nails on travertine-4.png", "Amber tortoiseshell coffin nails on travertine-4"], ["image/Other/Blush Almond Nails with Cherry Accent-1.png", "Blush Almond Nails with Cherry Accent-1"], ["image/Other/bridal-1.webp", "bridal-1"], ["image/Other/bridal-2.webp", "bridal-2"], ["image/Other/bridal-3.webp", "bridal-3"], ["image/Other/bridal-4.webp", "bridal-4"], ["image/Other/chrome-1.webp", "chrome-1"], ["image/Other/chrome-2.webp", "chrome-2"], ["image/Other/chrome-3.webp", "chrome-3"], ["image/Other/chrome-4.webp", "chrome-4"], ["image/Other/french-1.webp", "french-1"], ["image/Other/french-2.webp", "french-2"], ["image/Other/french-3.webp", "french-3"], ["image/Other/french-4.webp", "french-4"], ["image/Other/gel-1.webp", "gel-1"], ["image/Other/gel-2.webp", "gel-2"], ["image/Other/gel-3.webp", "gel-3"], ["image/Other/gel-4.webp", "gel-4"], ["image/Other/Icy Lavender Stiletto Cat-Eye Nails-3.png", "Icy Lavender Stiletto Cat-Eye Nails-3"], ["image/Other/IMG_4347.PNG", "IMG_4347"], ["image/Other/IMG_4348.PNG", "IMG_4348"], ["image/Other/IMG_4349.PNG", "IMG_4349"], ["image/Other/IMG_4350.PNG", "IMG_4350"], ["image/Other/IMG_4351.PNG", "IMG_4351"], ["image/Other/IMG_4352.PNG", "IMG_4352"], ["image/Other/IMG_4353.PNG", "IMG_4353"], ["image/Other/IMG_4354.PNG", "IMG_4354"], ["image/Other/IMG_4355.PNG", "IMG_4355"], ["image/Other/IMG_4356.PNG", "IMG_4356"], ["image/Other/IMG_4357.PNG", "IMG_4357"], ["image/Other/IMG_4358.PNG", "IMG_4358"], ["image/Other/IMG_4359.PNG", "IMG_4359"], ["image/Other/IMG_4360.PNG", "IMG_4360"], ["image/Other/IMG_4362.PNG", "IMG_4362"], ["image/Other/IMG_4363.PNG", "IMG_4363"], ["image/Other/IMG_4364.PNG", "IMG_4364"], ["image/Other/IMG_4365.PNG", "IMG_4365"], ["image/Other/ombre-1.webp", "ombre-1"], ["image/Other/ombre-2.webp", "ombre-2"], ["image/Other/ombre-3.webp", "ombre-3"], ["image/Other/ombre-4.webp", "ombre-4"], ["image/Other/Sea-glass wave nails on silk-2.png", "Sea-glass wave nails on silk-2"]].map(([p,n])=>[new URL(p,document.baseURI).href,n]));
+    const designs = new Map([["images/Other/01-cherry-micro-french.png", "01-cherry-micro-french"], ["images/Other/02-blue-porcelain-vines.png", "02-blue-porcelain-vines"], ["images/Other/03-mauve-velvet-cat-eye.png", "03-mauve-velvet-cat-eye"], ["images/Other/04-emerald-gold-marble.png", "04-emerald-gold-marble"], ["images/Other/05-milky-daisy-meadow.png", "05-milky-daisy-meadow"], ["images/Other/06-pastel-aura.png", "06-pastel-aura"], ["images/Other/08-white-lace-french.png", "08-white-lace-french"], ["images/Other/09-rose-gold-filigree.png", "09-rose-gold-filigree"], ["images/Other/10-pressed-forget-me-nots.png", "10-pressed-forget-me-nots"], ["images/Other/12-opal-shell-shimmer.png", "12-opal-shell-shimmer"], ["images/Other/13-amber-tortoiseshell.png", "13-amber-tortoiseshell"], ["images/Other/14-espresso-swirls.png", "14-espresso-swirls"], ["images/Other/16-cocoa-leopard.png", "16-cocoa-leopard"], ["images/Other/17-burgundy-half-moons.png", "17-burgundy-half-moons"], ["images/Other/18-midnight-starbursts.png", "18-midnight-starbursts"], ["images/Other/19-turquoise-tide.png", "19-turquoise-tide"], ["images/Other/20-coral-hibiscus.png", "20-coral-hibiscus"], ["images/Other/21-lemon-branch.png", "21-lemon-branch"], ["images/Other/23-orange-slice-tips.png", "23-orange-slice-tips"], ["images/Other/24-watermelon-jelly.png", "24-watermelon-jelly"], ["images/Other/25-silver-mirror-chrome.png", "25-silver-mirror-chrome"], ["images/Other/28-pink-glaze.png", "28-pink-glaze"], ["images/Other/29-holographic-lilac.png", "29-holographic-lilac"], ["images/Other/30-black-crystal-stars.png", "30-black-crystal-stars"], ["images/Other/32-peach-ombre.png", "32-peach-ombre"], ["images/Other/33-black-micro-french.png", "33-black-micro-french"], ["images/Other/34-rose-quartz.png", "34-rose-quartz"], ["images/Other/35-mint-daisies.png", "35-mint-daisies"], ["images/Other/36-terracotta-arches.png", "36-terracotta-arches"], ["images/Other/39-cobalt-waves.png", "39-cobalt-waves"], ["images/Other/41-lavender-lilacs.png", "41-lavender-lilacs"], ["images/Other/42-copper-foil.png", "42-copper-foil"], ["images/Other/43-red-poppies.png", "43-red-poppies"], ["images/Other/44-jade-stone.png", "44-jade-stone"], ["images/Other/45-raspberry-ribbons.png", "45-raspberry-ribbons"], ["images/Other/46-silver-snowflakes.png", "46-silver-snowflakes"], ["images/Other/48-nude-gold-cuffs.png", "48-nude-gold-cuffs"], ["images/Other/49-peacock-feathers.png", "49-peacock-feathers"], ["images/Other/50-plum-orchids.png", "50-plum-orchids"], ["images/Other/acrylic-1.webp", "acrylic-1"], ["images/Other/acrylic-2.webp", "acrylic-2"], ["images/Other/acrylic-3.webp", "acrylic-3"], ["images/Other/acrylic-4.webp", "acrylic-4"], ["images/Other/Amber tortoiseshell coffin nails on travertine-4.png", "Amber tortoiseshell coffin nails on travertine-4"], ["images/Other/Blush Almond Nails with Cherry Accent-1.png", "Blush Almond Nails with Cherry Accent-1"], ["images/Other/bridal-1.webp", "bridal-1"], ["images/Other/bridal-2.webp", "bridal-2"], ["images/Other/bridal-3.webp", "bridal-3"], ["images/Other/bridal-4.webp", "bridal-4"], ["images/Other/chrome-1.webp", "chrome-1"], ["images/Other/chrome-2.webp", "chrome-2"], ["images/Other/chrome-3.webp", "chrome-3"], ["images/Other/chrome-4.webp", "chrome-4"], ["images/Other/french-1.webp", "french-1"], ["images/Other/french-2.webp", "french-2"], ["images/Other/french-3.webp", "french-3"], ["images/Other/french-4.webp", "french-4"], ["images/Other/gel-1.webp", "gel-1"], ["images/Other/gel-2.webp", "gel-2"], ["images/Other/gel-3.webp", "gel-3"], ["images/Other/gel-4.webp", "gel-4"], ["images/Other/Icy Lavender Stiletto Cat-Eye Nails-3.png", "Icy Lavender Stiletto Cat-Eye Nails-3"], ["images/Other/IMG_4347.PNG", "IMG_4347"], ["images/Other/IMG_4348.PNG", "IMG_4348"], ["images/Other/IMG_4349.PNG", "IMG_4349"], ["images/Other/IMG_4350.PNG", "IMG_4350"], ["images/Other/IMG_4351.PNG", "IMG_4351"], ["images/Other/IMG_4352.PNG", "IMG_4352"], ["images/Other/IMG_4353.PNG", "IMG_4353"], ["images/Other/IMG_4354.PNG", "IMG_4354"], ["images/Other/IMG_4355.PNG", "IMG_4355"], ["images/Other/IMG_4356.PNG", "IMG_4356"], ["images/Other/IMG_4357.PNG", "IMG_4357"], ["images/Other/IMG_4358.PNG", "IMG_4358"], ["images/Other/IMG_4359.PNG", "IMG_4359"], ["images/Other/IMG_4360.PNG", "IMG_4360"], ["images/Other/IMG_4362.PNG", "IMG_4362"], ["images/Other/IMG_4363.PNG", "IMG_4363"], ["images/Other/IMG_4364.PNG", "IMG_4364"], ["images/Other/IMG_4365.PNG", "IMG_4365"], ["images/Other/ombre-1.webp", "ombre-1"], ["images/Other/ombre-2.webp", "ombre-2"], ["images/Other/ombre-3.webp", "ombre-3"], ["images/Other/ombre-4.webp", "ombre-4"], ["images/Other/Sea-glass wave nails on silk-2.png", "Sea-glass wave nails on silk-2"]].map(([p,n])=>[new URL(p,document.baseURI).href,n]));
     document.querySelectorAll("#gallery img, #pnsList .pns-photo img")
       .forEach(img => {
         if (img.src && !img.src.startsWith("data:")) designs.set(img.src, img.alt);
@@ -10332,7 +10332,7 @@ id("home").after(
     if (!photo) continue;
 
     const key = photo.getAttribute("src");
-    card.dataset.look = new URL(key, document.baseURI).pathname.split("/image/Other/").pop();
+    card.dataset.look = new URL(key, document.baseURI).pathname.split("/images/Other/").pop();
     const look = card.dataset.look;
     const save = document.createElement("button");
     save.type = "button";
@@ -10725,11 +10725,83 @@ html,body {overflow-x:clip;}
 (()=>{const $=id=>document.getElementById(id), groups=JSON.parse($('nailCategoryData').textContent), cards=[...$('nailGalleryCards').querySelectorAll('article')];
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f4dce5"/><text x="200" y="150" text-anchor="middle" fill="#702944" font-size="18">Photo unavailable</text></svg>');
 let manifest=[];const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const base=x=>decodeURIComponent(x.split('/').pop()).replace(/\.[^.]+$/,'');
-function candidates(img,cat){const original=img.dataset.original||img.getAttribute('src');img.dataset.original=original;const file=decodeURIComponent(original.split('/').pop());const stem=base(file);const folder=groups.find(g=>g.id===cat)?.name||'Other';const match=manifest.filter(x=>norm(base(x))===norm(stem)||norm(base(x))===norm(img.alt));return [...new Set([original,...match,...['image/Other/','image/Other/'+folder+'/','image/Other/'+(cat==='extensions'?'Nail Extension':folder)+'/','image/Other/'].flatMap(dir=>['png','PNG','webp','jpg','jpeg'].map(ext=>dir+stem+'.'+ext))])];}
+function candidates(img,cat){const original=img.dataset.original||img.getAttribute('src');img.dataset.original=original;const file=decodeURIComponent(original.split('/').pop());const stem=base(file);const folder=groups.find(g=>g.id===cat)?.name||'Other';const match=manifest.filter(x=>norm(base(x))===norm(stem)||norm(base(x))===norm(img.alt));return [...new Set([original,...match,...['images/Other/','images/Other/'+folder+'/','images/Other/'+(cat==='extensions'?'Nail Extension':folder)+'/','images/Other/'].flatMap(dir=>['png','PNG','webp','jpg','jpeg'].map(ext=>dir+stem+'.'+ext))])];}
 function fix(img,cat,link){let urls=candidates(img,cat),i=0;function next(){if(i>=urls.length){img.classList.add('pna-missing');img.src=fallback;return;}const url=urls[i++];const probe=new Image();probe.onload=()=>{img.classList.remove('pna-missing');img.src=url;if(link)link.href=url;};probe.onerror=next;probe.src=url;}next();}
 for(const card of cards){const img=card.querySelector('img');if(!img)continue;const cat=card.dataset.category;const g=groups.find(x=>x.id===cat);const tag=document.createElement('p');tag.className='pna-price-tag';const update=()=>{const r=pnaRates(img.alt);tag.textContent=r&&Number.isFinite(r[1])?'$'+r[1].toFixed(2)+' · Both hands':'Custom quote';};update();document.addEventListener('pna-prices',update);card.querySelector('h3').after(tag);card.querySelector('button:not([aria-pressed])')?.addEventListener('click',()=>window.pnaSelectService?.(g?.id,img.alt,'both'));}
 const grid=document.querySelector('.pna-photo-services');grid.replaceChildren();for(const g of groups){const a=document.createElement('a');a.href='#services';const img=document.createElement('img');img.alt=g.name;const source=cards.find(c=>c.dataset.category===g.id&&c.querySelector('img'))?.querySelector('img').src; if(source)img.src=source;const label=document.createElement('span');label.textContent=g.name;if(source)a.append(img);else {const note=document.createElement("span");note.textContent="Care & removal · View options";a.append(note);}a.append(label);grid.append(a);a.onclick=()=>{ $('pnsFilter').value=g.id;$('pnsSearch').value='';$('pnsFilter').dispatchEvent(new Event('change'));const d=$('pnsList').querySelector('[data-category="'+g.id+'"]');if(d)d.open=true;};}
-const packs=document.querySelector('#packages .membership-accordion');const old=[...packs.querySelectorAll('details')];const dialog=document.createElement('dialog');dialog.id='pnaPackDialog';document.body.append(dialog);const rates=[25,50,70];packs.replaceChildren();old.forEach((d,i)=>{const title=d.querySelector('summary').textContent.trim(),desc=d.querySelector('.membership-content p').textContent.trim();const b=document.createElement('button');b.type='button';b.className='pna-pack';b.textContent=title+' · Estimated from $'+rates[i];packs.append(b);b.onclick=()=>{dialog.replaceChildren();const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const price=document.createElement('p');price.textContent='Suggested starting estimate: $'+rates[i]+' (studio confirmation required)';const close=document.createElement('button');close.textContent='Close';close.onclick=()=>dialog.close();const book=document.createElement('button');book.textContent='Request package';book.onclick=()=>{dialog.close();window.pnaSelectService?.(['gel','extensions','bridal'][i]);$('quoteMessage').value+='\nPackage request: '+title+' (estimated from $'+rates[i]+')';location.hash='quote';};dialog.append(h,p,price,book,close);dialog.showModal();};});
+
+const packs = document.querySelector(
+    '#packages .membership-accordion'
+);
+
+const old = [...packs.querySelectorAll('details')];
+const rates = [25, 50, 70];
+const serviceIds = ['gel', 'extensions', 'bridal'];
+
+packs.replaceChildren();
+
+old.forEach((d, i) => {
+
+    const title = d.querySelector('summary')
+        .textContent.trim();
+
+    const desc = d.querySelector('.membership-content p')
+        .textContent.trim().replace(/\s+/g, ' ');
+
+    const b = document.createElement('button');
+
+    b.type = 'button';
+    b.className = 'pna-pack';
+
+    b.innerHTML = `
+        <span class="pna-pack-icon">♛</span>
+        <span class="pna-pack-title">${title}</span>
+        <span class="pna-pack-label">Starting from</span>
+        <span class="pna-pack-price">$${rates[i]}</span>
+        <span class="pna-pack-desc">${desc}</span>
+        <span class="pna-pack-book">Select Package</span>
+    `;
+
+    packs.append(b);
+
+    b.onclick = () => {
+
+        window.pnaSelectService?.(serviceIds[i]);
+
+        const message = document.getElementById('quoteMessage');
+
+        const previous = message.value
+            .replace(/^Package request:.*$/gm, '')
+            .trim();
+
+        const selected =
+            `Package request: ${title} (estimated from $${rates[i]})`;
+
+        message.value = previous
+            ? selected + '\n' + previous
+            : selected;
+
+        message.dispatchEvent(
+            new Event('input', { bubbles: true })
+        );
+
+        message.dispatchEvent(
+            new Event('change', { bubbles: true })
+        );
+
+        packs.querySelectorAll('.pna-pack')
+            .forEach(card => card.classList.remove('selected'));
+
+        b.classList.add('selected');
+
+        document.getElementById('quote')
+            .scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+    };
+});
+
 })();
 </script>
 <style>header .logo{background:#fff!important;padding:4px!important;object-fit:contain!important} #home .hero-content > div:has(.salon-photo){display:block!important} #home .salon-photo{display:block!important;aspect-ratio:4/3;object-fit:cover} </style>
@@ -10753,6 +10825,794 @@ const packs=document.querySelector('#packages .membership-accordion');const old=
     max-width: 100% !important;
 }
 </style>
+
+<style>
+
+/* PATEL NAIL ARTS - PREMIUM MEMBERSHIP */
+
+#packages {
+    padding: 45px 20px !important;
+    background: #fff1f6 !important;
+    text-align: center !important;
+}
+
+#packages .membership-heading {
+    text-align: center !important;
+    margin: 0 auto 30px !important;
+}
+
+#packages .membership-heading h2 {
+    text-align: center !important;
+    margin: 12px 0 !important;
+}
+
+#packages .membership-accordion {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    max-width: 1050px !important;
+    gap: 20px !important;
+    margin: 0 auto !important;
+}
+
+#packages .pna-pack {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 28px 18px !important;
+    background: #ffffff !important;
+    border: 1px solid #d8a9ba !important;
+    border-radius: 20px !important;
+    color: #86234e !important;
+    box-shadow: 0 8px 24px rgba(134,35,78,.08) !important;
+    transition: .25s ease;
+}
+
+#packages .pna-pack:hover,
+#packages .pna-pack.selected {
+    border-color: #86234e !important;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(134,35,78,.15) !important;
+}
+
+.pna-pack-icon {
+    font-size: 38px;
+    color: #b58b42;
+}
+
+.pna-pack-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.pna-pack-label {
+    font-size: 12px;
+    color: #80606c;
+}
+
+.pna-pack-price {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: bold;
+    color: #86234e;
+}
+
+.pna-pack-desc {
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.6;
+    color: #755460;
+    flex: 1;
+}
+
+.pna-pack-book {
+    display: block;
+    width: 100%;
+    background: #86234e;
+    color: #ffffff;
+    padding: 13px 8px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    #packages .membership-accordion {
+        grid-template-columns: 1fr !important;
+        max-width: 400px !important;
+    }
+}
+
+</style>
+
+<style>
+
+/* =========================================
+   PATEL NAIL ARTS
+   LUXURY SERVICE MENU
+========================================= */
+
+#services {
+    background: #fff1f6 !important;
+    padding: 55px 20px !important;
+}
+
+#pnaServiceMenu {
+    min-width: 0 !important;
+    width: 100%;
+}
+
+#pnsList {
+    display: grid;
+    gap: 15px;
+}
+
+/* LUXURY CATEGORY MENU */
+
+#pnsList details {
+    background: #fff9fb !important;
+    border: 1px solid #d8a9ba !important;
+    border-radius: 18px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(134,35,78,.08);
+}
+
+#pnsList summary {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px !important;
+    background: #ffffff !important;
+    color: #86234e !important;
+    font: bold 23px Georgia, serif !important;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#pnsList summary::before {
+    content: "♛";
+    color: #b58b42;
+    font-size: 26px;
+}
+
+#pnsList summary::after {
+    margin-left: auto;
+    font-size: 24px;
+}
+
+#pnsList details[open] > summary,
+#pnsList summary:hover {
+    background: #86234e !important;
+    color: #ffffff !important;
+}
+
+/* SERVICE CARD GRID */
+
+#pnsList .pns-grid {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 18px !important;
+    padding: 18px !important;
+}
+
+/* PREMIUM SERVICE CARD */
+
+#pnsList .pns-card {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    background: #ffffff !important;
+    border: 1px solid #d8a9ba !important;
+    border-radius: 20px !important;
+    padding: 24px 18px !important;
+    margin: 0 !important;
+    text-align: center !important;
+    box-shadow: 0 8px 24px rgba(134,35,78,.08) !important;
+    transition: .25s ease;
+}
+
+#pnsList .pns-card:hover {
+    border-color: #86234e !important;
+    box-shadow: 0 12px 28px rgba(134,35,78,.15) !important;
+}
+
+#pnsList .pns-card:has(> h3)::before {
+    content: "♛";
+    grid-column: 1 / -1;
+    font-size: 34px;
+    color: #b58b42;
+    text-align: center;
+}
+
+#pnsList .pns-card > * {
+    grid-column: 1 / -1;
+}
+
+/* SERVICE NAME */
+
+#pnsList .pns-card h3 {
+    color: #86234e !important;
+    font-family: Georgia, serif !important;
+    font-size: 25px !important;
+    font-weight: bold !important;
+    margin: 0 0 5px !important;
+    text-align: center !important;
+}
+
+/* SERVICE DESCRIPTION */
+
+#pnsList .pns-card p {
+    color: #755460 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+/* ONE HAND AND BOTH HANDS PRICE */
+
+#pnsList .pns-card:has(> p:nth-of-type(5))
+> p:nth-of-type(2),
+
+#pnsList .pns-card:has(> p:nth-of-type(5))
+> p:nth-of-type(3) {
+    grid-column: auto;
+    background: #fff1f6 !important;
+    border: 1px solid #edc9d8;
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    color: #86234e !important;
+    padding: 16px 8px 10px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+}
+
+/* SERVICE TIME */
+
+#pnsList .pns-card:has(> p:nth-of-type(5))
+> p:nth-of-type(4),
+
+#pnsList .pns-card:has(> p:nth-of-type(5))
+> p:nth-of-type(5) {
+    grid-column: auto;
+    background: #fff1f6 !important;
+    border: 1px solid #edc9d8;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    padding: 5px 8px 14px !important;
+    margin-top: -10px !important;
+    font-size: 13px !important;
+    color: #755460 !important;
+}
+
+/* PREMIUM BOOKING BUTTON */
+
+#pnsList .pns-card button,
+#pnsList .pns-card > a {
+    display: block !important;
+    width: 100% !important;
+    background: #86234e !important;
+    color: #ffffff !important;
+    border: 1px solid #86234e !important;
+    border-radius: 30px !important;
+    padding: 14px 12px !important;
+    margin: 10px 0 0 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+    text-align: center !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+#pnsList .pns-card button:hover,
+#pnsList .pns-card > a:hover {
+    background: #a43b65 !important;
+    transform: translateY(-2px);
+}
+
+/* PREMIUM SEARCH AND FILTER */
+
+#pnsSearch,
+#pnsFilter {
+    background: #ffffff !important;
+    border: 1px solid #d8a9ba !important;
+    border-radius: 14px !important;
+    color: #86234e !important;
+    padding: 14px !important;
+    min-width: 0 !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    #services {
+        padding: 35px 12px !important;
+    }
+
+    #pnsList summary {
+        font-size: 19px !important;
+        padding: 16px !important;
+    }
+
+    #pnsList .pns-grid {
+        padding: 10px !important;
+    }
+
+    #pnsList .pns-card {
+        padding: 18px 12px !important;
+    }
+
+    #pnsList .pns-card h3 {
+        font-size: 23px !important;
+    }
+
+    #pnaServiceMenu .pns-toolbar {
+        display: flex !important;
+        flex-direction: column;
+    }
+
+    #pnsSearch,
+    #pnsFilter {
+        width: 100% !important;
+    }
+}
+
+</style>
+
+<style>
+
+/* =========================================
+   PATEL NAIL ARTS
+   MOBILE LUXURY EXPERIENCE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        font-size: 15px;
+    }
+
+    /* COMPACT SECTION SPACING */
+
+    #home,
+    #gallery,
+    #packages,
+    #services,
+    #quote,
+    #reviews,
+    #contact,
+    #about,
+    #pnaOurServices {
+        padding: 28px 14px !important;
+        min-height: 0 !important;
+    }
+
+    section h2 {
+        font-size: 28px !important;
+        line-height: 1.15 !important;
+        margin-bottom: 16px !important;
+    }
+
+    /* HOME PAGE */
+
+    #home.salon-home .hero-content {
+        grid-template-columns: minmax(0,1fr);
+        gap: 14px !important;
+    }
+
+    #home .salon-intro {
+        padding: 16px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        text-align: center !important;
+    }
+
+    #home #homeTitle {
+        font-size: 38px !important;
+        line-height: 1.05 !important;
+    }
+
+    #home .salon-photo {
+        min-height: 0 !important;
+        height: 220px !important;
+        width: 100% !important;
+        border-radius: 16px !important;
+    }
+
+    #home .salon-actions {
+        margin: 16px 0 0 !important;
+        gap: 8px !important;
+    }
+
+    #home .salon-book {
+        min-height: 44px;
+        padding: 12px 22px !important;
+    }
+
+    /* GALLERY */
+
+    #nailGalleryCards {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr)) !important;
+        gap: 10px !important;
+    }
+
+    #nailGalleryCards .service-card {
+        min-width: 0;
+        padding: 10px !important;
+        border-radius: 14px !important;
+    }
+
+    #nailGalleryCards h3 {
+        font-size: 15px !important;
+        overflow-wrap: anywhere;
+    }
+
+    #nailGalleryCards button {
+        max-width: 100%;
+        white-space: normal;
+        padding: 10px 6px !important;
+        font-size: 13px !important;
+    }
+
+    /* MEMBERSHIP & OFFERS */
+
+    #packages .membership-heading {
+        margin-bottom: 18px !important;
+    }
+
+    #packages .membership-accordion {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    #packages .pna-mobile-package {
+        background: #ffffff;
+        border: 1px solid #d8a9ba;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    #packages .pna-mobile-package > summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 12px;
+        min-height: 48px;
+        color: #86234e;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        font-weight: bold;
+        text-align: left;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    #packages summary::-webkit-details-marker {
+        display: none;
+    }
+
+    #packages .pna-mobile-package > summary::before {
+        content: "♛";
+        color: #b58b42;
+        font-size: 22px;
+    }
+
+    #packages .pna-mobile-package > summary::after {
+        content: "+";
+        margin-left: auto;
+        font-size: 22px;
+    }
+
+    #packages .pna-mobile-package[open]
+    > summary::after {
+        content: "−";
+    }
+
+    #packages .pna-pack {
+        padding: 16px 12px !important;
+        gap: 8px !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+
+    #packages .pna-pack-price {
+        font-size: 32px !important;
+    }
+
+    #packages .pna-pack-icon {
+        font-size: 26px !important;
+    }
+
+    /* SERVICE MENU */
+
+    #services > div {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+    }
+
+    #services > div > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #services h2 {
+        font-size: 32px !important;
+    }
+
+    #services h2 br {
+        display: none;
+    }
+
+    #pnsList {
+        gap: 8px !important;
+    }
+
+    #pnsList summary {
+        padding: 12px !important;
+        min-height: 48px;
+        font-size: 18px !important;
+    }
+
+    #pnsList .pns-card {
+        padding: 14px 10px !important;
+        gap: 8px;
+        border-radius: 14px !important;
+    }
+
+    #pnsList .pns-card h3 {
+        font-size: 21px !important;
+    }
+
+    #pnsList .pns-card button {
+        min-height: 44px;
+        margin-top: 6px !important;
+    }
+
+    /* APPOINTMENT BOOKING */
+
+    #quote .service-card {
+        padding: 12px !important;
+        border-radius: 18px !important;
+    }
+
+    #quote .pna-stepper-wrap {
+        background: #fff5f9 !important;
+        color: #502039 !important;
+        border: 1px solid #d8a9ba;
+        border-radius: 18px !important;
+        padding: 12px !important;
+    }
+
+    #quote .pna-stepper-bar {
+        display: grid !important;
+        grid-template-columns:
+            repeat(2,minmax(0,1fr)) !important;
+        gap: 6px !important;
+        padding: 6px !important;
+        margin-bottom: 14px !important;
+    }
+
+    #quote .pna-step-pill {
+        min-width: 0;
+        min-height: 44px;
+        width: 100% !important;
+        padding: 8px !important;
+        font-size: 12px !important;
+    }
+
+    #quote .pna-cat-tabs:not([hidden]) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        gap: 6px !important;
+        padding-bottom: 8px;
+    }
+
+    #quote .pna-cat-chip {
+        flex: 0 0 auto;
+        min-height: 44px;
+        white-space: nowrap;
+        padding: 8px 12px !important;
+    }
+
+    #quote .pna-wizard-grid {
+        gap: 8px !important;
+    }
+
+    #quote .pna-srv-option {
+        padding: 12px !important;
+        border-radius: 12px !important;
+    }
+
+    #quote .pna-wizard-nav {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr)) !important;
+        gap: 8px !important;
+    }
+
+    #quote .pna-btn-primary {
+        background: #86234e !important;
+        color: #ffffff !important;
+    }
+
+    #quote .pna-wizard-nav button {
+        min-height: 44px;
+        padding: 10px !important;
+    }
+
+    /* CUSTOMER REVIEWS */
+
+    #reviews .service-card {
+        padding: 14px !important;
+        border-radius: 18px !important;
+    }
+
+    #reviews textarea {
+        min-height: 110px !important;
+        height: 110px !important;
+    }
+
+    /* IPHONE INPUT ZOOM FIX */
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+        max-width: 100%;
+    }
+
+    /* KEEP CONTENT VISIBLE ON MOBILE */
+
+    .pna-reveal-pending,
+    .pna-reveal-done {
+        opacity: 1 !important;
+        translate: none !important;
+        transition: none !important;
+    }
+
+}
+
+</style>
+
+<script>
+
+/* MOBILE MEMBERSHIP ACCORDION */
+
+(() => {
+
+    const mobile = window.matchMedia(
+        "(max-width: 600px)"
+    );
+
+    function updatePackages() {
+
+        const grid = document.querySelector(
+            "#packages .membership-accordion"
+        );
+
+        if (!grid) return;
+
+        if (mobile.matches) {
+
+            grid.querySelectorAll(".pna-pack")
+                .forEach(card => {
+
+                if (card.closest(
+                    ".pna-mobile-package"
+                )) return;
+
+                const details =
+                    document.createElement("details");
+
+                details.className =
+                    "pna-mobile-package";
+
+                const summary =
+                    document.createElement("summary");
+
+                summary.textContent =
+                    card.querySelector(".pna-pack-title")
+                        ?.textContent.trim()
+                    || "Nail Package";
+
+                card.before(details);
+
+                details.append(summary, card);
+
+                details.open = false;
+
+                details.addEventListener(
+                    "toggle", () => {
+
+                    if (!details.open) return;
+
+                    grid.querySelectorAll(
+                        ".pna-mobile-package[open]"
+                    ).forEach(other => {
+
+                        if (other !== details) {
+                            other.open = false;
+                        }
+
+                    });
+
+                });
+
+            });
+
+        } else {
+
+            grid.querySelectorAll(
+                ".pna-mobile-package"
+            ).forEach(details => {
+
+                const card = details.querySelector(
+                    ".pna-pack"
+                );
+
+                if (card) {
+                    details.replaceWith(card);
+                }
+
+            });
+
+        }
+
+    }
+
+    function initializeMobile() {
+
+        updatePackages();
+
+        if (mobile.matches) {
+
+            document.querySelectorAll(
+                "#pnsList details"
+            ).forEach(item => {
+                item.open = false;
+            });
+
+        }
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeMobile,
+            { once: true }
+        );
+
+    } else {
+
+        initializeMobile();
+
+    }
+
+    if (mobile.addEventListener) {
+        mobile.addEventListener(
+            "change", updatePackages
+        );
+    } else {
+        mobile.addListener(updatePackages);
+    }
+
+})();
+
+</script>
 
 </body>
 </html>
