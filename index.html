@@ -26,14 +26,14 @@
       content="Explore nail designs, build an estimate and request an appointment in Lancaster, PA.">
 
 <meta property="og:image"
-      content="images/logo (3).png">
+      content="image/Other/logo (3).png">
 
 <link rel="icon"
       type="image/png"
-      href="images/logo (3).png">
+      href="image/Other/logo (3).png">
 
 <link rel="apple-touch-icon"
-      href="images/logo (3).png">
+      href="image/Other/logo (3).png">
 
 <script type="application/ld+json">
 {
@@ -355,7 +355,7 @@ header nav a {
     width: 220px;
     height: 85px;
 
-    background-image: url("images/princess-normal.png.png");
+    background-image: url("image/princess-normal.png.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -374,7 +374,7 @@ header nav a {
 
 header nav a:hover,
 header nav a:focus-visible {
-    background-image: url("images/princess-hover.png.png");
+    background-image: url("image/princess-hover.png.png");
     color: #241707;
     transform: translateY(-3px);
 }
@@ -1528,7 +1528,7 @@ header nav a {
 header nav a.active-nav {
 
     background-image:
-        url("images/princess-hover.png.png");
+        url("image/princess-hover.png.png");
 
     filter: drop-shadow(
         0 0 6px rgba(212,175,55,.6)
@@ -3001,7 +3001,7 @@ body:has(#royalServicePopup[open]) {
     padding: 10px 35px 10px 65px;
 
     background: transparent
-        url("images/princess-normal.png.png")
+        url("image/princess-normal.png.png")
         center / 100% 100% no-repeat;
 
     color: #241707;
@@ -3017,7 +3017,7 @@ body:has(#royalServicePopup[open]) {
 .popup-view-button:hover,
 #popupBookNow:hover {
     background-image:
-        url("images/princess-hover.png.png");
+        url("image/princess-hover.png.png");
 
     box-shadow: none;
 
@@ -3304,8 +3304,16 @@ body:has(#royalServicePopup[open]) {
   border-radius: 24px; text-decoration: none;
 }
 #home.salon-home .salon-photo {
-  display: block; width: 100%; aspect-ratio: 4 / 3;
-  object-fit: cover; border: 1px solid #c6a66b; border-radius: 20px;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
+  padding: 6px;
+  background-color: #fff4f7;
+  border: 1px solid #c6a66b;
+  border-radius: 8px;
 }
 @media (max-width: 680px) {
   #home.salon-home .hero-content { grid-template-columns: 1fr; }
@@ -3347,6 +3355,203 @@ body:has(#royalServicePopup[open]) {
   box-shadow: none;
 }
 </style>
+<style>
+.pna-stepper-wrap {
+  margin-bottom: 22px;
+}
+
+.pna-stepper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: rgba(255, 248, 251, 0.85);
+  border: 1px solid #eea6c7;
+}
+
+.pna-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid #eea6c7 !important;
+  background: #fff1f7 !important;
+  color: #502039 !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+.pna-step-pill.active,
+.pna-step-pill.done {
+  background: #8c2455 !important;
+  color: #fff8fb !important;
+  border-color: #8c2455 !important;
+}
+
+.pna-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ef8cba;
+  color: #401029;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.pna-step-panel h3 {
+  margin-bottom: 12px;
+  color: #8c2455 !important;
+}
+
+.pna-step-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pna-selected-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffd5e8;
+  border: 1px solid #eea6c7;
+  color: #502039;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.pna-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pna-cat-chip {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid #eea6c7 !important;
+  background: #fff8fb !important;
+  color: #502039 !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+.pna-cat-chip.active {
+  background: #ef8cba !important;
+  color: #401029 !important;
+  border-color: #b94c7f !important;
+}
+
+.pna-wizard-search {
+  margin-bottom: 16px;
+}
+
+.pna-wizard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pna-srv-option {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  border-radius: 16px !important;
+  border: 1px solid #eea6c7 !important;
+  background: #fff8fb !important;
+  color: #502039 !important;
+  text-align: left;
+  box-shadow: none !important;
+}
+
+.pna-srv-option.selected {
+  border: 2px solid #8c2455 !important;
+  background: #ffe3f0 !important;
+}
+
+.pna-srv-left strong {
+  display: block;
+  font-size: 15px;
+  color: #502039;
+}
+
+.pna-srv-left small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #702446;
+}
+
+.pna-srv-price {
+  font-weight: bold;
+  font-size: 15px;
+  color: #8c2455;
+  white-space: nowrap;
+}
+
+.pna-confirm-summary {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: #fff8fb;
+  border: 1px solid #eea6c7;
+  color: #502039;
+}
+
+.pna-wizard-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.pna-btn-secondary,
+.pna-btn-primary {
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  box-shadow: none !important;
+}
+
+.pna-btn-secondary {
+  background: #fff8fb !important;
+  color: #502039 !important;
+  border: 1px solid #eea6c7 !important;
+}
+
+.pna-btn-primary {
+  background: #ef8cba !important;
+  color: #401029 !important;
+  border: 1px solid #b94c7f !important;
+}
+
+@media (max-width: 700px) {
+  .pna-wizard-grid,
+  .pna-wizard-nav {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 <body>
     <!-- WEBSITE LOADING ANIMATION -->
@@ -3355,7 +3560,7 @@ body:has(#royalServicePopup[open]) {
      class="website-loader"
      aria-hidden="true">
 
-    <img src="images/logo (3).png"
+    <img src="image/Other/logo (3).png"
          alt=""
          width="120"
          height="120">
@@ -3405,7 +3610,7 @@ body:has(#royalServicePopup[open]) {
 
     <div class="brand">
 
-        <img src="images/logo (3).png"
+        <img src="image/Other/logo (3).png"
              alt="Patel Nail Arts Logo"
              class="logo"
              width="60"
@@ -3478,6 +3683,35 @@ body:has(#royalServicePopup[open]) {
 <section class="hero salon-home" id="home" aria-labelledby="homeTitle">
   <div class="hero-content">
     <div class="salon-intro">
+      <p class="location-label">Lancaster, Pennsylvania</p>
+
+<!-- PNA HOMEPAGE ORIGINAL LOGO -->
+
+<div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 18px;
+">
+    <img
+        src="image/Other/logo (3).png"
+        alt="Patel Nail Arts Logo"
+        style="
+            display:block;
+            width:clamp(100px,14vw,165px);
+            height:auto;
+            object-fit:contain;
+            background:#ffffff;
+            border-radius:20px;
+            padding:8px;
+            border:1px solid #d5b28c;
+            box-shadow:0 8px 25px #70294420;
+        "
+    >
+</div>
+
+<!-- END PNA HOMEPAGE ORIGINAL LOGO -->
+
       <h1 id="homeTitle">Patel Nail Arts</h1>
       <p><span id="pnaBrandSlogan">Where Every Nail Becomes a Masterpiece</span></p>
       <div class="salon-actions">
@@ -3485,21 +3719,24 @@ body:has(#royalServicePopup[open]) {
         <a href="#gallery">View Designs</a>
       </div>
     </div>
-    <img class="salon-photo" src="images/Blush Almond Nails with Cherry Accent-1.png"
+    <img class="salon-photo" src="image/Other/Blush Almond Nails with Cherry Accent-1.png"
          alt="Blush almond nails with a cherry accent" fetchpriority="high">
   </div>
 </section>
-<section class="services" id="services">
-
-    <h2>Patel Nail Arts Services</h2>
-
-    <div id="pnaServiceMenu">
-
-        <p style="text-align:center; margin-bottom:25px;">
-            Discover Your Perfect Nail Design
+<section class="services" id="services" style="background-color: #fcf7f5; padding: 60px 20px;">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 30px;">
+    <div style="max-width: 380px;">
+        <span style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8c2a49; font-weight: 600; display: block; margin-bottom: 12px;">— The Service Menu</span>
+        <h2 style="font-size: 52px; font-weight: 400; line-height: 1.1; color: #3b121e; margin: 0 0 20px;">
+            Plan your <br><em style="font-style: italic; color: #702944;">visit.</em>
+        </h2>
+        <p style="color: #63434c; font-size: 15px; line-height: 1.6; margin: 0;">
+            Explore studio guide prices for both hands. Your artist will confirm the final quote and timing by email.
         </p>
+    </div>
+    <div id="pnaServiceMenu" style="flex: 1; min-width: 320px;">
 
-        <div class="pns-toolbar">
+<div class="pns-toolbar">
 
             <input
                 type="search"
@@ -3583,12 +3820,178 @@ body:has(#royalServicePopup[open]) {
 
     </div>
 
+</div>
 </section>
+<section id="pnaOurServices" aria-label="Our services"><h2>Our Services</h2><div class="pna-photo-services"></div></section>
+
+
+
+<!-- PNA ROYAL NAIL SIGNATURE -->
+<style>
+#pnaRoyalSignature {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 40px 12px;
+    background: radial-gradient(
+        ellipse at center,
+        #ffffff, #fff0f5, #f5dce6
+    );
+    text-align: center;
+}
+
+#pnaRoyalSignature .royal-frame {
+    max-width: 760px;
+    margin: auto;
+    padding: 30px 10px;
+    border: 1px solid #c99b76;
+    border-radius: 48% 48% 30% 30% / 22%;
+    box-shadow: inset 0 0 30px #ffffff;
+}
+
+#pnaRoyalSignature .royal-nails {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 2vw, 20px);
+}
+
+#pnaRoyalSignature .royal-nail {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: 170px;
+    height: clamp(145px, 25vw, 215px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #c99b76;
+    border-radius: 48% 48% 42% 42%;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f4cbd9,
+        #fff6ec,
+        #e9b9cd
+    );
+    box-shadow:
+        inset 0 0 18px #ffffff,
+        0 8px 20px #a75b7326;
+    transition: transform .4s ease;
+}
+
+#pnaRoyalSignature .royal-nail:nth-child(2) {
+    transform: translateY(-12px);
+}
+
+#pnaRoyalSignature .royal-nail:hover {
+    transform: translateY(-18px);
+}
+
+#pnaRoyalSignature .royal-nail span {
+    font: italic clamp(13px, 2.5vw, 22px)
+          Georgia, serif;
+    color: #92516a;
+}
+
+#pnaRoyalSignature .royal-nail strong {
+    font: italic clamp(13px, 3vw, 27px)
+          Georgia, serif;
+    color: #702944;
+}
+
+#pnaRoyalSignature .royal-nail::before {
+    content: "✦";
+    position: absolute;
+    top: 12%;
+    color: #b88754;
+    font-size: 24px;
+    animation: pnaRoyalSparkle 3s infinite;
+}
+
+#pnaRoyalSignature .royal-nail::after {
+    content: "";
+    position: absolute;
+    bottom: 12%;
+    width: 65%;
+    height: 15px;
+    border-bottom: 2px solid #c99b76;
+    border-radius: 50%;
+}
+
+#pnaRoyalSignature .royal-divider {
+    color: #b88754;
+    margin: 20px auto 12px;
+    font-size: 20px;
+    letter-spacing: 8px;
+}
+
+#pnaRoyalSignature .royal-tagline {
+    font: italic clamp(17px, 3vw, 27px)/1.5
+          Georgia, serif;
+    color: #702944;
+    margin: 0;
+}
+
+@keyframes pnaRoyalSparkle {
+    0%, 100% {
+        opacity: .65;
+        transform: scale(.85);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #pnaRoyalSignature .royal-nail::before {
+        animation: none;
+    }
+    #pnaRoyalSignature .royal-nail {
+        transition: none;
+    }
+}
+</style>
+
+<section id="pnaRoyalSignature"
+         aria-label="Patel Nail Arts signature">
+
+    <div class="royal-frame">
+
+        <div class="royal-nails">
+
+            <div class="royal-nail">
+                <span>Your</span>
+                <strong>Nails.</strong>
+            </div>
+
+            <div class="royal-nail">
+                <span>Your</span>
+                <strong>Happiness.</strong>
+            </div>
+
+            <div class="royal-nail">
+                <span>Your</span>
+                <strong>Memories.</strong>
+            </div>
+
+        </div>
+
+        <div class="royal-divider"
+             aria-hidden="true">
+            ── ✧ ──
+        </div>
+
+        <p class="royal-tagline">
+            Where Every Nail Becomes a Masterpiece
+        </p>
+
     </div>
 
 </section>
-
-
+<!-- END PNA ROYAL NAIL SIGNATURE -->
 
            <section class="gallery" id="gallery">
 
@@ -3609,68 +4012,219 @@ body:has(#royalServicePopup[open]) {
         <p>Tell us what you’re wearing when you book so we can confirm pricing.</p>
     </template>
     <script type="application/json" id="nailCategoryData">
-    [
-        {
-            "id": "gel",
-            "name": "Gel Nail Art",
-            "description": "Glossy and long-lasting gel nail designs.",
-            "designs": [
-                ["Classic Gel", 18, 36, 25, 50],
-                ["Glitter Gel", 22, 44, 30, 60],
-                ["Builder Gel", 28, 56, 35, 70],
-                ["Luxury Gel", 35, 70, 45, 90]
-            ]
-        },
-        {
-            "id": "extensions",
-            "name": "Nail Extensions",
-            "service": "Nail Extensions",
-            "description": "Explore gel, polygel and Gel-X nail extensions. Contact us for pricing.",
-            "photos": [
-                "Cherry French Tips",
-                "Turquoise Wave Tips",
-                "Amber Tortoiseshell",
-                "Lavender Cat-Eye"
+[
+    {
+        "id": "extensions",
+        "name": "Nail Extensions",
+        "service": "Nail Extensions",
+        "description": "Gel, Polygel, Acrylic & Gel-X extensions for length and strength.",
+        "designs": [
+            [
+                "Acrylic Extensions",
+                25,
+                50,
+                35,
+                70
             ],
-            "photoFiles": [
-                "Other/Blush Almond Nails with Cherry Accent-1.png",
-                "Other/Sea-glass wave nails on silk-2.png",
-                "Other/Amber tortoiseshell coffin nails on travertine-4.png",
-                "Other/Icy Lavender Stiletto Cat-Eye Nails-3.png"
+            [
+                "Gel Extensions",
+                30,
+                60,
+                40,
+                80
             ],
-            "designs": []
-        },
-        {
-            "id": "bridal",
-            "name": "Bridal Nail Art",
-            "description": "Customized nail designs for weddings.",
-            "designs": [
-                ["Classic Bridal", 35, 70, 45, 90],
-                ["Pearl Bridal", 40, 80, 50, 100],
-                ["Diamond Bridal", 45, 90, 60, 120],
-                ["Royal Bridal", 55, 110, 75, 150]
+            [
+                "Polygel Extensions",
+                32,
+                64,
+                45,
+                90
+            ],
+            [
+                "Gel-X Extensions",
+                35,
+                70,
+                45,
+                90
             ]
-        },
-        {
-            "id": "acrylic",
-            "name": "Acrylic Nails",
-            "description": "Custom acrylic nail extensions.",
-            "designs": [
-                ["Classic Acrylic", 25, 50, 35, 70],
-                ["Almond Acrylic", 30, 60, 40, 80],
-                ["Coffin Acrylic", 32, 64, 45, 90],
-                ["Luxury Acrylic", 40, 80, 50, 100]
+        ],
+        "photoFiles": [
+            "acrylic-1.webp",
+            "acrylic-2.webp",
+            "acrylic-3.webp",
+            "acrylic-4.webp"
+        ]
+    },
+    {
+        "id": "gel",
+        "name": "Gel Nail Art",
+        "service": "Nail Art Design",
+        "description": "Glossy, durable and stunning gel designs for everyday elegance.",
+        "designs": [
+            [
+                "Classic Gel",
+                18,
+                36,
+                25,
+                50
+            ],
+            [
+                "Glitter Gel",
+                22,
+                44,
+                30,
+                60
+            ],
+            [
+                "Builder Gel",
+                28,
+                56,
+                35,
+                70
+            ],
+            [
+                "Luxury Gel",
+                35,
+                70,
+                45,
+                90
             ]
-        },
-        {
-            "id": "removal",
-            "name": "Removal",
-            "service": "Nail Care & Removal",
-            "description": "Gel polish, acrylic and nail extension removal. Contact us for pricing.",
-            "designs": []
-        }
-    ]
-    </script>
+        ],
+        "photoFiles": [
+            "gel-1.webp",
+            "gel-2.webp",
+            "gel-3.webp",
+            "gel-4.webp"
+        ]
+    },
+    {
+        "id": "marble",
+        "name": "Marble Nail Art",
+        "service": "Nail Art Design",
+        "description": "Handcrafted luxury marble textures with gold and quartz veining.",
+        "designs": [
+            [
+                "Emerald Gold Marble",
+                25,
+                50,
+                35,
+                70
+            ],
+            [
+                "Rose Quartz Marble",
+                28,
+                56,
+                40,
+                80
+            ],
+            [
+                "Smoky Quartz Veins",
+                30,
+                60,
+                40,
+                80
+            ],
+            [
+                "Luxury Italian Marble",
+                35,
+                70,
+                45,
+                90
+            ]
+        ],
+        "photoFiles": [
+            "04-emerald-gold-marble.png",
+            "34-rose-quartz.png",
+            null,
+            null
+        ]
+    },
+    {
+        "id": "bridal",
+        "name": "Bridal Nail Art",
+        "service": "Bridal Nail Art",
+        "description": "Exquisite handcrafted details, pearls, and Swarovski crystals for your special day.",
+        "designs": [
+            [
+                "Classic Bridal",
+                35,
+                70,
+                45,
+                90
+            ],
+            [
+                "Pearl Bridal",
+                40,
+                80,
+                50,
+                100
+            ],
+            [
+                "Diamond Bridal",
+                45,
+                90,
+                60,
+                120
+            ],
+            [
+                "Royal Bridal",
+                55,
+                110,
+                75,
+                150
+            ]
+        ],
+        "photoFiles": [
+            "bridal-1.webp",
+            "bridal-2.webp",
+            "bridal-3.webp",
+            "bridal-4.webp"
+        ]
+    },
+    {
+        "id": "removal",
+        "name": "Real Nail Removal & Care",
+        "service": "Nail Care & Removal",
+        "description": "Safe, damage-free removal of gel, acrylic and extensions with keratin cuticle care.",
+        "designs": [
+            [
+                "Gel Polish Removal",
+                8,
+                15,
+                15,
+                30
+            ],
+            [
+                "Acrylic Nails Removal",
+                12,
+                22,
+                20,
+                40
+            ],
+            [
+                "Nail Extensions Removal",
+                15,
+                25,
+                25,
+                45
+            ],
+            [
+                "Complete Real Nail Care & Spa",
+                20,
+                35,
+                30,
+                50
+            ]
+        ],
+        "photoFiles": [
+            null,
+            null,
+            null,
+            null
+        ]
+    }
+]
+</script>
 
     <script>
     (() => {
@@ -3690,10 +4244,63 @@ body:has(#royalServicePopup[open]) {
             4356, 4357, 4358, 4359, 4360, 4362, 4363, 4364, 4365
         ];
 
+        const newOtherFiles = [
+            "01-cherry-micro-french.png",
+            "02-blue-porcelain-vines.png",
+            "03-mauve-velvet-cat-eye.png",
+            "04-emerald-gold-marble.png",
+            "05-milky-daisy-meadow.png",
+            "06-pastel-aura.png",
+            "08-white-lace-french.png",
+            "09-rose-gold-filigree.png",
+            "10-pressed-forget-me-nots.png",
+            "12-opal-shell-shimmer.png",
+            "13-amber-tortoiseshell.png",
+            "14-espresso-swirls.png",
+            "16-cocoa-leopard.png",
+            "17-burgundy-half-moons.png",
+            "18-midnight-starbursts.png",
+            "19-turquoise-tide.png",
+            "20-coral-hibiscus.png",
+            "21-lemon-branch.png",
+            "23-orange-slice-tips.png",
+            "24-watermelon-jelly.png",
+            "25-silver-mirror-chrome.png",
+            "28-pink-glaze.png",
+            "29-holographic-lilac.png",
+            "30-black-crystal-stars.png",
+            "32-peach-ombre.png",
+            "33-black-micro-french.png",
+            "34-rose-quartz.png",
+            "35-mint-daisies.png",
+            "36-terracotta-arches.png",
+            "39-cobalt-waves.png",
+            "41-lavender-lilacs.png",
+            "42-copper-foil.png",
+            "43-red-poppies.png",
+            "44-jade-stone.png",
+            "45-raspberry-ribbons.png",
+            "46-silver-snowflakes.png",
+            "48-nude-gold-cuffs.png",
+            "49-peacock-feathers.png",
+            "50-plum-orchids.png"
+        ];
+
+        const newOtherNames = newOtherFiles.map(file =>
+            file.replace(/^\d+-/, "")
+                .replace(/\.png$/, "")
+                .split("-")
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(" ")
+        );
+
         groups.push([
             "other", "Other",
-            otherIds.map(id => "Nail Design " + id),
-            otherIds.map(id => `Other/IMG_${id}.PNG`)
+            [...otherIds.map(id => "Nail Design " + id), ...newOtherNames],
+            [
+                ...otherIds.map(id => `IMG_${id}.PNG`),
+                ...newOtherFiles.map(file => file)
+            ]
         ]);
     const filters = document.getElementById("nailGalleryFilters");
         const cards = document.getElementById("nailGalleryCards");
@@ -3728,14 +4335,15 @@ body:has(#royalServicePopup[open]) {
                 cards.append(card);
             }
             names.forEach((name, index) => {
+                if (files && !files[index]) return;
                 const card = document.createElement("article");
                 card.className = "service-card";
                 card.dataset.category = key;
 
                 const link = document.createElement("a");
                 link.href = files
-                    ? "images/" + files[index]
-                    : `images/${key}-${index + 1}.webp`;
+                    ? "image/Other/" + files[index]
+                    : `image/Other/${key}-${index + 1}.webp`;
                 const image = document.createElement("img");
                 image.className = "gallery-image";
                 image.src = link.href;
@@ -3760,10 +4368,12 @@ body:has(#royalServicePopup[open]) {
                     service.dispatchEvent(new Event("change", { bubbles: true }));
 
                     const style = document.getElementById("estimateStyle");
-                    const option = Array.from(style.options).find(o => o.text === category);
+                    const option = Array.from(style.options).find(o => o.value === key);
                     if (option) {
                         style.value = option.value;
                         style.dispatchEvent(new Event("change", { bubbles: true }));
+                        style.dataset.selectedDesign = name;
+                        document.getElementById("estimateHands").dispatchEvent(new Event("change"));
                     }
 
                     document.getElementById("galleryDesign").value = name;
@@ -3798,29 +4408,106 @@ body:has(#royalServicePopup[open]) {
 
     </p>
 
-</section>
+
+<!-- MEMBERSHIP PLANS SECTION -->
+
 <section class="membership" id="packages">
 
-<h2>Patel Nail Arts Packages</h2>
+    <div class="membership-heading">
 
-<div class="service-grid">
+        <span class="section-eyebrow">
+            THE MEMBERSHIP MENU
+        </span>
 
-<div class="service-card">
-<h3>🥉 Classic Nail Package</h3>
-<p>Classic Manicure + Nail Shaping + Regular Nail Polish.</p>
-</div>
+        <h2>
+            Choose your <em>membership.</em>
+        </h2>
 
-<div class="service-card">
-<h3>🥈 Luxury Nail Package</h3>
-<p>Nail Extensions + Gel Polish + Custom Nail Art.</p>
-</div>
+        <p>
+            Discover our exclusive nail packages.
+            Contact our studio for membership pricing
+            and appointment details.
+        </p>
 
-<div class="service-card">
-<h3>🥇 Royal Bridal Nail Package</h3>
-<p>Luxury Bridal Nails + Customized Nail Art + Premium Finishing.</p>
-</div>
+    </div>
 
-</div>
+    <div class="membership-accordion service-grid">
+
+        <details>
+            <summary>
+                Classic Nail Package
+            </summary>
+
+            <div class="membership-content">
+
+                <p>
+                    Classic Manicure + Nail Shaping
+                    + Regular Nail Polish.
+                </p>
+
+                <p class="membership-price">
+                    Contact Us for Pricing
+                </p>
+
+                <a href="#quote">
+                    Request Classic Membership
+                </a>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                Luxury Nail Package
+            </summary>
+
+            <div class="membership-content">
+
+                <p>
+                    Nail Extensions + Gel Polish
+                    + Custom Nail Art.
+                </p>
+
+                <p class="membership-price">
+                    Contact Us for Pricing
+                </p>
+
+                <a href="#quote">
+                    Request Luxury Membership
+                </a>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                Royal Bridal Nail Package
+            </summary>
+
+            <div class="membership-content">
+
+                <p>
+                    Luxury Bridal Nails
+                    + Customized Nail Art
+                    + Premium Finishing.
+                </p>
+
+                <p class="membership-price">
+                    Contact Us for Pricing
+                </p>
+
+                <a href="#quote">
+                    Request Bridal Membership
+                </a>
+
+            </div>
+        </details>
+
+    </div>
+
+</section>
+
+<!-- END MEMBERSHIP PLANS -->
 
 </section>
 
@@ -3838,10 +4525,7 @@ body:has(#royalServicePopup[open]) {
 
                     <label for="quoteName">
 
-                        <img class="input-icon"
-                             src="images/name.png"
-                             alt="Name">
-
+<span class="pna-field-title">Your Name</span>
                     </label>
 
                     <input type="text"
@@ -3858,10 +4542,7 @@ body:has(#royalServicePopup[open]) {
 
                     <label for="quotePhone">
 
-                        <img class="input-icon"
-                             src="images/phone.png"
-                             alt="Phone">
-
+<span class="pna-field-title">Mobile Number</span>
                     </label>
 
                     <input type="tel"
@@ -3878,10 +4559,7 @@ body:has(#royalServicePopup[open]) {
 
                     <label for="quoteEmail">
 
-                        <img class="input-icon"
-                             src="images/mail.png"
-                             alt="Email">
-
+<span class="pna-field-title">Email Address</span>
                     </label>
 
                     <input type="email"
@@ -3897,10 +4575,7 @@ body:has(#royalServicePopup[open]) {
 
                     <label for="quoteService">
 
-                        <img class="input-icon"
-                             src="images/service.png"
-                             alt="Service">
-
+<span class="pna-field-title">Service</span>
                     </label>
 
                     <select id="quoteService"
@@ -3929,10 +4604,7 @@ body:has(#royalServicePopup[open]) {
 
                 <label for="quoteMessage">
 
-                    <img class="input-icon"
-                         src="images/message.png"
-                         alt="Message">
-
+<span class="pna-field-title">Tell us about your nail design</span>
                 </label>
 
                 <textarea id="quoteMessage"
@@ -3974,15 +4646,9 @@ body:has(#royalServicePopup[open]) {
         </summary>
 
         <div style="display:grid;gap:12px;margin:18px auto 0;max-width:420px;">
-            <label for="estimateStyle">Nail design for this estimate</label>
+            <label for="estimateStyle">Gallery category for this estimate</label>
             <select id="estimateStyle" class="pill-select">
-                <option value="">Select a nail design</option>
-                <option value="20,40,25,50">French Nails</option>
-                <option value="25,50,35,70">Acrylic Nails</option>
-                <option value="18,36,25,50">Gel Nail Art</option>
-                <option value="25,50,30,60">Ombre Nails</option>
-                <option value="25,50,30,60">Chrome Nails</option>
-                <option value="35,70,45,90">Bridal Nail Art</option>
+                <option value="">Select a gallery category</option>
             </select>
 
             <label for="estimateHands">Number of hands</label>
@@ -4019,17 +4685,78 @@ function pnaBasePrice(service){
 }
 (() => {
   const style=document.getElementById("estimateStyle"), hands=document.getElementById("estimateHands"), service=document.getElementById("quoteService");
-  const names=[...originalStyles.keys()];
-  style.replaceChildren(new Option("Use service starting price",""),...names.map(name=>new Option(name,name)));
-  function update(){
-    const rates=pnaRates(style.value), both=hands.value==="both", price=rates?rates[both?1:0]:pnaBasePrice(service.value);
-    const priceText=price==null?"Contact salon":"$"+price.toFixed(2);
-    const time=rates?rates[both?3:2]+" minutes":"Confirm with salon";
-    document.getElementById("estimatePrice").textContent=priceText;document.getElementById("estimateTime").textContent=time;
-    document.getElementById("estimateSummary").textContent=[service.value,style.value||"Service starting price",rates?(both?"Both hands":"One hand"):"",priceText,time].filter(Boolean).join(" · ");
+  const groups = JSON.parse(
+    document.getElementById("nailCategoryData").textContent
+  );
+  const tabs = document.querySelectorAll(
+    '#nailGalleryFilters [data-filter]:not([data-filter="all"])'
+  );
+
+  style.replaceChildren(
+    new Option("Select a gallery category", ""),
+    ...Array.from(tabs, tab => new Option(tab.textContent, tab.dataset.filter))
+  );
+
+  function update() {
+    const category = groups.find(group => group.id === style.value);
+    const both = hands.value === "both";
+    const priceIndex = both ? 1 : 0;
+
+    const designs = (category?.designs || []).map(([name]) => ({
+      name,
+      rates: pnaRates(name)
+    }));
+
+    const design = designs.find(item => item.name === style.dataset.selectedDesign)
+      || designs.sort((a, b) => a.rates[priceIndex] - b.rates[priceIndex])[0];
+
+    style.dataset.rateName = design?.name || "";
+    const price = design ? design.rates[priceIndex] : pnaBasePrice(service.value);
+    const priceText = price == null ? "Contact salon" : "$" + price.toFixed(2);
+    const time = design
+      ? design.rates[both ? 3 : 2] + " minutes"
+      : "Confirm with salon";
+
+    document.getElementById("estimatePrice").textContent = priceText;
+    document.getElementById("estimateTime").textContent = time;
+    document.getElementById("estimateSummary").textContent = [
+      style.selectedOptions[0]?.value ? style.selectedOptions[0].text : service.value,
+      design?.name,
+      both ? "Both hands" : "One hand",
+      priceText,
+      time
+    ].filter(Boolean).join(" · ");
   }
-  [style,hands,service].forEach(el=>el.addEventListener("change",update));
-  document.addEventListener("pna-prices",update);update();
+
+  style.addEventListener("change", () => {
+    delete style.dataset.selectedDesign;
+    const category = groups.find(group => group.id === style.value);
+
+    if (style.value) {
+      const serviceNames = {
+        bridal: "Bridal Nail Art",
+        acrylic: "Nail Extensions"
+      };
+      const next = category?.service || serviceNames[style.value] || "Nail Art Design";
+      if (service.value !== next) {
+        service.value = next;
+        service.dispatchEvent(new Event("change"));
+      }
+    }
+    update();
+  });
+
+  service.addEventListener("change", event => {
+    if (event.isTrusted) {
+      style.value = "";
+      delete style.dataset.selectedDesign;
+    }
+    update();
+  });
+
+  hands.addEventListener("change", update);
+  document.addEventListener("pna-prices", update);
+  update();
   for(const link of document.querySelectorAll('a[href="#pricing"]'))link.addEventListener("click",()=>{document.getElementById("appointmentEstimate").open=true;});
   if(location.hash==="#pricing")document.getElementById("appointmentEstimate").open=true;
 })();
@@ -4100,7 +4827,8 @@ function pnaBasePrice(service){
         </button>
 <p id="aiStatus" role="status"></p>
 <div id="aiResults"></div>
-<h4>Manual nail editor</h4>
+<details id="manualEditor" open>
+  <summary>Manual nail editor</summary>
         <div id="rnsDesigns"></div>
 
         <p>Tap the center of each nail to apply your selected design.</p>
@@ -4136,7 +4864,7 @@ function pnaBasePrice(service){
         <p id="rnsStatus" role="status">
             Upload a hand photo to begin.
         </p>
-
+        </details>
 <small>AI nail previews are illustrative.</small>
     </div>
 
@@ -4173,9 +4901,10 @@ function pnaBasePrice(service){
 
                 <input type="hidden" id="selectedAiDesign" name="selectedAiDesign">
 
-                <button type="submit" id="quoteSubmit" class="sms-submit">
-                    Submit Appointment Request
-                </button>
+
+<button type="submit" id="quoteSubmit" class="sms-submit">
+    Submit
+</button>
             </div>
 
             <p id="quoteStatus"
@@ -4362,7 +5091,6 @@ function pnaBasePrice(service){
     const key = "pnaCustomerReviews";
 
     let reviews = [];
-    let profilePhoto = "";
     let nailPhotos = [];
     let processing = false;
 
@@ -4385,17 +5113,6 @@ function pnaBasePrice(service){
     upload.id = "pnaPhotoUpload";
 
     upload.innerHTML = `
-        <div class="pna-upload-box">
-            <label for="pnaProfilePhoto">
-                👤 Upload Profile Photo (Optional)
-            </label>
-
-            <input type="file"
-                   id="pnaProfilePhoto"
-                   accept="image/jpeg,image/png,image/webp">
-
-            <small>Maximum 1 profile photo</small>
-        </div>
 
         <div class="pna-upload-box">
             <label for="pnaNailPhotos">
@@ -4417,8 +5134,6 @@ function pnaBasePrice(service){
 
     form.insertBefore(upload, submit);
 
-    const profileInput =
-        document.getElementById("pnaProfilePhoto");
 
     const nailInput =
         document.getElementById("pnaNailPhotos");
@@ -4530,15 +5245,7 @@ function pnaBasePrice(service){
 
         preview.replaceChildren();
 
-        if (profilePhoto) {
-            preview.appendChild(
-                createPhoto(
-                    profilePhoto,
-                    "Profile photo preview",
-                    true
-                )
-            );
-        }
+
 
         nailPhotos.forEach((photo, index) => {
             preview.appendChild(
@@ -4554,39 +5261,9 @@ function pnaBasePrice(service){
     function setBusy(busy) {
         processing = busy;
         submit.disabled = busy;
-        profileInput.disabled = busy;
-        nailInput.disabled = busy;
+          nailInput.disabled = busy;
     }
 
-    /* PROFILE PHOTO */
-
-    profileInput.addEventListener(
-        "change",
-        async function () {
-
-            setBusy(true);
-            profilePhoto = "";
-
-            try {
-                const file = profileInput.files[0];
-
-                if (file) {
-                    profilePhoto =
-                        await compressPhoto(file, 500);
-                }
-
-                status.textContent = "";
-
-            } catch (error) {
-                profileInput.value = "";
-                status.textContent = error.message;
-
-            } finally {
-                showPreview();
-                setBusy(false);
-            }
-        }
-    );
 
     /* MAXIMUM FIVE NAIL ART PHOTOS */
 
@@ -4736,7 +5413,7 @@ function pnaBasePrice(service){
         }
 
         const photos = publishConsent
-            ? JSON.stringify({ profile: profilePhoto, nails: nailPhotos })
+            ? JSON.stringify({ nails: nailPhotos })
             : "{}";
 
         if (photos.length > 700000) {
@@ -4755,7 +5432,6 @@ function pnaBasePrice(service){
             });
 
             form.reset();
-            profilePhoto = "";
             nailPhotos = [];
             showPreview();
             status.textContent = "Thank you! Patel Nail Arts received your feedback.";
@@ -4971,6 +5647,7 @@ function pnaBasePrice(service){
         container.replaceChildren();
 
         names.forEach((name, index) => {
+                if (files && !files[index]) return;
 
             const button = document.createElement("button");
             button.type = "button";
@@ -5158,16 +5835,97 @@ function pnaBasePrice(service){
 </script>
 
 <!-- ROYAL VIRTUAL NAIL STUDIO END -->
+
 <section class="contact" id="contact">
     <h2>Contact Us</h2>
 
-    <div class="service-card">
+    <div class="pna-contact-social-grid">
+
+<div class="service-card"
+     style="display:flex;
+            align-items:center;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            gap:25px;">
+
+    <div style="flex:1; min-width:min(220px,100%);">
+
         <p><strong>📍 Address:</strong> yash patel and navinchandra, lancaster pa</p>
+
         <p><strong>📞 Mobile:</strong> +1 7175981604</p>
+
         <p><strong>📧 Email:</strong> patelnailarts@gmail.com</p>
+
         <p><strong>🕒 Timing:</strong> Mon - Sat | 9:00 AM - 8:00 PM</p>
+
+    </div>
+
+    <div style="flex:1;
+                min-width:min(220px,100%);
+                display:flex;
+                flex-direction:column;
+                align-items:center;
+                justify-content:center;
+                text-align:center;
+                gap:10px;">
+
+        <h3 style="margin:0;">
+            Social Media
+        </h3>
+
+        <a href="https://www.instagram.com/patelnailarts/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img
+                src="image/Other/patel-branded-instagram-qr.png"
+                alt="Scan and follow Patel Nail Arts on Instagram"
+                style="width:150px !important;
+                       max-width:150px !important;
+                       height:auto !important;
+                       display:block;
+                       border-radius:8px;"
+                loading="lazy">
+
+        </a>
+
+        <a href="https://www.instagram.com/patelnailarts/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="pna-instagram-button"
+           style="display:inline-flex;
+                  align-items:center;
+                  justify-content:center;
+                  gap:6px;">
+
+            <svg width="22" height="22"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 aria-hidden="true">
+
+                <rect x="3" y="3"
+                      width="18" height="18"
+                      rx="5"/>
+
+                <circle cx="12" cy="12" r="4"/>
+
+                <circle cx="17.5" cy="6.5"
+                        r="1" fill="currentColor"/>
+
+            </svg>
+
+            Follow Us on Instagram
+
+        </a>
+
+    </div>
+
+</div>
     </div>
 </section>
+
 <script>
 function openPnaTextMessage(message) {
     const isAppleMobile =
@@ -5974,14 +6732,11 @@ if (document.readyState === "loading") {
 
 
 
-    <button type="button"
-            class="privacy-link"
-            onclick="document.getElementById('privacyDialog').showModal()">
-
-        Privacy Policy
-
-    </button>
-
+<footer id="pnaFooter" class="premium-footer">
+<div class="pna-footer-grid">
+ <div><h3>Contact Us</h3><p>Lancaster, Pennsylvania</p><p><a href="mailto:patelnailarts@gmail.com">patelnailarts@gmail.com</a></p></div>
+ <div><h3>Business Hours</h3><p>Monday – Saturday</p><p>9:00 AM – 8:00 PM</p><p>Sunday: Please enquire</p></div>
+ <div><h3>Connect With Us</h3><p><a href="#gallery">View our gallery</a></p><p><a href="#quote">Book an appointment</a></p><button type="button" class="privacy-link" onclick="document.getElementById('privacyDialog').showModal()">Privacy Policy</button></div>
 </div>
 
 <dialog id="privacyDialog"
@@ -6667,7 +7422,7 @@ header {
 
 header #mainNavigation a {
     background: transparent
-        url("images/princess-normal.png.png")
+        url("image/princess-normal.png.png")
         center / 100% 100% no-repeat !important;
 
     color: #241707 !important;
@@ -6686,7 +7441,7 @@ header #mainNavigation a:hover,
 header #mainNavigation a:focus-visible,
 header #mainNavigation a.active-nav {
     background-image:
-        url("images/princess-hover.png.png")
+        url("image/princess-hover.png.png")
         !important;
 
     filter: drop-shadow(
@@ -6797,7 +7552,7 @@ header #mainNavigation a.active-nav {
 
     <div class="pna-layout">
 
-        <img src="images/logo (3).png"
+        <img src="image/Other/logo (3).png"
              alt="Patel Nail Arts">
 
         <form id="pnaBookingForm" onsubmit="event.preventDefault()">
@@ -7303,10 +8058,11 @@ document.addEventListener("DOMContentLoaded", () => {
 <style>
 #pnaServiceMenu {
     max-width: 1200px;
-    margin: auto;
-    padding: 20px;
-    color: #f5e5bd;
+    margin: 40px auto;
+    padding: 30px 20px;
+    color: #4a1525;
     text-align: left;
+    font-family: inherit;
 }
 
 #pnaServiceMenu [hidden] {
@@ -7324,35 +8080,51 @@ document.addEventListener("DOMContentLoaded", () => {
 #pnaServiceMenu select {
     flex: 1;
     min-width: 180px;
-    padding: 15px;
-    background: #15120d;
-    color: #f5e5bd;
-    border: 1px solid #d4af37;
+    padding: 14px 18px;
+    background: #ffffff;
+    color: #4a1525;
+    border: 1px solid #e8cdd4;
     border-radius: 12px;
-    font-size: 16px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s;
+}
+
+#pnaServiceMenu input:focus,
+#pnaServiceMenu select:focus {
+    border-color: #8c2a49;
 }
 
 #pnaServiceMenu details {
-    background: #0d0b08;
-    border: 1px solid #b89642;
-    border-radius: 16px;
-    margin-bottom: 15px;
+    background: #fffafa;
+    border-bottom: 1px solid #ebd9de;
+    margin-bottom: 8px;
+    border-radius: 6px;
     overflow: hidden;
+    transition: background .2s;
+}
+
+#pnaServiceMenu details[open] {
+    background: #ffffff;
+    border-bottom: 1px solid #dca8b5;
 }
 
 #pnaServiceMenu summary {
-    padding: 22px;
-    color: #e7c66b;
+    padding: 20px 24px;
+    color: #4a1525;
     font-size: 20px;
-    font-weight: bold;
+    font-weight: 500;
     cursor: pointer;
     list-style: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(
-        135deg, #080604, #292013
-    );
+    transition: color .2s, background .2s;
+}
+
+#pnaServiceMenu summary:hover {
+    color: #7a1d38;
+    background: #fdf2f4;
 }
 
 #pnaServiceMenu summary::-webkit-details-marker {
@@ -7361,52 +8133,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
 #pnaServiceMenu summary::after {
     content: "+";
-    font-size: 28px;
+    font-size: 24px;
+    font-weight: 300;
+    color: #8c2a49;
 }
 
 #pnaServiceMenu details[open] summary::after {
     content: "−";
-}
-
-#pnaServiceMenu details[open] summary {
-    border-bottom: 1px solid #d4af37;
+    font-size: 24px;
+    color: #8c2a49;
 }
 
 #pnaServiceMenu .pns-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-    padding: 20px;
+    gap: 20px;
+    padding: 24px;
+    background: #ffffff;
 }
 
 #pnaServiceMenu .pns-card {
-    padding: 12px;
-    background: #17130e;
-    border: 1px solid #675126;
-    border-radius: 15px;
+    padding: 16px;
+    background: #fcf7f8;
+    border: 1px solid #ebd9de;
+    border-radius: 14px;
     overflow: hidden;
-    transition: .3s;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
 #pnaServiceMenu .pns-card:hover {
-    border-color: #f4d03f;
-    box-shadow: 0 0 18px #d4af3733;
+    transform: translateY(-3px);
+    border-color: #d18298;
+    box-shadow: 0 10px 20px rgba(140, 42, 73, 0.08);
 }
 
 #pnaServiceMenu .pns-photo {
-  width: 60%;
-margin: 0 auto;
-   aspect-ratio: 4 / 5;
-    border: 1px dashed #b89642;
-    border-radius: 12px;
-    background: #211a10;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border: 1px dashed #dca8b5;
+    border-radius: 10px;
+    background: #f8eef0;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     overflow: hidden;
-    color: #c5ab72;
+    color: #8c2a49;
     text-align: center;
 }
 
@@ -7417,49 +8190,51 @@ margin: 0 auto;
 }
 
 #pnaServiceMenu h3 {
-    color: #e7c66b;
-    margin: 15px 0 10px;
-    font-size: 18px;
+    color: #4a1525;
+    margin: 14px 0 8px;
+    font-size: 17px;
+    font-weight: 600;
 }
 
 #pnaServiceMenu p {
-    color: #ded5c3;
-    line-height: 1.6;
-    margin: 8px 0;
-    font-size: 14px;
-}
-
-#pnaServiceMenu .pns-rating {
-    color: #c5ab72;
-    font-size: 13px;
-    margin-top: 12px;
+    color: #5c3b44;
+    line-height: 1.5;
+    margin: 6px 0;
+    font-size: 13.5px;
 }
 
 #pnaServiceMenu button {
     width: 100%;
-    margin: 12px 0 0;
+    margin: 14px 0 0;
     padding: 12px;
     border-radius: 10px;
     font-size: 14px;
-    background: linear-gradient(
-        135deg, #b89642, #f5d780
-    );
-    color: #120d05;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    background: #702944;
+    color: #ffffff;
+    transition: background .2s;
+}
+
+#pnaServiceMenu button:hover {
+    background: #8e3557;
 }
 
 #pnaServiceMenu .pns-selection {
-    background: #100d08;
-    border: 1px solid #d4af37;
-    border-radius: 18px;
-    padding: 25px;
-    margin-top: 25px;
+    background: #ffffff;
+    border: 1px solid #ebd9de;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 30px;
+    box-shadow: 0 4px 15px rgba(112, 41, 68, 0.05);
 }
 
 #pnaServiceMenu .pns-total {
-    color: #f5d780;
-    font-size: 30px;
+    color: #702944;
+    font-size: 28px;
     font-weight: bold;
-    margin: 15px 0;
+    margin: 12px 0;
 }
 
 @media (max-width: 900px) {
@@ -7470,26 +8245,16 @@ margin: 0 auto;
 
 @media (max-width: 480px) {
     #pnaServiceMenu {
-        padding: 8px;
+        padding: 12px;
     }
-
     #pnaServiceMenu .pns-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 10px;
-        gap: 8px;
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 12px;
     }
-
     #pnaServiceMenu summary {
         font-size: 17px;
         padding: 16px;
-    }
-
-    #pnaServiceMenu .pns-card {
-        padding: 8px;
-    }
-
-    #pnaServiceMenu h3 {
-        font-size: 15px;
     }
 }
 </style>
@@ -7596,7 +8361,7 @@ margin: 0 auto;
                     `;
 
                     const photo = document.createElement("img");
-                    photo.src = "images/" + category.photoFiles[index];
+                    photo.src = "image/Other/" + category.photoFiles[index];
                     photo.alt = name;
                     photo.loading = "lazy";
 
@@ -7629,7 +8394,7 @@ margin: 0 auto;
             const card = document.createElement("article");
             card.className = "pns-card";
 
-            const image = `images/${category.id}-${index + 1}.webp`;
+            const image = category.photoFiles?.[index] ? "image/Other/" + category.photoFiles[index] : null;
 
             card.innerHTML = `
                 <div class="pns-photo">
@@ -7665,8 +8430,7 @@ margin: 0 auto;
             photo.loading = "lazy";
             photo.decoding = "async";
             photo.addEventListener("error", () => slot.replaceChildren(...fallback), { once: true });
-            photo.src = image;
-            slot.replaceChildren(photo);
+            if (image) { photo.src = image; slot.replaceChildren(photo); }
             function refreshRate() {
                 const rate = pnaRates(design[0]);
                 if (!rate) return;
@@ -7700,14 +8464,7 @@ margin: 0 auto;
             grid.appendChild(card);
         });
 
-        item.addEventListener("toggle", function () {
-            if (item.open && !search.value.trim()) {
-                list.querySelectorAll("details")
-                    .forEach(other => {
-                        if (other !== item) other.open = false;
-                    });
-            }
-        });
+        // Allow multiple service categories to remain open.
 
         list.appendChild(item);
     });
@@ -7773,12 +8530,15 @@ margin: 0 auto;
             if (!selected) return;
             const category = categories.find(c => c.designs.some(d => d[0] === selected[0]));
             const service = document.getElementById("quoteService");
-            service.value = category.id === "bridal" ? "Bridal Nail Art" : category.id === "acrylic" ? "Nail Extensions" : "Nail Art Design";
+            service.value = category.service;
             service.dispatchEvent(new Event("change",{bubbles:true}));
-            document.getElementById("estimateStyle").value = selected[0];
+            const estimate = document.getElementById("estimateStyle");
+            estimate.value = category.id;
+            estimate.dataset.selectedDesign = selected[0];
             document.getElementById("estimateHands").value = hands.value;
             document.getElementById("estimateHands").dispatchEvent(new Event("change"));
             document.getElementById("appointmentEstimate").open = true;
+            window.pnaSelectService?.(category.id,selected[0],hands.value);
             location.hash = "quote";
         });
 
@@ -8337,7 +9097,7 @@ const sloganElement =
             sloganElement?.textContent.trim()
             || "Where Every Nail Becomes a Masterpiece.",
 
-        logo: "images/logo (3).png",
+        logo: "image/Other/logo (3).png",
 
         homeDescription: ""
 
@@ -9068,6 +9828,49 @@ dialog[id]::backdrop {
     outline: 3px solid #812049;
     outline-offset: 4px;
 }
+.mobile-nail-motto { display: none; }
+
+@media (max-width: 680px) {
+  #home .mobile-nail-motto {
+    display: block;
+    width: min(100%, 360px);
+
+    margin: 8px auto;
+  }
+
+  #home .salon-intro p:has(#pnaBrandSlogan) { display: none; }
+  #home.salon-home { padding: 16px 12px 8px; }
+
+  #home.salon-home .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #home .salon-intro { min-width: 0; text-align: center; }
+
+  #home #pnaLiveHomeDescription {
+    margin: 8px auto !important;
+    line-height: 1.4 !important;
+  }
+
+  #home.salon-home .salon-actions a[href="#gallery"],
+  #home .hero-content > div:has(.salon-photo) { display: none; }
+
+  #gallery { padding-top: 12px; }
+
+  #royalNailStudio { margin: 8px 0 !important; min-width: 0; }
+  #royalNailStudio .rns-panel { padding: 10px; }
+  #royalNailStudio :is(h2,h3,h4,p,label) {
+    margin: 6px 0;
+    line-height: 1.35;
+  }
+
+  #royalNailStudio h2 { font-size: 1.2rem; }
+  #royalNailStudio h3 { font-size: 1rem; }
+  #royalNailStudio input { max-width: 100%; box-sizing: border-box; }
+  #royalNailStudio summary { padding: 12px 4px; cursor: pointer; }
+  #royalNailStudio :is(#aiResults,#aiStatus):empty { display: none; }
+}
 </style>
 <script>
 (() => {
@@ -9132,34 +9935,116 @@ dialog[id]::backdrop {
     finally{generate.disabled=false;reset(generate);}
   });
   function addCalendar(form) {
-    const date=form.elements.date,time=form.elements.time, grid=document.createElement("div"), note=document.createElement("p");
-    time.readOnly=true; grid.className="pna-slot-grid"; note.setAttribute("role","status"); time.after(note,grid);
-    let version=0;
-    const today=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-    async function refresh(){
-      const request=++version;
-      date.min=today(); time.value=""; grid.replaceChildren();
-      if(!date.value){note.textContent="Select a date.";return;}
-      note.textContent="Checking Lancaster availability…";
-      try{
-        const {times}=await api("slots",{date:date.value});
-        if(request!==version)return;
-        note.textContent=times.length?"Choose a time (Lancaster, PA).":"No available appointments on this date.";
-        times.forEach(t=>{
-          const b=document.createElement("button"); b.type="button"; b.className="pna-slot"; b.textContent=t;
-          b.onclick=()=>{time.value=t;grid.querySelector(".selected")?.classList.remove("selected");b.classList.add("selected");time.dispatchEvent(new Event("change",{bubbles:true}));};
-          grid.append(b);
-        });
-      }catch(e){if(request===version)note.textContent="Availability could not be loaded. Select the date again or text the salon.";}
+    const date = form.elements.date, time = form.elements.time;
+    const today = () => new Intl.DateTimeFormat('sv-SE', {
+      timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'
+    }).format(new Date());
+    const note = document.createElement('p');
+    note.setAttribute('role','status');
+    time.after(note);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'pna-picker';
+    document.body.append(dialog);
+    if (!document.getElementById('pnaPickerCSS')) {
+      const style = document.createElement('style');
+      style.id = 'pnaPickerCSS';
+      style.textContent = `
+        .pna-picker{position:fixed;inset:0;margin:auto;width:min(94vw,440px);max-height:85vh;overflow:auto;padding:22px;background:#fff8fb;color:#702944;border:1px solid #e5a9c2;border-radius:22px;box-shadow:0 18px 65px #0005;}
+        .pna-picker::backdrop{background:#25101e99;}
+        .pna-picker h2{font: bold 23px Georgia;color:#702944;margin:12px 0;text-align:center;}
+        .pna-picker button,.pna-picker-trigger{background:#fff!important;color:#702944!important;border:1px solid #e5a9c2!important;border-radius:10px!important;margin:0!important;padding:9px!important;min-height:44px;box-shadow:none!important;transform:none!important;font:600 14px Arial!important;cursor:pointer;}
+        .pna-picker button:disabled{opacity:.35;cursor:not-allowed;}
+        .pna-picker button[aria-pressed=true]{background:#842451!important;color:white!important;}
+        .pna-picker-trigger{width:100%;text-align:left;}
+        .pna-picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;}
+        .pna-picker-grid button{padding:3px!important;}
+        .pna-picker-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+        .pna-picker-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;}
+        .pna-picker p{color:#702944!important;font:14px/1.5 Arial;margin:12px 0;}
+      `;
+      document.head.append(style);
     }
-    date.addEventListener("change",refresh);slots.set(form,refresh); refresh();
+    const makeButton = (label, action) => {
+      const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b;
+    };
+    const prettyTime = t => {
+      const [h,m]=t.split(':').map(Number);
+      return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+    };
+    const dateButton=makeButton('Choose date',openDate);
+    const timeButton=makeButton('Choose time',openTime);
+    for(const [input,button,label] of [[date,dateButton,'Appointment date'],[time,timeButton,'Appointment time']]) {
+      input.hidden=true;input.readOnly=true;
+      button.className='pna-picker-trigger';button.setAttribute('aria-label',label);button.setAttribute('aria-haspopup','dialog');input.after(button);
+    }
+    date.min=today();
+    let version=0, mode='', available=[], state='idle';
+    const sync=()=>{
+      dateButton.textContent=date.value||'Choose date';
+      timeButton.textContent=time.value?prettyTime(time.value):'Choose time';
+    };
+    function heading(title){
+      dialog.replaceChildren();dialog.setAttribute('aria-label',title);
+      const close=makeButton('Close',()=>dialog.close());
+      const h=document.createElement('h2');h.textContent=title;dialog.append(close,h);
+    }
+    function openDate(){
+      mode='date';const parts=(date.value||today()).split('-').map(Number);
+      let month=new Date(parts[0],parts[1]-1,1,12);
+      function draw(){
+        heading('Select appointment date');
+        const nav=document.createElement('div');nav.className='pna-picker-nav';
+        const prev=makeButton('‹',()=>{month.setMonth(month.getMonth()-1);draw();});
+        prev.setAttribute('aria-label','Previous month');prev.disabled=month.getFullYear()*12+month.getMonth()<=Number(today().slice(0,4))*12+Number(today().slice(5,7))-1;
+        const next=makeButton('›',()=>{month.setMonth(month.getMonth()+1);draw();});next.setAttribute('aria-label','Next month');
+        nav.append(prev,month.toLocaleDateString('en-US',{month:'long',year:'numeric'}),next);dialog.append(nav);
+        const grid=document.createElement('div');grid.className='pna-picker-grid';
+        for(const day of ['Su','Mo','Tu','We','Th','Fr','Sa']){const s=document.createElement('span');s.textContent=day;grid.append(s);}
+        for(let i=0;i<month.getDay();i++)grid.append(document.createElement('span'));
+        const y=month.getFullYear(),m=month.getMonth()+1;
+        for(let d=1;d<=new Date(y,m,0).getDate();d++){
+          const value=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+          const b=makeButton(String(d),()=>{date.value=value;dialog.close();date.dispatchEvent(new Event('change',{bubbles:true}));});
+          b.disabled=value<today();b.setAttribute('aria-pressed',String(value===date.value));grid.append(b);
+        }
+        dialog.append(grid);
+      }
+      draw();dialog.showModal();
+    }
+    function drawTime(){
+      heading('Select appointment time');
+      const p=document.createElement('p');p.textContent=state==='loading'?'Checking availability…':state==='offline'?'Availability unverified. Choose a preferred time only; the salon must confirm.':state==='ready'?'Available times · Lancaster, PA':'No available times for this date.';dialog.append(p);
+      const grid=document.createElement('div');grid.className='pna-picker-times';
+      const choices=state==='offline'?Array.from({length:24},(_,h)=>String(h).padStart(2,'0')+':00'):state==='ready'?available:[];
+      const now=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+      for(const t of choices){
+        const b=makeButton(prettyTime(t),()=>{time.value=t;sync();dialog.close();time.dispatchEvent(new Event('change',{bubbles:true}));});
+        b.disabled=date.value<today()||(date.value===today()&&t<=now);b.setAttribute('aria-pressed',String(time.value===t));grid.append(b);
+      }
+      dialog.append(grid);
+      if(state==='offline')dialog.append(makeButton('Retry availability',refresh));
+    }
+    function openTime(){if(!date.value){openDate();return;}mode='time';drawTime();dialog.showModal();}
+    async function refresh(){
+      const request=++version;date.min=today();time.value='';available=[];sync();
+      if(!date.value||date.value<today()){state='idle';note.textContent='Choose a valid date.';return;}
+      state='loading';note.textContent='Checking availability…';if(dialog.open&&mode==='time')drawTime();
+      let timer;
+      try{
+        const result=await Promise.race([api('slots',{date:date.value}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Timeout')),8000);})]);
+        if(request!==version)return;
+        if(!Array.isArray(result.times))throw new Error('Invalid availability response');
+        available=[...new Set(result.times.filter(t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)))].sort();
+        state=available.length?'ready':'empty';note.textContent=available.length?'Tap time to select an available slot.':'No available appointments on this date.';
+      }catch(e){if(request!==version)return;state='offline';note.textContent='Live availability unavailable. You may choose a preferred time, subject to confirmation.';}
+      finally{clearTimeout(timer);if(request===version&&dialog.open&&mode==='time')drawTime();}
+    }
+    date.addEventListener('change',refresh);slots.set(form,refresh);sync();refresh();
   }
   for(const form of [main,popup]){
     addCalendar(form);
     const primary=form===main, submit=byId(primary?"quoteSubmit":"pnaFinalSubmit"), status=byId(primary?"quoteStatus":"pnaBookingStatus");
-    const label=document.createElement("label"), signature=document.createElement("input");
-    label.textContent="Type your full name to sign this appointment request"; signature.name="customerSignature";signature.required=true;signature.maxLength=150;
-    label.append(signature);submit.before(label);
+
     let requestId,previousPayload,working=false;
     form.addEventListener("submit",async e=>{
       e.preventDefault();
@@ -9171,11 +10056,28 @@ dialog[id]::backdrop {
         const proof=token(submit);status.textContent="Saving appointment request…";
         const d=new FormData(form), ref=primary?byId("referenceFile").files[0]:null;
         if(ref && ref.size>10485760) throw new Error("Reference file must be 10 MB or smaller.");
-        const data={source:primary?"main":"popup",customerName:d.get("name"),email:d.get("email"),phone:d.get("phone"),service:d.get("service"),date:d.get("date"),time:d.get("time"),notes:d.get("message")||"",customerSignature:signature.value,
+               const data = {
+          source: primary ? "main" : "popup",
+          customerName: d.get("name"),
+          email: d.get("email"),
+          phone: d.get("phone"),
+          service: d.get("service"),
+          date: d.get("date"),
+          time: d.get("time"),
+          notes: d.get("message") || "",
           reminderEmail:d.get("reminder_email")==="yes",reminderSms:d.get("reminder_sms")==="yes",
           estimate:primary?byId("estimateSummary").textContent:byId("pnaBookingEstimate").value,total:primary?byId("estimatePrice").textContent:byId("calculatorTotal").textContent,
           galleryDesign:d.get("galleryDesign")||"",galleryPhoto:d.get("galleryPhoto")||"",job:primary?ai.job:"",chosen:primary?ai.chosen:-1,
-          pricing:primary?{style:byId("estimateStyle").value,hands:byId("estimateHands").value}:{quantity:Number(byId("calculatorQuantity").value),packagePrice:Number(byId("pnaPackage").value),rush:byId("pnaRush").checked,tip:byId("pnaTip").value,customTip:Number(byId("pnaCustomTip").value||0)},
+          pricing: primary ? {
+            style: byId("estimateStyle").dataset.rateName || "",
+            hands: byId("estimateHands").value
+          } : {
+            quantity: Number(byId("calculatorQuantity").value),
+            packagePrice: Number(byId("pnaPackage").value),
+            rush: byId("pnaRush").checked,
+            tip: byId("pnaTip").value,
+            customTip: Number(byId("pnaCustomTip").value || 0)
+          },
           reference:ref?await readFile(ref):"",referenceName:ref?.name||"",extraFields:Object.fromEntries([...form.querySelectorAll("[data-extra]")].map(el=>[el.dataset.extra,el.value]))};
         const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(data))))).join(".");
         const key="pna-request-"+data.source;
@@ -9268,13 +10170,6 @@ dialog[id]::backdrop {
       const message = byId(id);
       message.textContent = "Online booking is unavailable. ";
 
-      const sms = document.querySelector(".floating-sms");
-      if (sms) {
-        const link = document.createElement("a");
-        link.href = sms.href;
-        link.textContent = "Text the salon to request a time";
-        message.append(link);
-      }
     }
   });
 })();
@@ -9315,7 +10210,7 @@ dialog[id]::backdrop {
   const button = document.createElement("button");
   button.type = "button";
   button.style.cssText =
-    "position:absolute;right:10px;bottom:10px;padding:8px 14px;" +
+    "display:block;width:fit-content;margin:8px 0 0 auto;padding:8px 14px;" +
     "border:0;border-radius:20px;background:#502039;color:white;cursor:pointer";
   frame.append(button);
 
@@ -9333,10 +10228,10 @@ dialog[id]::backdrop {
   }
 
   function showNext() {
-    const designs = new Map();
+    const designs = new Map([["image/Other/01-cherry-micro-french.png", "01-cherry-micro-french"], ["image/Other/02-blue-porcelain-vines.png", "02-blue-porcelain-vines"], ["image/Other/03-mauve-velvet-cat-eye.png", "03-mauve-velvet-cat-eye"], ["image/Other/04-emerald-gold-marble.png", "04-emerald-gold-marble"], ["image/Other/05-milky-daisy-meadow.png", "05-milky-daisy-meadow"], ["image/Other/06-pastel-aura.png", "06-pastel-aura"], ["image/Other/08-white-lace-french.png", "08-white-lace-french"], ["image/Other/09-rose-gold-filigree.png", "09-rose-gold-filigree"], ["image/Other/10-pressed-forget-me-nots.png", "10-pressed-forget-me-nots"], ["image/Other/12-opal-shell-shimmer.png", "12-opal-shell-shimmer"], ["image/Other/13-amber-tortoiseshell.png", "13-amber-tortoiseshell"], ["image/Other/14-espresso-swirls.png", "14-espresso-swirls"], ["image/Other/16-cocoa-leopard.png", "16-cocoa-leopard"], ["image/Other/17-burgundy-half-moons.png", "17-burgundy-half-moons"], ["image/Other/18-midnight-starbursts.png", "18-midnight-starbursts"], ["image/Other/19-turquoise-tide.png", "19-turquoise-tide"], ["image/Other/20-coral-hibiscus.png", "20-coral-hibiscus"], ["image/Other/21-lemon-branch.png", "21-lemon-branch"], ["image/Other/23-orange-slice-tips.png", "23-orange-slice-tips"], ["image/Other/24-watermelon-jelly.png", "24-watermelon-jelly"], ["image/Other/25-silver-mirror-chrome.png", "25-silver-mirror-chrome"], ["image/Other/28-pink-glaze.png", "28-pink-glaze"], ["image/Other/29-holographic-lilac.png", "29-holographic-lilac"], ["image/Other/30-black-crystal-stars.png", "30-black-crystal-stars"], ["image/Other/32-peach-ombre.png", "32-peach-ombre"], ["image/Other/33-black-micro-french.png", "33-black-micro-french"], ["image/Other/34-rose-quartz.png", "34-rose-quartz"], ["image/Other/35-mint-daisies.png", "35-mint-daisies"], ["image/Other/36-terracotta-arches.png", "36-terracotta-arches"], ["image/Other/39-cobalt-waves.png", "39-cobalt-waves"], ["image/Other/41-lavender-lilacs.png", "41-lavender-lilacs"], ["image/Other/42-copper-foil.png", "42-copper-foil"], ["image/Other/43-red-poppies.png", "43-red-poppies"], ["image/Other/44-jade-stone.png", "44-jade-stone"], ["image/Other/45-raspberry-ribbons.png", "45-raspberry-ribbons"], ["image/Other/46-silver-snowflakes.png", "46-silver-snowflakes"], ["image/Other/48-nude-gold-cuffs.png", "48-nude-gold-cuffs"], ["image/Other/49-peacock-feathers.png", "49-peacock-feathers"], ["image/Other/50-plum-orchids.png", "50-plum-orchids"], ["image/Other/acrylic-1.webp", "acrylic-1"], ["image/Other/acrylic-2.webp", "acrylic-2"], ["image/Other/acrylic-3.webp", "acrylic-3"], ["image/Other/acrylic-4.webp", "acrylic-4"], ["image/Other/Amber tortoiseshell coffin nails on travertine-4.png", "Amber tortoiseshell coffin nails on travertine-4"], ["image/Other/Blush Almond Nails with Cherry Accent-1.png", "Blush Almond Nails with Cherry Accent-1"], ["image/Other/bridal-1.webp", "bridal-1"], ["image/Other/bridal-2.webp", "bridal-2"], ["image/Other/bridal-3.webp", "bridal-3"], ["image/Other/bridal-4.webp", "bridal-4"], ["image/Other/chrome-1.webp", "chrome-1"], ["image/Other/chrome-2.webp", "chrome-2"], ["image/Other/chrome-3.webp", "chrome-3"], ["image/Other/chrome-4.webp", "chrome-4"], ["image/Other/french-1.webp", "french-1"], ["image/Other/french-2.webp", "french-2"], ["image/Other/french-3.webp", "french-3"], ["image/Other/french-4.webp", "french-4"], ["image/Other/gel-1.webp", "gel-1"], ["image/Other/gel-2.webp", "gel-2"], ["image/Other/gel-3.webp", "gel-3"], ["image/Other/gel-4.webp", "gel-4"], ["image/Other/Icy Lavender Stiletto Cat-Eye Nails-3.png", "Icy Lavender Stiletto Cat-Eye Nails-3"], ["image/Other/IMG_4347.PNG", "IMG_4347"], ["image/Other/IMG_4348.PNG", "IMG_4348"], ["image/Other/IMG_4349.PNG", "IMG_4349"], ["image/Other/IMG_4350.PNG", "IMG_4350"], ["image/Other/IMG_4351.PNG", "IMG_4351"], ["image/Other/IMG_4352.PNG", "IMG_4352"], ["image/Other/IMG_4353.PNG", "IMG_4353"], ["image/Other/IMG_4354.PNG", "IMG_4354"], ["image/Other/IMG_4355.PNG", "IMG_4355"], ["image/Other/IMG_4356.PNG", "IMG_4356"], ["image/Other/IMG_4357.PNG", "IMG_4357"], ["image/Other/IMG_4358.PNG", "IMG_4358"], ["image/Other/IMG_4359.PNG", "IMG_4359"], ["image/Other/IMG_4360.PNG", "IMG_4360"], ["image/Other/IMG_4362.PNG", "IMG_4362"], ["image/Other/IMG_4363.PNG", "IMG_4363"], ["image/Other/IMG_4364.PNG", "IMG_4364"], ["image/Other/IMG_4365.PNG", "IMG_4365"], ["image/Other/ombre-1.webp", "ombre-1"], ["image/Other/ombre-2.webp", "ombre-2"], ["image/Other/ombre-3.webp", "ombre-3"], ["image/Other/ombre-4.webp", "ombre-4"], ["image/Other/Sea-glass wave nails on silk-2.png", "Sea-glass wave nails on silk-2"]].map(([p,n])=>[new URL(p,document.baseURI).href,n]));
     document.querySelectorAll("#gallery img, #pnsList .pns-photo img")
       .forEach(img => {
-        if (img.src) designs.set(img.src, img.alt);
+        if (img.src && !img.src.startsWith("data:")) designs.set(img.src, img.alt);
       });
 
     const urls = [...designs.keys()];
@@ -9418,13 +10313,26 @@ dialog[id]::backdrop {
   });
 
   const style = id("estimateStyle");
+  const mobileLayout = matchMedia("(max-width: 680px)");
+  const gallery = id("gallery"), editor = id("manualEditor");
+
+  function arrangePage() {
+id("home").after(
+    id("pnaRoyalSignature"),
+    gallery
+);
+    editor.open = !mobileLayout.matches;
+  }
+
+  arrangePage();
+  mobileLayout.addEventListener("change", arrangePage);
 
   for (const card of cards) {
     const photo = card.querySelector("img");
     if (!photo) continue;
 
     const key = photo.getAttribute("src");
-    card.dataset.look = new URL(key, document.baseURI).pathname.split("/images/").pop();
+    card.dataset.look = new URL(key, document.baseURI).pathname.split("/image/Other/").pop();
     const look = card.dataset.look;
     const save = document.createElement("button");
     save.type = "button";
@@ -9450,10 +10358,6 @@ dialog[id]::backdrop {
 
     render();
 
-    card.querySelector("button").addEventListener("click", () => {
-      style.value = [...style.options].some(o => o.value === photo.alt) ? photo.alt : "";
-      style.dispatchEvent(new Event("change", { bubbles: true }));
-    });
 
     card.append(save);
   }
@@ -9477,19 +10381,378 @@ dialog[id]::backdrop {
 
   id("pnsList").addEventListener("click", event => {
     if (event.target.closest('details[data-category="extensions"] button')) {
-      style.value = "";
+      style.value = "extensions";
       style.dispatchEvent(new Event("change", { bubbles: true }));
     }
   });
 
   id("bookRemovalService").addEventListener("click", () => {
     id("removeChosenLook").click();
-    style.value = "";
+    style.value = "removal";
     style.dispatchEvent(new Event("change", { bubbles: true }));
   });
 
   refresh();
 })();
 </script>
+<link rel="stylesheet" href="lookbook.css">
+<script>
+(() => {
+  const quoteSection = document.getElementById("quote");
+  const mainForm = document.getElementById("quoteForm");
+  if (!quoteSection || !mainForm) return;
+
+  const steps = ["Service", "Date & Time", "Artist", "Confirm"];
+  const categoriesData = (() => {
+    try {
+      return JSON.parse(document.getElementById("nailCategoryData")?.textContent || "[]");
+    } catch {
+      return [];
+    }
+  })();
+
+  const serviceCatalog = categoriesData.map(c => { const d=c.designs.reduce((a,b)=>a[2]<=b[2]?a:b); return {name:c.name,category:c.name,duration:d[4]+" min (starting)",price:"From $"+d[2].toFixed(2),serviceType:c.service,id:c.id}; });
+
+  const technicians = [
+    { id: "any", name: "Any Available Artist", role: "Fastest appointment slot" },
+    { id: "yash", name: "Yash Patel", role: "Gel, Extensions & Custom Art" },
+    { id: "navin", name: "Navinchandra Patel", role: "Bridal, Manicure & Pedicure" }
+  ];
+
+  const wizard = document.createElement("div");
+  wizard.className = "pna-stepper-wrap";
+  wizard.innerHTML = `
+    <div class="pna-stepper-bar" role="tablist" aria-label="Booking steps">
+      ${steps.map((label, idx) => `
+        <button type="button" class="pna-step-pill" data-step="${idx + 1}" aria-selected="${idx === 0}">
+          <span class="pna-step-num">${idx + 1}</span>
+          <span class="pna-step-label">${label}</span>
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="pna-step-panel" data-panel="1">
+      <div class="pna-step-header">
+        <h3>1. Select Service</h3>
+        <span class="pna-selected-badge" id="pnaWizardSelectedLabel">Classic Gel · $36.00</span>
+      </div>
+      <div class="pna-cat-tabs" id="pnaWizardCats"></div>
+      <input type="search" id="pnaWizardSearch" class="pill-input pna-wizard-search" placeholder="Search nail service..." aria-label="Search services">
+      <div class="pna-wizard-grid" id="pnaWizardServices"></div>
+      <div class="pna-wizard-nav">
+        <button type="button" class="pna-btn-secondary" id="pnaStep1Back" disabled>Back</button>
+        <button type="button" class="pna-btn-primary" id="pnaStep1Next">Continue</button>
+      </div>
+    </div>
+
+    <div class="pna-step-panel" data-panel="2" hidden>
+      <h3>2. Date & Time</h3>
+      <div id="pnaWizardDateSlot"></div>
+      <div class="pna-wizard-nav">
+        <button type="button" class="pna-btn-secondary" id="pnaStep2Back">Back</button>
+        <button type="button" class="pna-btn-primary" id="pnaStep2Next">Continue</button>
+      </div>
+    </div>
+
+    <div class="pna-step-panel" data-panel="3" hidden>
+      <h3>3. Select Technician</h3>
+      <div class="pna-wizard-grid" id="pnaWizardTechs"></div>
+      <div class="pna-wizard-nav">
+        <button type="button" class="pna-btn-secondary" id="pnaStep3Back">Back</button>
+        <button type="button" class="pna-btn-primary" id="pnaStep3Next">Continue</button>
+      </div>
+    </div>
+
+    <div class="pna-step-panel" data-panel="4" hidden>
+      <h3>4. Confirm Details</h3>
+      <div class="pna-confirm-summary" id="pnaWizardSummary"></div>
+      <div id="pnaWizardDetailsSlot"></div>
+      <div class="pna-wizard-nav">
+        <button type="button" class="pna-btn-secondary" id="pnaStep4Back">Back</button>
+      </div>
+    </div>
+  `;
+
+  const cardContainer = quoteSection.querySelector(".service-card");
+  if (!cardContainer) return;
+  const originalChildren = Array.from(mainForm.children);
+  const dateTimeBox = mainForm.querySelector(".pna-date-time");
+  const step2Slot = wizard.querySelector("#pnaWizardDateSlot");
+  const step4Slot = wizard.querySelector("#pnaWizardDetailsSlot");
+  mainForm.prepend(wizard);
+  if(dateTimeBox) step2Slot.append(dateTimeBox);
+  for(const el of mainForm.querySelectorAll('.pna-slot-grid,.pna-slot-message')) step2Slot.append(el);
+  originalChildren.forEach(child=>{if(child.parentElement===mainForm)step4Slot.append(child);});
+
+  let currentStep = 1;
+  let activeCategory = "All";
+  let selectedService = serviceCatalog[0];
+  let selectedTech = technicians[0];
+
+  const categories = categoriesData.map(c=>c.name);
+
+  const catsEl = wizard.querySelector("#pnaWizardCats");
+  const searchEl = wizard.querySelector("#pnaWizardSearch");
+  const servicesEl = wizard.querySelector("#pnaWizardServices");
+  const techsEl = wizard.querySelector("#pnaWizardTechs");
+  const summaryEl = wizard.querySelector("#pnaWizardSummary");
+  const selectedBadge = wizard.querySelector("#pnaWizardSelectedLabel");
+
+  function syncFormFromSelection() {
+    const serviceSelect = mainForm.elements.service;
+    const msgField = mainForm.elements.message;
+    if (serviceSelect && selectedService) {
+      const targetVal = selectedService.serviceType || selectedService.category;
+      const found = [...serviceSelect.options].find(o => o.value === targetVal || o.text === targetVal);
+      if (found) {
+        serviceSelect.value = found.value;
+        serviceSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    if (msgField && selectedService) {
+      const cleanBase = (msgField.value || "").replace(/\[Step Booking:[^\]]*\]/g, "").trim();
+      const tag = `[Step Booking: ${selectedService.name} (${selectedService.price}, ${selectedService.duration}) | Artist: ${selectedTech.name}]`;
+      msgField.value = cleanBase ? `${cleanBase}\n${tag}` : tag;
+    }
+    if (selectedBadge && selectedService) {
+      selectedBadge.textContent = `${selectedService.name} · ${selectedService.price}`;
+    }
+  }
+
+  function renderCategories() {
+    const frag = document.createDocumentFragment();
+    categories.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pna-cat-chip" + (cat === activeCategory ? " active" : "");
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        renderCategories();
+        renderServices();
+      });
+      frag.append(btn);
+    });
+    catsEl.replaceChildren(frag);
+  }
+
+  function renderServices() {
+    const q = (searchEl.value || "").trim().toLowerCase();
+    const list = serviceCatalog.filter(item => {
+      const catMatch = activeCategory === "All" || item.category === activeCategory;
+      const textMatch = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+
+    if (!list.length) {
+      const empty = document.createElement("p");
+      empty.className = "pna-empty-msg";
+      empty.textContent = "No matching services found.";
+      servicesEl.replaceChildren(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    list.forEach(item => {
+      const card = document.createElement("button");
+      card.type = "button";
+      const isSelected = selectedService && selectedService.name === item.name;
+      card.className = "pna-srv-option" + (isSelected ? " selected" : "");
+      card.innerHTML = `
+        <span class="pna-srv-left">
+          <strong>${item.name}</strong>
+          <small>${item.duration}</small>
+        </span>
+        <span class="pna-srv-price">${item.price}</span>
+      `;
+      card.addEventListener("click", () => {
+        window.pnaSelectService(item.id);
+        renderServices();
+      });
+      frag.append(card);
+    });
+    servicesEl.replaceChildren(frag);
+  }
+
+  function renderTechs() {
+    const frag = document.createDocumentFragment();
+    technicians.forEach(tech => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "pna-srv-option" + (selectedTech.id === tech.id ? " selected" : "");
+      card.innerHTML = `
+        <span class="pna-srv-left">
+          <strong>${tech.name}</strong>
+          <small>${tech.role}</small>
+        </span>
+        <span class="pna-srv-price">${tech.id === "any" ? "Fastest" : "Artist"}</span>
+      `;
+      card.addEventListener("click", () => {
+        selectedTech = tech;
+        syncFormFromSelection();
+        renderTechs();
+        renderSummary();
+      });
+      frag.append(card);
+    });
+    techsEl.replaceChildren(frag);
+  }
+
+  function renderSummary() {
+    const d = mainForm.elements.date?.value || "Not selected";
+    const t = mainForm.elements.time?.value || "Not selected";
+    summaryEl.innerHTML = `
+      <div><strong>Service:</strong> ${selectedService?.name || "—"} (${selectedService?.price || ""})</div>
+      <div><strong>Duration:</strong> ${selectedService?.duration || "—"}</div>
+      <div><strong>Date & Time:</strong> ${d} · ${t}</div>
+      <div><strong>Artist:</strong> ${selectedTech?.name || "Any Available Artist"}</div>
+    `;
+  }
+
+  function goToStep(step, shouldScroll = false) {
+    currentStep = Math.max(1, Math.min(4, step));
+    wizard.querySelectorAll(".pna-step-pill").forEach((pill, idx) => {
+      const num = idx + 1;
+      pill.classList.toggle("active", num === currentStep);
+      pill.classList.toggle("done", num < currentStep);
+      pill.setAttribute("aria-selected", String(num === currentStep));
+    });
+    wizard.querySelectorAll(".pna-step-panel").forEach(panel => {
+      panel.hidden = Number(panel.dataset.panel) !== currentStep;
+    });
+    if (currentStep === 4) renderSummary();
+    if (shouldScroll) {
+      wizard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  wizard.querySelectorAll(".pna-step-pill").forEach(pill => {
+    pill.addEventListener("click", () => { if(Number(pill.dataset.step)<currentStep) goToStep(Number(pill.dataset.step),true); });
+  });
+
+  searchEl.addEventListener("input", renderServices);
+  wizard.querySelector("#pnaStep1Next").addEventListener("click", () => goToStep(2, true));
+  wizard.querySelector("#pnaStep2Back").addEventListener("click", () => goToStep(1, true));
+  wizard.querySelector("#pnaStep2Next").addEventListener("click", () => {
+    if (!mainForm.elements.date.value || !mainForm.elements.time.value) { alert("Please choose a date and available time."); return; }
+    goToStep(3, true);
+  });
+  wizard.querySelector("#pnaStep3Back").addEventListener("click", () => goToStep(2, true));
+  wizard.querySelector("#pnaStep3Next").addEventListener("click", () => goToStep(4, true));
+  wizard.querySelector("#pnaStep4Back").addEventListener("click", () => goToStep(3, true));
+
+  catsEl.hidden=true; searchEl.hidden=true;
+  window.pnaSelectService=(id,design,hand)=>{const item=serviceCatalog.find(x=>x.id===id);if(!item)return;selectedService={...item};const c=categoriesData.find(x=>x.id===id);const d=c.designs.find(x=>x[0]===design);if(d){const r=pnaRates(d[0])||d.slice(1);const i=hand==='one'?0:1;selectedService.name=d[0];selectedService.price='$'+r[i].toFixed(2);selectedService.duration=r[i+2]+' min';}syncFormFromSelection();const st=document.getElementById('estimateStyle');st.value=id;st.dataset.selectedDesign=design||'';document.getElementById('estimateHands').value=hand||'both';document.getElementById('estimateHands').dispatchEvent(new Event('change'));renderServices();goToStep(1);};
+  renderCategories();
+  renderServices();
+  renderTechs();
+  syncFormFromSelection();
+  goToStep(1, false);
+})();
+</script>
+<style>
+/* PNA reference design and consistent scroll reveal */
+#services {background:#f6ecec!important;color:#38232b!important;text-align:left;}
+#services > div {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px!important;}
+#services > div > div {min-width:0!important;max-width:none!important;}
+#services h2 {text-align:left;}
+#pnsList details {background:transparent!important;border:0!important;border-top:1px solid #cdbabd!important;border-radius:0!important;margin:0!important;}
+#pnsList summary {display:flex;justify-content:space-between;align-items:center;padding:16px 0!important;color:#38232b!important;font:24px Georgia,serif!important;list-style:none;cursor:pointer;}
+#pnsList summary::-webkit-details-marker {display:none;}
+#pnsList summary::after {content:'+';font:22px Arial;}
+#pnsList details[open] summary::after {content:'−';}
+#pnsList .pns-grid {display:block!important;}
+#pnsList .pns-card {background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #dfd0d0!important;border-radius:0!important;padding:12px 0!important;color:#38232b!important;}
+#pnsList .pns-card h3,#pnsList .pns-card p {color:#38232b!important;}
+#pnsList .pns-card .pns-photo,#pnsList .pns-rating {display:none!important;}
+#pnaOurServices {background:#fcf7f5;padding:55px 5%;color:#38232b;}
+#pnaOurServices h2 {color:#38232b;text-shadow:none;}
+.pna-photo-services {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1100px;margin:auto;}
+.pna-photo-services a {display:grid;gap:12px;text-align:center;color:#38232b;text-decoration:none;font-weight:bold;}
+.pna-photo-services img {width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:32px;}
+#pnaBooking {background:#fffaf8!important;color:#38232b!important;width:min(94vw,500px)!important;max-height:90dvh;overflow:auto;border:1px solid #dfc9ce!important;border-radius:14px!important;}
+#pnaBooking .pna-layout {display:block!important;}
+#pnaBooking .pna-layout > img {display:none!important;}
+#pnaBooking label {display:block;color:#38232b!important;margin:12px 0;}
+#pnaBooking input,#pnaBooking select,#pnaBooking textarea {width:100%;background:white!important;color:#38232b!important;border:1px solid #cbb9bd!important;border-radius:6px!important;}
+#pnaBooking h2 {color:#702944!important;}
+#pnaBooking button:not(#pnaClose) {background:#702944!important;color:white!important;}
+#quote .pna-stepper-wrap {background:#121212;color:#f8e7b0;padding:clamp(12px,3vw,28px);border-radius:18px;}
+#quote .pna-step-panel {color:#f8e7b0;}
+#quote .pna-step-panel h3 {color:#e0bf66;}
+#pnaFooter {background:#f6ecec!important;color:#38232b!important;padding:40px 5% 100px;margin:0;text-align:left;border:0;}
+#pnaFooter h3 {color:#702944;margin-bottom:14px;border-bottom:1px solid #b89ca4;padding-bottom:8px;}
+#pnaFooter a,#pnaFooter p,#pnaFooter button {color:#38232b!important;}
+.pna-footer-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+.pna-reveal-pending {opacity:0;translate:-32px 0;}
+.pna-reveal-done {opacity:1;translate:0 0;transition:opacity .85s ease,translate .85s ease;}
+html,body {overflow-x:clip;}
+@media(max-width:700px){#services > div {grid-template-columns:1fr!important;} .pna-photo-services {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;} .pna-footer-grid {grid-template-columns:1fr;} #quote .pna-stepper-bar {flex-wrap:wrap;}}
+@media(prefers-reduced-motion:reduce){.pna-reveal-pending,.pna-reveal-done {opacity:1!important;translate:none!important;transition:none!important;}}
+</style>
+<script>
+(() => {
+ const list=document.getElementById('pnsList');
+ const data=JSON.parse(document.getElementById('nailCategoryData').textContent);
+ const grid=document.querySelector('.pna-photo-services');
+ const gallery=document.getElementById('nailGalleryCards');
+ function populate(){
+   if(!grid || grid.children.length)return;
+   for(const c of data){
+     const a=document.createElement('a');a.href='#services';
+     const img=document.createElement('img');img.alt=c.name;img.loading='lazy';
+     const source=list.querySelector(`details[data-category="${c.id}"] img`);
+     const fallback=document.querySelector('.salon-photo');
+     img.src=source?.getAttribute('src')||fallback.src;
+     img.addEventListener('error',()=>{if(img.src!==fallback.src)img.src=fallback.src;},{once:true});
+     const label=document.createElement('span');label.textContent=c.name;
+     if(source)a.append(img);else {const note=document.createElement("span");note.textContent="Care & removal · View options";a.append(note);}a.append(label);grid.append(a);
+     a.addEventListener('click',()=>{const d=list.querySelector(`details[data-category="${c.id}"]`);if(d)d.open=true;});
+   }
+ }
+ populate();
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const selector='section h1,section h2,section h3,section p,section .service-card,section .pns-card,section summary,section .salon-photo,section .pna-photo-services a,#pnaFooter .pna-footer-grid > div';
+ const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.remove('pna-reveal-pending');e.target.classList.add('pna-reveal-done');observer.unobserve(e.target);}}},{threshold:0.08});
+ function scan(){document.querySelectorAll(selector).forEach(el=>{if(el.dataset.pnaReveal||el.closest('dialog,form')||el.parentElement.closest('.service-card,.pns-card'))return;el.dataset.pnaReveal='1';if(el.getBoundingClientRect().top<innerHeight && el.getBoundingClientRect().bottom>0)return;el.classList.add('pna-reveal-pending');observer.observe(el);});}
+ scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style>
+#home .hero-content > div:has(.salon-photo){display:block!important} #home .salon-photo{width:100%;min-height:220px;object-fit:cover;background:#f4dce5} .pna-price-tag{color:#702944!important;font-weight:bold;text-align:center;margin:5px 0} #packages .membership-accordion{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;max-width:1100px;margin:auto} #packages .pna-pack{background:#fff9fb;color:#702944;border:1px solid #d8a9ba;border-radius:18px;padding:24px;margin:0;box-shadow:none} #pnaPackDialog{margin:auto;padding:25px;width:min(92vw,480px);border:1px solid #d8a9ba;border-radius:18px;background:#fff9fb;color:#502039} #pnaPackDialog::backdrop{background:#0008} #pnaPackDialog p{margin:14px 0} .pna-missing{background:#f4dce5!important;color:#702944!important;object-fit:contain!important} #pnsList .pns-card button{margin:8px 0} #pnaWizardCats[hidden],#pnaWizardSearch[hidden]{display:none!important}
+</style>
+<script>
+(()=>{const $=id=>document.getElementById(id), groups=JSON.parse($('nailCategoryData').textContent), cards=[...$('nailGalleryCards').querySelectorAll('article')];
+const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#f4dce5"/><text x="200" y="150" text-anchor="middle" fill="#702944" font-size="18">Photo unavailable</text></svg>');
+let manifest=[];const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');const base=x=>decodeURIComponent(x.split('/').pop()).replace(/\.[^.]+$/,'');
+function candidates(img,cat){const original=img.dataset.original||img.getAttribute('src');img.dataset.original=original;const file=decodeURIComponent(original.split('/').pop());const stem=base(file);const folder=groups.find(g=>g.id===cat)?.name||'Other';const match=manifest.filter(x=>norm(base(x))===norm(stem)||norm(base(x))===norm(img.alt));return [...new Set([original,...match,...['image/Other/','image/Other/'+folder+'/','image/Other/'+(cat==='extensions'?'Nail Extension':folder)+'/','image/Other/'].flatMap(dir=>['png','PNG','webp','jpg','jpeg'].map(ext=>dir+stem+'.'+ext))])];}
+function fix(img,cat,link){let urls=candidates(img,cat),i=0;function next(){if(i>=urls.length){img.classList.add('pna-missing');img.src=fallback;return;}const url=urls[i++];const probe=new Image();probe.onload=()=>{img.classList.remove('pna-missing');img.src=url;if(link)link.href=url;};probe.onerror=next;probe.src=url;}next();}
+for(const card of cards){const img=card.querySelector('img');if(!img)continue;const cat=card.dataset.category;const g=groups.find(x=>x.id===cat);const tag=document.createElement('p');tag.className='pna-price-tag';const update=()=>{const r=pnaRates(img.alt);tag.textContent=r&&Number.isFinite(r[1])?'$'+r[1].toFixed(2)+' · Both hands':'Custom quote';};update();document.addEventListener('pna-prices',update);card.querySelector('h3').after(tag);card.querySelector('button:not([aria-pressed])')?.addEventListener('click',()=>window.pnaSelectService?.(g?.id,img.alt,'both'));}
+const grid=document.querySelector('.pna-photo-services');grid.replaceChildren();for(const g of groups){const a=document.createElement('a');a.href='#services';const img=document.createElement('img');img.alt=g.name;const source=cards.find(c=>c.dataset.category===g.id&&c.querySelector('img'))?.querySelector('img').src; if(source)img.src=source;const label=document.createElement('span');label.textContent=g.name;if(source)a.append(img);else {const note=document.createElement("span");note.textContent="Care & removal · View options";a.append(note);}a.append(label);grid.append(a);a.onclick=()=>{ $('pnsFilter').value=g.id;$('pnsSearch').value='';$('pnsFilter').dispatchEvent(new Event('change'));const d=$('pnsList').querySelector('[data-category="'+g.id+'"]');if(d)d.open=true;};}
+const packs=document.querySelector('#packages .membership-accordion');const old=[...packs.querySelectorAll('details')];const dialog=document.createElement('dialog');dialog.id='pnaPackDialog';document.body.append(dialog);const rates=[25,50,70];packs.replaceChildren();old.forEach((d,i)=>{const title=d.querySelector('summary').textContent.trim(),desc=d.querySelector('.membership-content p').textContent.trim();const b=document.createElement('button');b.type='button';b.className='pna-pack';b.textContent=title+' · Estimated from $'+rates[i];packs.append(b);b.onclick=()=>{dialog.replaceChildren();const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const price=document.createElement('p');price.textContent='Suggested starting estimate: $'+rates[i]+' (studio confirmation required)';const close=document.createElement('button');close.textContent='Close';close.onclick=()=>dialog.close();const book=document.createElement('button');book.textContent='Request package';book.onclick=()=>{dialog.close();window.pnaSelectService?.(['gel','extensions','bridal'][i]);$('quoteMessage').value+='\nPackage request: '+title+' (estimated from $'+rates[i]+')';location.hash='quote';};dialog.append(h,p,price,book,close);dialog.showModal();};});
+})();
+</script>
+<style>header .logo{background:#fff!important;padding:4px!important;object-fit:contain!important} #home .hero-content > div:has(.salon-photo){display:block!important} #home .salon-photo{display:block!important;aspect-ratio:4/3;object-fit:cover} </style>
+
+<style>
+/* PNA - Remove unwanted booking sections */
+
+#pricing,
+#royalNailStudio,
+#pnaStep4Back,
+#quoteStatus a[href^="sms:"] {
+    display: none !important;
+}
+
+.appointment-design-grid {
+    grid-template-columns: 1fr !important;
+}
+
+.appointment-design-grid #uploadArea {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+</style>
+
 </body>
 </html>
